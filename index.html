@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16202a">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Kodeku MFAWDZI Studio Code</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16202a;--pn:#1d2a36;--ln:#2b3b4a;--tx:#dfe8ef;--mu:#8ba0b1;--ac:#5ec2a7;--dg:#ef7b7b;
+--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+button,input,select{font:inherit;color:inherit}
+button{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:8px 12px;cursor:pointer}
+button:active{background:var(--ln)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+input,select{background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:9px 11px;width:100%;font-size:16px}
+#app{display:flex;flex-direction:column;height:100dvh;padding-top:env(safe-area-inset-top);max-width:430px;margin:0 auto;border-left:1px solid var(--ln);border-right:1px solid var(--ln)}
+header{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--ln);min-height:46px}
+header b{font-family:var(--mono);font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#st{font-size:12px;color:var(--mu);white-space:nowrap}
+.sp{flex:1}
+header button{padding:6px 9px}
+#tabs{display:flex;gap:4px;overflow-x:auto;padding:6px 8px 0;border-bottom:1px solid var(--ln);scrollbar-width:none;flex:none}
+.tab{border-radius:8px 8px 0 0;border-bottom:0;white-space:nowrap;font-family:var(--mono);font-size:13px;padding:7px 12px;background:transparent;color:var(--mu)}
+.tab.on{background:var(--pn);color:var(--tx);box-shadow:inset 0 2px 0 var(--ac)}
+main{flex:1;min-height:0;position:relative}
+section{display:none;height:100%}
+section.on{display:block}
+#v-files,#v-find{overflow:auto;padding:12px}
+#v-edit.on{display:flex;flex-direction:column}
+#ed{position:relative;flex:1;min-height:0;background:var(--bg)}
+#le{flex:none;max-height:30%;overflow:auto;background:#2a1c1f;border-bottom:1px solid #6b2f36}
+#le:empty{display:none}
+#le button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #4a2a2f;border-radius:0;padding:7px 10px;font-size:13px}
+#le b{color:#ff9a9a;font-family:var(--mono);font-size:12px;display:block}
+#gt,#hl,#ta{position:absolute;top:0;bottom:0;margin:0;border:0;font:var(--fz,13px)/20px var(--mono);tab-size:var(--tb,2);white-space:pre}
+#gt{left:0;width:40px;padding:12px 6px 80px 0;text-align:right;color:#5d7283;overflow:hidden;background:#131c25}
+#hl,#ta{left:40px;right:0;padding:12px 12px 80px 10px}
+#hl{overflow:hidden;pointer-events:none}
+#ta{background:transparent;color:transparent;-webkit-text-fill-color:transparent;caret-color:var(--tx);resize:none;outline:0;overflow:auto;border-radius:0}
+i{font-style:normal}.t{color:#7cc4ff}.a{color:#e8c27a}.s{color:#9fd88f}.c{color:#6b8294;font-style:italic}.k{color:#d69bf0}.n{color:#f0a07a}
+#qb{display:none;gap:4px;overflow-x:auto;padding:6px;border-top:1px solid var(--ln);background:var(--pn);scrollbar-width:none;flex:none}
+#qb button{font-family:var(--mono);min-width:40px;padding:8px 0;flex:none}
+.kb #qb{display:flex}.kb nav{display:none}
+nav{display:flex;border-top:1px solid var(--ln);background:var(--pn);padding-bottom:env(safe-area-inset-bottom);flex:none}
+nav button{flex:1;border:0;border-radius:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--mu);padding:8px 0}
+nav button.on{color:var(--ac)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav img{width:30px;height:30px;margin:-4px 0;object-fit:contain;border-radius:6px}
+nav img{width:30px;height:30px;object-fit:contain;border-radius:6px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.row{display:flex;gap:6px;margin-bottom:8px;align-items:stretch}
+.row .nm{flex:1;text-align:left;font-family:var(--mono);font-size:13px;overflow:hidden;text-overflow:ellipsis}
+.row .nm.on{border-color:var(--ac)}
+.row small{display:block;color:var(--mu);font-family:system-ui}
+.row button{padding:6px 10px;font-size:13px}.dg{color:var(--dg)}
+.f{margin-bottom:10px}.f label{display:flex;gap:8px;align-items:center;color:var(--mu);font-size:14px}
+.f label input{width:auto}
+#rs button{display:block;width:100%;text-align:left;margin-bottom:6px;overflow:hidden}
+#rs b{font-size:12px;color:var(--ac);font-family:var(--mono);display:block}
+#rs code{font-family:var(--mono);font-size:12px;white-space:pre;color:var(--tx)}
+mark{background:#5ec2a755;color:inherit;border-radius:2px}
+.hint{color:var(--mu);font-size:13px;margin:8px 0}
+#v-prev{display:none;flex-direction:column}
+#v-prev.on{display:flex}
+#v-term{display:none;flex-direction:column;background:#0c1218}
+#v-term.on{display:flex}
+#to{flex:1;overflow:auto;margin:0;padding:10px;font:13px/1.5 var(--mono);white-space:pre-wrap;word-break:break-all;color:#cfe0ea}
+#tr{display:flex;align-items:center;gap:6px;border-top:1px solid var(--ln);padding:4px 10px;font:13px var(--mono);color:var(--ac)}
+#tr input{border:0;background:transparent;padding:6px 0;font-family:var(--mono)}
+#pb{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--ln);align-items:center}
+#pb button.on{border-color:var(--ac);color:var(--ac)}
+#pw{flex:1;min-height:0;overflow:hidden;background:#0f161d;padding:0}
+#bx{margin:0 auto;height:100%;overflow:hidden}
+#fr{border:0;background:#fff;transform-origin:0 0;display:block}
+#tm{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#tm.on{display:flex}
+#tm div{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px;width:100%;max-width:360px}
+#tm p{margin:0 0 10px;font:600 14px var(--mono);word-break:break-all}
+#tm button{display:block;width:100%;text-align:left;margin-top:6px;padding:10px 12px}
+#md{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}
+#md.on{display:flex}
+#v-cloud{overflow:auto;padding:12px}
+#v-cloud h3{margin:18px 0 8px;font-size:15px}
+#fc{width:100%;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:9px 11px;font:12px var(--mono);color:var(--tx)}
+#gx{margin-top:10px}
+#v-wel{overflow:auto;padding:30px 22px 20px}
+#v-wel .lg{display:flex;align-items:center;gap:12px}
+#v-wel .lg svg{width:46px;height:46px;flex:none;padding:9px;border-radius:12px;background:var(--pn);border:1px solid var(--ln);fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#v-wel .lg img{width:64px;height:64px;flex:none;object-fit:contain;border-radius:12px}
+#v-wel h1{margin:0;font:600 26px/1.15 system-ui;letter-spacing:.3px}
+#v-wel h1 b{color:var(--ac);font-weight:600}
+#v-wel .tg{color:var(--mu);font-size:min(17px,4.3vw);white-space:nowrap;margin:16px 0 26px}
+#v-wel h2{font:500 18px system-ui;margin:0 0 8px}
+.wg>div{margin-bottom:26px}
+.wa{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-radius:8px;padding:11px 8px;margin:0 -8px;color:var(--ac);font-size:16px;text-align:left}
+.wa svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wr{display:block;width:100%;background:transparent;border:0;border-radius:8px;padding:9px 8px;margin:0 -8px 2px;text-align:left}
+.wr span{display:block;color:var(--ac);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wr small{display:block;color:var(--mu);font-size:12px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wa:active,.wr:active{background:var(--pn)}
+.wk{display:flex;gap:8px;align-items:center;color:var(--mu);font-size:14px;margin-top:6px}.wk input{width:auto}
+.wc{background:none;border:0;color:var(--mu);font-size:13px;padding:6px 0;text-decoration:underline}
+.wl header,.wl #tabs,.wl #qb{display:none}
+@media(min-width:720px){#v-wel{padding:60px 8vw}.wg{display:grid;grid-template-columns:1fr 1fr;gap:48px}}
+#er{max-height:35%;overflow:auto;background:#2a1c1f;border-bottom:1px solid #6b2f36}
+#er:empty{display:none}
+#er button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #4a2a2f;border-radius:0;padding:8px 10px;font-size:13px}
+#er b{color:#ff9a9a;font-family:var(--mono);font-size:12px;display:block}
+#md div{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:16px;width:100%;max-width:360px}
+#md p{margin:0 0 10px;font-weight:600}
+#md .bar{margin:12px 0 0;justify-content:flex-end}
+#sp{position:fixed;inset:0;background:var(--bg);display:none;z-index:8;height:100dvh}
+#sp.on{display:flex}
+#sp>div{width:100%;max-width:640px;margin:0 auto;height:100dvh;overflow-y:auto;overflow-x:hidden;padding:0 14px calc(28px + env(safe-area-inset-bottom));padding-top:env(safe-area-inset-top);background:var(--bg);-webkit-overflow-scrolling:touch}
+#sp .sh{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;margin:0 -14px 14px;padding:12px 14px;background:var(--bg);border-bottom:1px solid var(--ln)}
+#sp .sh button{width:38px;height:38px;padding:0;font-size:18px;border-radius:50%}
+#sp .sh b{display:block;font-size:17px}
+#sp .sh small{color:var(--mu);font-size:12px}
+#sp .hero{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--ln);border-radius:16px;background:var(--pn);background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 22%,var(--pn)),var(--pn))}
+#sp .hero img{width:56px;height:56px;object-fit:contain;background:#f3f1ec;border-radius:14px;padding:4px}
+#sp .hero b{display:block;font-size:18px}
+#sp .hero small{color:var(--mu)}
+#sp .sl{margin:20px 4px 8px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+#sp .sc{background:var(--pn);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+#sp .sr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border-bottom:1px solid var(--ln)}
+#sp .sc>:last-child{border-bottom:0}
+#sp .sr small{display:block;color:var(--mu);font-size:12px;margin-top:2px}
+#sp .sr b{font-family:var(--mono);font-size:13px;font-weight:600}
+#sp .sk{display:flex;align-items:center;gap:6px}
+#sp .sk b{min-width:30px;text-align:center}
+#sp .sk button{min-width:38px}
+#sp .sk button.on{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 15%,transparent)}
+#sp input[type=checkbox]{width:22px;height:22px;padding:0;accent-color:var(--ac)}
+#sp .mm{padding:13px 14px 14px;border-bottom:1px solid var(--ln)}
+#sp .mm div:first-child{display:flex;justify-content:space-between;gap:10px}
+#sp .mb{height:8px;background:var(--ln);border-radius:4px;margin-top:10px;overflow:hidden}
+#sp .mb i{display:block;height:100%;width:0;background:var(--ac);border-radius:4px;transition:width .4s}
+#sp .ac{display:flex;align-items:center;gap:12px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:12px 14px;text-align:left}
+#sp .ac .av{width:40px;height:40px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 13px var(--mono);background:color-mix(in srgb,var(--ac) 18%,transparent);color:var(--ac)}
+#sp .ac .tx{flex:1;min-width:0}
+#sp .ac .tx b{display:block}
+#sp .ac .tx small{color:var(--mu);font-size:12px}
+#sp .ac .go{color:var(--ac);font-size:13px}
+#sp .ft{text-align:center;color:var(--mu);font-size:12px;margin:18px 0 8px}
+#sp .cl{width:100%;margin-top:6px}
+#sp h3{margin:10px 0 4px;font-size:16px}
+#sp .sg{margin:14px 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+#sp .sk{display:flex;align-items:center;gap:6px}
+#sp .sk b{min-width:28px;text-align:center;font-family:var(--mono)}
+#sp .sk button.on{border-color:var(--ac);color:var(--ac)}
+#sp input[type=checkbox]{width:22px;height:22px;padding:0;accent-color:var(--ac)}
+#sp .sa{display:flex;align-items:center;gap:12px;padding:10px 0}
+#sp .sa img{width:48px;height:48px;object-fit:contain}
+#sp .sa small{display:block;color:var(--mu)}
+#sp .cl{width:100%;margin-top:12px}
+.wa span small{display:block;color:var(--mu);font-size:12px}
+#sp .sr b{font-family:var(--mono);font-size:13px;font-weight:600}
+#sp .mb i{display:block;height:100%;width:0;background:var(--ac)}
+#sp{background:var(--bg)!important;align-items:stretch!important;justify-content:center!important}
+#sp>div{width:100%!important;max-width:430px!important;height:100dvh!important;max-height:none!important;border-radius:0!important;border-top:0!important;border-bottom:0!important;border-left:1px solid var(--ln)!important;border-right:1px solid var(--ln)!important;overflow-y:auto!important;overflow-x:hidden!important;padding:0 14px 28px!important;background:var(--bg)!important}
+#hset{position:relative}
+#hset.upd::after{content:"";position:absolute;top:3px;right:3px;width:9px;height:9px;border-radius:50%;background:#ef4444}
+#bl{display:none;flex:none;max-height:34%;overflow:auto;background:var(--pn);border-top:1px solid var(--ac);padding:10px 12px;font-size:14px}
+#bl.on{display:block}
+#bl b{font-family:var(--mono);color:var(--ac);font-size:14px}
+#bl p{margin:4px 0 0}
+#bl code{font-family:var(--mono);font-size:12px;background:var(--bg);padding:6px 8px;border-radius:6px;display:block;margin-top:6px;white-space:pre-wrap}
+#bl .x{float:right;padding:2px 10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header><b id="hn"></b><span id="st"></span><div class="sp"></div><button id="sv">Simpan</button><button id="hcari" aria-label="Cari"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button><button id="hp">Preview</button><button id="un" aria-label="Urungkan">↶</button><button id="re" aria-label="Ulangi">↷</button></header>
+  <div id="tabs"></div>
+    </main>
+    <main><section id="v-edit"><div id="le"></div><div id="ed"><div id="gt"></div><pre id="hl"></pre><textarea id="ta" wrap="off" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" aria-label="Editor kode"></textarea></div><div id="bl"></div></section>
+    <section id="v-files">
+      <div class="bar"><button id="nw">+ File baru</button><button id="op">Buka File</button><button id="of">Buka folder</button><button id="cf">Tutup folder</button><button id="zp">Unduh semua (ZIP)</button></div>
+      <div id="fl"></div>
+      <p class="hint">File tersimpan otomatis di browser ini. Unduh untuk menyimpannya ke HP.</p>
+      <input type="file" id="fi" multiple accept=".html,.htm,.css,.js,.json,.svg,.txt,.py" hidden>
+    </section>
+    <section id="v-find">
+      <div class="f"><input id="q" placeholder="Cari kode" autocomplete="off"></div>
+      <div class="f"><select id="sc"><option value="a">Semua file</option><option value="c">File aktif saja</option></select></div>
+      <div class="f"><label><input type="checkbox" id="cs"> Bedakan huruf besar dan kecil</label></div>
+      <div class="f"><input id="rp" placeholder="Ganti dengan" autocomplete="off"></div>
+      <div class="bar"><button id="r1">Ganti</button><button id="ra">Ganti semua</button></div>
+      <p class="hint" id="rc">Ganti bekerja di file aktif, mulai dari posisi kursor.</p>
+      <div id="rs"></div>
+    </section>
+    <section id="v-prev">
+      <div id="pb"><button id="pm" class="on">Mobile</button><button id="pd">Desktop</button><div class="sp"></div><button id="pr">Muat ulang</button></div>
+      <div id="er"></div><div id="pw"><div id="bx"><iframe id="fr" sandbox="allow-scripts allow-modals allow-forms" title="Preview"></iframe></div></div>
+    </section>
+  <section id="v-cloud">
+      <p class="hint" id="cm">Hubungkan ke GitHub atau Firebase.</p>
+      <h3>GitHub</h3>
+      <div class="f"><input id="gk" type="password" placeholder="Token GitHub (fine-grained)" autocomplete="off"></div>
+      <div class="f"><input id="gr" placeholder="pemilik/nama-repo" autocomplete="off"></div>
+      <div class="f"><input id="gb" placeholder="Branch (kosong = main)" autocomplete="off"></div>
+      <div class="f"><input id="gp" placeholder="Folder di repo (kosong = akar)" autocomplete="off"></div>
+      <div class="bar"><button id="gs">Simpan</button><button id="gl">Lihat file repo</button><button id="g1">Push file aktif</button><button id="ga">Push semua</button></div>
+      <div id="gx"></div>
+      <h3>Firebase</h3>
+      <div class="f"><textarea id="fc" rows="5" spellcheck="false" placeholder="Tempel firebaseConfig di sini"></textarea></div>
+      <div class="bar"><button id="fs">Simpan config</button></div>
+      <div class="f"><input id="fe" type="email" placeholder="Email" autocomplete="off"></div>
+      <div class="f"><input id="fw" type="password" placeholder="Kata sandi" autocomplete="off"></div>
+      <div class="bar"><button id="fi2">Masuk</button><button id="fd">Daftar</button><button id="fo">Keluar</button></div>
+       <div class="bar"><button id="fgo">Masuk dengan Google</button></div>
+      <div class="bar"><button id="fu">Kirim ke Firebase</button><button id="fv">Ambil dari Firebase</button></div>
+      <p class="hint" id="fm">Belum masuk</p>
+      <p class="hint">Token dan config tersimpan di browser HP ini. Jangan dipakai di HP orang lain.</p>
+    </section>
+  <section id="v-wel">
+      <div class="lg"><img src="logo.jpg" alt="MF Code"><h1>MFAWDZI <b>Studio Code</b></h1></div>
+      <p class="tg">Edit kode HTML langsung dari HP</p>
+      <div class="wg">
+        <div><h2>Start</h2>
+          <button class="wa" id="wn"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9 14h6"/></svg>File Baru…</button>
+          <button class="wa" id="wo"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h4"/></svg>Buka File…</button>
+          <button class="wa" id="wf"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3z"/></svg>Buka Folder…</button>
+        </div>
+        <div><h2>Recent</h2><div id="wrc"></div><button class="wc" id="wcl">Bersihkan daftar</button></div>
+      </div>
+      <button class="wa" id="wset"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg><span>Pengaturan</span></button>
+      <label class="wk"><input type="checkbox" id="wsk"> Tampilkan halaman Welcome saat dibuka</label>
+    </section>
+  <section id="v-term"><pre id="to"></pre><div id="tr"><span id="tp">C:\&gt;</span><input id="ti" autocapitalize="none" autocomplete="off" autocorrect="off" spellcheck="false"></div></section>
+  </main>
+  <div id="sp"><div>
+    <div class="sh"><button id="sx2" aria-label="Kembali">←</button><div><b>Pengaturan</b><small>Atur MF Code sesuai kebutuhanmu</small></div></div>
+    <div class="hero"><img src="logo.png" alt=""><div><b>MFAWDZI | studio code</b><small id="ver">Versi 1.0 · Editor kode dari HP</small></div></div>
+    <button class="ac" id="upd" style="display:none;margin-top:10px;border:1px solid var(--ac);border-radius:14px;background:color-mix(in srgb,var(--ac) 12%,transparent)"><span class="av">⬇</span><span class="tx"><b id="updt">Update tersedia</b><small id="updn">Ketuk untuk mengunduh</small></span><span class="go">Unduh ›</span></button>
+
+    <div class="sl">Editor</div>
+    <div class="sc">
+      <div class="sr"><span>Ukuran huruf</span><span class="sk"><button id="fzm">−</button><b id="fzv">13</b><button id="fzp">+</button></span></div>
+      <div class="sr"><span>Lebar tab<small>Jumlah spasi tiap tekan Tab</small></span><span class="sk"><button data-tb="2">2</button><button data-tb="4">4</button></span></div>
+    </div>
+
+    <div class="sl">Umum</div>
+    <div class="sc">
+      <label class="sr"><span>Halaman Welcome<small>Tampilkan saat aplikasi dibuka</small></span><input type="checkbox" id="sw"></label>
+      <label class="sr"><span>Bunyi error<small>Bunyi saat ada kode salah</small></span><input type="checkbox" id="ss"></label>
+      <label class="sr"><span>Mode Belajar<small>Ketuk kode untuk melihat penjelasannya</small></span><input type="checkbox" id="sbl"></label>
+    </div>
+
+    <div class="sl">Akun</div>
+    <div class="sc">
+      <button class="ac" id="wgh"><span class="av">GH</span><span class="tx"><b>GitHub</b><small id="wgs">Belum masuk</small></span><span class="go">Masuk ›</span></button>
+      <button class="ac" id="wfb"><span class="av">FB</span><span class="tx"><b>Firebase · Google</b><small id="wfs">Belum diatur</small></span><span class="go">Masuk ›</span></button>
+    </div>
+
+    <div class="sl" id="smh">Memori</div>
+    <div class="sc">
+      <div class="mm"><div><span>Penyimpanan browser</span><b id="m2">-</b></div><div class="mb"><i id="m2b"></i></div></div>
+      <div class="sr"><span>File di editor</span><b id="m1">-</b></div>
+      <div class="sr"><span>RAM perangkat</span><b id="m3">-</b></div>
+      <div class="sr"><span>Memori halaman (JS)</span><b id="m4">-</b></div>
+    </div>
+
+    <div class="sl">Data</div>
+    <div class="sc">
+      <div class="sr"><span>Cadangan<small>Simpan semua file jadi .json</small></span><button id="sb">Cadangkan</button></div>
+      <div class="sr"><span>Pulihkan<small>Ganti file dari cadangan</small></span><button id="sr2">Pilih file</button></div>
+    </div>
+    <input type="file" id="sf" accept=".json,application/json" hidden>
+
+    <p class="ft">MF Code · Versi 1.0</p>
+    <button id="sx" class="cl">Tutup</button>
+  </div></div>
+  <div id="qb"></div>
+  <nav id="nav">
+    <button data-v="wel"><img src="logo.png" alt="">MF code</button>
+    <button data-v="edit" class="on"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Editor</button>
+    <button data-v="files"><svg viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z"/></svg>File</button>
+    <button data-v="cloud"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.5 1.5A3.5 3.5 0 007 18z"/></svg>Awan</button>
+    <button data-v="term"><svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h8"/></svg>CMD</button>
+  </nav>
+</div>
+<div id="tm"><div></div></div>
+<div id="md"><div><p id="mt"></p><input id="mi"><div class="bar"><button id="mc">Batal</button><button id="mo">OK</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s),K='kodeku.v1';
+let files=[],cur=0,view='edit',pm='m',timer,res=[];
+try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.files&&d.files.length){files=d.files;cur=Math.min(d.cur||0,files.length-1)}}catch(e){}
+if(!files.length)files=[
+{name:'index.html',content:'<!DOCTYPE html>\n<html lang="id">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n  <title>Halo</title>\n  <link rel="stylesheet" href="style.css">\n<\/head>\n<body>\n  <h1>Halo, dunia</h1>\n  <button id="b">Ketuk saya</button>\n  <script src="app.js"><\/script>\n<\/body>\n</html>\n'},
+{name:'style.css',content:'body {\n  font-family: sans-serif;\n  padding: 24px;\n  background: #f4f7f9;\n}\n\nh1 {\n  color: #1d6f5a;\n}\n'},
+{name:'app.js',content:'const tombol = document.getElementById("b");\nlet n = 0;\n\ntombol.addEventListener("click", () => {\n  n++;\n  tombol.textContent = "Diketuk " + n + " kali";\n});\n'}];
+
+const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const sp=(c,s)=>'<i class="'+c+'">'+E(s)+'</i>';
+const KW='const|let|var|function|return|if|else|for|while|new|class|import|export|from|await|async|true|false|null|undefined|this|switch|case|break|continue|try|catch|throw|of|in|typeof|default';
+const RJ=new RegExp('(\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/)|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`(?:\\\\.|[^`\\\\])*`)|\\b('+KW+')\\b|(\\d+\\.?\\d*)|(\\w+|[\\s\\S])','g');
+const RC=/(\/\*[\s\S]*?\*\/)|("[^"\n]*"|'[^'\n]*')|(#[0-9a-fA-F]{3,8}\b|-?\d*\.?\d+(?:px|em|rem|%|vh|vw|s|ms|deg)?\b)|(@[\w-]+)|([\w-]+)(?=\s*:)|([\s\S])/g;
+const RH=/(<!-[\s\S]*?-{2}>|<![^>]*>)|(<\/?)([a-zA-Z][\w:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)(\/?>)|([^<]+|<)/g;
+function hl(t,x){
+  if(/^html?$/.test(x))return t.replace(RH,(m,c,o,n,a,e,r)=>c?sp('c',c):r?E(r):sp('t',o+n)+a.replace(/("[^"]*"|'[^']*')|([\w:@-]+)|([^"'\w:@-]+)/g,(z,s,k,w)=>s?sp('s',s):k?sp('a',k):E(w))+sp('t',e));
+  if(x==='css')return t.replace(RC,(m,c,s,n,at,p)=>c?sp('c',m):s?sp('s',m):n?sp('n',m):at?sp('k',m):p?sp('a',m):E(m));
+  if(x==='js'||x==='json')return t.replace(RJ,(m,c,s,k,n)=>c?sp('c',m):s?sp('s',m):k?sp('k',m):n?sp('n',m):E(m));
+  return E(t)}
+const ext=()=>(files[cur].name.split('.').pop()||'').toLowerCase();
+
+const ta=$('#ta'),pre=$('#hl'),gt=$('#gt');let nl=0;
+function jsErr(c){try{new Function(c);return null}catch(e){const M=e.message,L=c.split('\n');let a=1,b=L.length;
+  if(!/end of input/i.test(M))while(a<b){const k=(a+b)>>1;let ok=0;try{new Function(L.slice(0,k).join('\n'))}catch(x){ok=x.message===M}if(ok)b=k;else a=k+1}
+  return{m:M,l:b}}}
+let BN=-1,AC=null,SND=localStorage.getItem('kodeku.snd')!=='0';
+function beep(){if(!SND)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();[880,620].forEach((fr,k)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+k*.11;o.type='square';o.frequency.value=fr;g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.001,t+.1);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.1)})}catch(e){}}
+function cssErr(c){const o=[],st=[];let l=1,i=0,n=c.length;
+  while(i<n){const ch=c[i];
+    if(ch==='\n'){l++;i++}
+    else if(ch==='/'&&c[i+1]==='*'){const e=c.indexOf('*/',i+2);if(e<0){o.push({l,m:'Komentar /* belum ditutup'});break}l+=(c.slice(i,e+2).match(/\n/g)||[]).length;i=e+2}
+    else if(ch==='"'||ch==="'"){let k=i+1;while(k<n&&c[k]!==ch&&c[k]!=='\n'){if(c[k]==='\\')k++;k++}if(c[k]!==ch)o.push({l,m:'Tanda kutip belum ditutup'});i=c[k]===ch?k+1:k}
+    else if(ch==='{'){st.push(l);i++}
+    else if(ch==='}'){if(st.length)st.pop();else o.push({l,m:'at-rule or selector expected'});i++}
+    else i++}
+  st.forEach(x=>o.push({l:x,m:'} expected (kurung { belum ditutup)'}));return o}
+function live(){const out=[];files.forEach(f=>{const t=f.content;if(/\.css$/i.test(f.name))cssErr(t).forEach(r=>out.push({f:f.name,l:r.l,m:'CSS: '+r.m}));
+  if(/\.html?$/i.test(f.name)){out.push(...lint(f));{const rs=/<style([^>]*)>([\s\S]*?)<\/style>/gi;let q;while((q=rs.exec(t)))cssErr(q[2]).forEach(r=>out.push({f:f.name,l:ln(t,q.index+q[0].indexOf('>')+1)+r.l-1,m:'CSS: '+r.m}))}
+    if(/<[a-zA-Z\/][^<>]*$/.test(t))out.push({f:f.name,l:ln(t,t.length),m:'Tag tidak lengkap di akhir file'});
+    const re=/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi;let m;
+    while((m=re.exec(t))){if(/type\s*=/i.test(m[1])&&!/text\/javascript/i.test(m[1]))continue;
+      const r=jsErr(m[2]);if(r)out.push({f:f.name,l:ln(t,m.index+m[0].indexOf('>')+1)+r.l-1,m:'JS: '+r.m})}}
+  else if(/\.js$/i.test(f.name)){const r=jsErr(t);if(r)out.push({f:f.name,l:r.l,m:'JS: '+r.m})}});
+  window.LE=out;if(BN>=0&&out.length>BN)beep();BN=out.length;$('#le').innerHTML=out.map((x,i)=>'<button data-e="'+i+'"><b>'+E(x.f)+':'+x.l+'</b>'+E(x.m)+'</button>').join('')}
+$('#le').addEventListener('click',e=>{const b=e.target.closest('button'),x=b&&window.LE[+b.dataset.e];if(x)jump(x.f,x.l)});
+function draw(){clearTimeout(window.lt);window.lt=setTimeout(live,250);pre.innerHTML=hl(ta.value,ext())+'\n';const n=ta.value.split('\n').length;if(n!==nl){nl=n;gt.textContent=Array.from({length:n},(_,i)=>i+1).join('\n')}}
+function sync(){pre.scrollTop=gt.scrollTop=ta.scrollTop;pre.scrollLeft=ta.scrollLeft}
+function load(){ta.value=files[cur].content;nl=0;draw();$('#hn').textContent=files[cur].name;tabs();sync()}
+function tabs(){$('#tabs').innerHTML=files.map((f,i)=>'<button class="tab'+(i===cur?' on':'')+'" data-i="'+i+'">'+E(f.name)+'</button>').join('')}
+function save(){$('#st').textContent='Menyimpan…';clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem(K,JSON.stringify({files,cur}));$('#st').textContent='Tersimpan'}catch(e){$('#st').textContent='Gagal simpan'}},500)}
+function show(v){view=v;['edit','files','find','prev','cloud','wel','term'].forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(v==='find'?'edit':v)));
+  $('#un').style.visibility=$('#re').style.visibility=v==='edit'?'visible':'hidden';
+  if(v==='files')fl();if(v==='find')find();if(v==='prev')run();if(v==='cloud')cloudUI();if(v==='term')termUI();$('#hp').textContent=v==='prev'?'Editor':'Preview';document.body.classList.toggle('wl',v==='wel');if(v==='wel')welUI()}
+$('#hp').onclick=()=>show(view==='prev'?'edit':'prev');
+$('#hcari').onclick=()=>show(view==='find'?'edit':'find');
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'&&view==='edit'){e.preventDefault();show('find');setTimeout(()=>$('#q').focus(),50)}});
+ta.addEventListener('input',()=>{files[cur].content=ta.value;draw();sync();save()});
+ta.addEventListener('scroll',sync);
+ta.addEventListener('focus',()=>document.body.classList.add('kb'));
+ta.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==ta)document.body.classList.remove('kb')},150));
+function ins(s){ta.focus();if(!document.execCommand('insertText',false,s)){ta.setRangeText(s,ta.selectionStart,ta.selectionEnd,'end');ta.dispatchEvent(new Event('input'))}}
+const PR={'(':')','[':']','{':'}','"':'"',"'":"'"},CL=')]}"\'';
+ta.addEventListener('keydown',e=>{
+  if(e.key==='Tab'){e.preventDefault();ins(' '.repeat(window.TB||2))}
+  else if(e.key==='Enter'){e.preventDefault();const v=ta.value,s=ta.selectionStart,ls=v.lastIndexOf('\n',s-1)+1,ind=v.slice(ls,s).match(/^\s*/)[0],pc=v[s-1],nc=v[s];
+    if(({'{':'}','[':']','(':')','>':'<'})[pc]===nc&&nc){ins('\n'+ind+'  \n'+ind);ta.setSelectionRange(s+ind.length+3,s+ind.length+3)}
+    else ins('\n'+ind+(/[{[(]/.test(pc)?'  ':''))}});
+ta.addEventListener('beforeinput',e=>{
+  if(e.inputType!=='insertText'||!e.data||e.data.length!==1||ta.selectionStart!==ta.selectionEnd)return;
+  const d=e.data,s=ta.selectionStart,v=ta.value;
+  if(CL.includes(d)&&v[s]===d){e.preventDefault();ta.setSelectionRange(s+1,s+1);return}
+  if(PR[d]&&!(/["']/.test(d)&&/\w/.test(v[s-1]||''))){e.preventDefault();ins(d+PR[d]);ta.setSelectionRange(s+1,s+1)}});
+$('#un').onclick=()=>{ta.focus();document.execCommand('undo')};
+$('#re').onclick=()=>{ta.focus();document.execCommand('redo')};
+const qb=$('#qb');
+qb.innerHTML=['⇥','<','>','/','"','=','{','}','(',')',';',':','#','.','!','Selesai'].map(k=>'<button>'+k+'</button>').join('');
+qb.addEventListener('pointerdown',e=>e.preventDefault());
+qb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.textContent;if(k==='Selesai')ta.blur();else ins(k==='⇥'?'  ':k)});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)return;const i=+b.dataset.i;
+  if(i===cur&&view==='edit'){const m=$('#tm');m.firstElementChild.innerHTML='<p>'+E(files[i].name)+'</p><button data-a="r">Ganti nama</button><button data-a="d">Unduh</button><button data-a="t">Tutup file</button>'+(files[i].name.includes('/')?'<button data-a="g">Tutup folder '+E(files[i].name.replace(/[^/]*$/,''))+'</button>':'')+'<button data-a="x" class="dg">Hapus</button><button data-a="c">Batal</button>';m.dataset.i=i;m.classList.add('on');return}
+  cur=i;load();save();show('edit')});
+$('#tm').addEventListener('click',e=>{const m=$('#tm'),b=e.target.closest('button');if(e.target===m||b)m.classList.remove('on');if(!b)return;const i=+m.dataset.i,f=files[i],a=b.dataset.a;
+  if(a==='d')dl(new Blob([f.content],{type:'text/plain'}),f.name);
+  if(a==='t'||a==='g'){const dr=f.name.replace(/[^/]*$/,''),rm=a==='t'?[f]:files.filter(x=>x.name.startsWith(dr));
+    if(rm.length>=files.length)return ask('Minimal harus ada satu file. Pakai Tutup folder di tab File untuk menutup semua.','',()=>{},false);
+    const go=()=>{files=files.filter(x=>!rm.includes(x));cur=Math.min(i,files.length-1);load();fl();save()};
+    if(a==='t'&&!dirty(rm))return go();
+    return ask((a==='t'?'Tutup '+f.name:'Tutup folder '+dr+' ('+rm.length+' file)')+'?'+(dirty(rm)?' Ada perubahan yang belum disimpan ke folder.':'')+' File asli di folder tidak ikut terhapus.','',go,false)}
+  if(a==='r')ask('Ganti nama file',f.name,n=>{if(okName(n,i)){f.name=n;load();fl();save()}});
+  if(a==='x'){if(files.length<2)return ask('Minimal harus ada satu file.','',()=>{},false);
+    ask('Hapus '+f.name+'?','',()=>{files.splice(i,1);cur=Math.min(cur,files.length-1);load();fl();save()},false)}});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+/* modal */
+function ask(t,v,cb,input=true){$('#mt').textContent=t;const i=$('#mi');i.style.display=input?'':'none';i.value=v||'';$('#md').classList.add('on');if(input)setTimeout(()=>i.focus(),50);
+  $('#mc').onclick=()=>$('#md').classList.remove('on');
+  $('#mo').onclick=()=>{$('#md').classList.remove('on');cb(i.value.trim())}}
+const okName=(n,self)=>n&&!/^\/|\\|\.\./.test(n)&&!files.some((f,i)=>f.name===n&&i!==self);
+const uniq=n=>{let r=n,i=2;while(files.some(f=>f.name===r)){const p=n.lastIndexOf('.');r=p>0?n.slice(0,p)+'-'+i+n.slice(p):n+'-'+i;i++}return r};
+
+/* file */
+const size=n=>n<1024?n+' B':(n/1024).toFixed(1)+' KB';
+function fl(){$('#fl').innerHTML=files.map((f,i)=>'<div class="row"><button class="nm'+(i===cur?' on':'')+'" data-a="o" data-i="'+i+'">'+E(f.name)+'<small>'+size(new Blob([f.content]).size)+'</small></button><button data-a="r" data-i="'+i+'">Nama</button><button data-a="d" data-i="'+i+'">Unduh</button><button class="dg" data-a="x" data-i="'+i+'">Hapus</button></div>').join('')}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+$('#fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,f=files[i];
+  if(b.dataset.a==='o'){cur=i;load();save();show('edit')}
+  if(b.dataset.a==='d')dl(new Blob([f.content],{type:'text/plain'}),f.name);
+  if(b.dataset.a==='r')ask('Ganti nama file',f.name,n=>{if(okName(n,i)){f.name=n;load();fl();save()}});
+  if(b.dataset.a==='x'){if(files.length<2)return ask('Minimal harus ada satu file.','',()=>{},false);
+    ask('Hapus '+f.name+'?','',()=>{files.splice(i,1);cur=Math.min(cur,files.length-1);load();fl();save()},false)}});
+$('#nw').onclick=()=>ask('Nama file baru','halaman.html',n=>{if(okName(n)){files.push({name:n,content:''});cur=files.length-1;load();save();show('edit')}});
+$('#op').onclick=()=>$('#fi').click();
+let DH=null,DT,LW=new Map();
+async function rd(d,p,a){for await(const [n,h] of d.entries()){if(n==='node_modules'||n==='.git')continue;
+  if(h.kind==='directory')await rd(h,p+n+'/',a);
+  else if(/\.(html?|css|js|json|svg|txt|md|xml|py)$/i.test(n)){const f=await h.getFile();if(f.size<1e6)a.push({name:p+n,content:await f.text()})}}}
+async function wr(path,c){const P=path.split('/');let d=DH;for(const s of P.slice(0,-1))d=await d.getDirectoryHandle(s,{create:true});
+  const w=await(await d.getFileHandle(P[P.length-1],{create:true})).createWritable();await w.write(c);await w.close()}
+async function sdisk(){if(!DH)return;try{for(const f of files)if(LW.get(f.name)!==f.content){await wr(f.name,f.content);LW.set(f.name,f.content)}$('#st').textContent='Tersimpan · '+DH.name}catch(e){$('#st').textContent='Gagal tulis folder'}}
+const _sv=save;save=function(){_sv();clearTimeout(DT);DT=setTimeout(()=>{if(DH&&files.some(f=>LW.get(f.name)!==f.content))$('#st').textContent='Belum disimpan ke folder ●'},700)};
+$('#sv').onclick=()=>{if(DH)sdisk();else dl(new Blob([files[cur].content],{type:'text/plain'}),files[cur].name)};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();$('#sv').click()}});
+const dirty=l=>DH&&l.some(f=>LW.get(f.name)!==f.content);
+$('#cf').onclick=()=>ask('Tutup semua file'+(DH?' dan putuskan folder "'+DH.name+'"':'')+'?'+(dirty(files)?' Ada perubahan yang belum disimpan ke folder!':'')+' File di folder asli tidak dihapus.','',()=>{files=[{name:'index.html',content:''}];cur=0;DH=null;LW=new Map();load();save();show('files')},false);
+$('#st').onclick=()=>{if(DH)ask('Putuskan sinkron dengan folder '+DH.name+'?','',()=>{DH=null;$('#st').textContent='Sinkron dimatikan'},false)};
+$('#of').onclick=async()=>{if(!window.showDirectoryPicker)return openInput();let d;try{d=await showDirectoryPicker({mode:'readwrite'})}catch(e){return e.name==='AbortError'?0:openInput()}
+  const a=[];await rd(d,'',a);if(!a.length)return;recAdd({k:'folder',name:d.name,files:a,h:d});
+  ask('Ganti semua file di editor dengan '+a.length+' file dari folder "'+d.name+'"? Perubahan akan otomatis ditulis ke folder ini.','',()=>{files=a;DH=d;LW=new Map(a.map(f=>[f.name,f.content]));const x=a.findIndex(f=>/^index\.html?$/i.test(f.name));cur=x>=0?x:0;load();save();show('files')},false)};
+function openInput(){const i=document.createElement('input');i.type='file';i.webkitdirectory=true;i.multiple=true;
+  i.onchange=async()=>{const a=[];for(const f of i.files){const p=f.webkitRelativePath.split('/').slice(1).join('/');
+    if(p&&!/(^|\/)(node_modules|\.git)\//.test(p)&&/\.(html?|css|js|json|svg|txt|md|xml|py)$/i.test(p)&&f.size<1e6)a.push({name:p,content:await f.text()})}recAdd({k:'folder',name:i.files[0]?i.files[0].webkitRelativePath.split('/')[0]:'folder',files:a});
+    if(!a.length)return;
+    ask('Ganti semua file di editor dengan '+a.length+' file dari folder ini?','',()=>{files=a;const x=a.findIndex(f=>/^index\.html?$/i.test(f.name));cur=x>=0?x:0;load();save();show('files')},false)};
+  i.click()};
+$('#fi').onchange=async e=>{for(const f of e.target.files){const c=await f.text();files.push({name:uniq(f.name),content:c});recAdd({k:'file',name:f.name,files:[{name:f.name,content:c}]})}
+  e.target.value='';cur=files.length-1;load();save();show('edit')};
+function crc(b){let t=crc.t;if(!t){t=crc.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t.push(c>>>0)}}let r=-1;for(const x of b)r=t[(r^x)&255]^(r>>>8);return(r^-1)>>>0}
+function zip(fs){const en=new TextEncoder(),P=[],C=[];let off=0,cs=0;
+  for(const f of fs){const n=en.encode(f.name),d=en.encode(f.content),c=crc(d),L=true;
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,L);h.setUint16(4,20,L);h.setUint16(6,0x800,L);h.setUint32(14,c,L);h.setUint32(18,d.length,L);h.setUint32(22,d.length,L);h.setUint16(26,n.length,L);
+    P.push(h.buffer,n,d);
+    const g=new DataView(new ArrayBuffer(46));g.setUint32(0,0x02014b50,L);g.setUint16(4,20,L);g.setUint16(6,20,L);g.setUint16(8,0x800,L);g.setUint32(16,c,L);g.setUint32(20,d.length,L);g.setUint32(24,d.length,L);g.setUint16(28,n.length,L);g.setUint32(42,off,L);
+    C.push(g.buffer,n);off+=30+n.length+d.length;cs+=46+n.length}
+  const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,fs.length,true);z.setUint16(10,fs.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
+  return new Blob([...P,...C,z.buffer],{type:'application/zip'})}
+$('#zp').onclick=()=>dl(zip(files),'kodeku-proyek.zip');
+
+/* cari */
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const rx=()=>new RegExp(esc($('#q').value),$('#cs').checked?'g':'gi');
+function find(){const q=$('#q').value,cs=$('#cs').checked,all=$('#sc').value==='a';res=[];
+  if(q){const nq=cs?q:q.toLowerCase();
+    files.forEach((f,fi)=>{if(!all&&fi!==cur)return;f.content.split('\n').forEach((l,li)=>{const h=cs?l:l.toLowerCase();let p=h.indexOf(nq);while(p>-1&&res.length<300){res.push({fi,li,p,l});p=h.indexOf(nq,p+nq.length)}})})}
+  $('#rc').textContent=q?res.length+' hasil'+(res.length>=300?' (dibatasi 300)':''):'Ganti bekerja di file aktif, mulai dari posisi kursor.';
+  $('#rs').innerHTML=res.map((r,i)=>{const a=Math.max(0,r.p-20),t=r.l.slice(a,r.p+60),k=r.p-a,n=q.length;
+    return '<button data-k="'+i+'"><b>'+E(files[r.fi].name)+' : '+(r.li+1)+'</b><code>'+E(t.slice(0,k))+'<mark>'+E(t.slice(k,k+n))+'</mark>'+E(t.slice(k+n))+'</code></button>'}).join('')}
+function go(r){cur=r.fi;load();save();show('edit');const L=files[cur].content.split('\n');let o=r.p;for(let i=0;i<r.li;i++)o+=L[i].length+1;
+  setTimeout(()=>{ta.focus();ta.setSelectionRange(o,o+$('#q').value.length);ta.scrollTop=Math.max(0,(r.li-3)*20);sync()},60)}
+$('#rs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(res[+b.dataset.k])});
+['q','cs','sc'].forEach(i=>$('#'+i).addEventListener('input',find));
+$('#r1').onclick=()=>{if(!$('#q').value)return;const r=rx(),c=files[cur].content;r.lastIndex=ta.selectionStart;let m=r.exec(c);if(!m){r.lastIndex=0;m=r.exec(c)}if(!m)return;
+  const rp=$('#rp').value;files[cur].content=c.slice(0,m.index)+rp+c.slice(m.index+m[0].length);load();save();ta.setSelectionRange(m.index+rp.length,m.index+rp.length);find()};
+$('#ra').onclick=()=>{if(!$('#q').value)return;const r=rx(),rp=$('#rp').value,all=$('#sc').value==='a';let n=0;
+  files.forEach((f,i)=>{if(all||i===cur)f.content=f.content.replace(r,()=>(n++,rp))});load();save();find();$('#rc').textContent=n+' diganti'};
+
+/* preview */
+function build(){let f=files[cur];if(!/\.html?$/i.test(f.name))f=files.find(x=>/^index\.html?$/i.test(x.name))||files.find(x=>/\.html?$/i.test(x.name));if(!f)return null;PF=f;
+  const dir=f.name.replace(/[^/]*$/,''),g=n=>files.find(x=>x.name===dir+n.replace(/^\.\//,''))||files.find(x=>x.name===n.replace(/^\.\//,''));
+  return f.content.replace(/<link[^>]*?href=["']([^"']+)["'][^>]*>/gi,(m,h)=>{const q=g(h);return q&&/\.css$/i.test(h)?'<style>/*@@S:'+q.name+'@@*/'+q.content+'/*@@E@@*/</style>':m})
+    .replace(/<script([^>]*?)src=["']([^"']+)["']([^>]*)>\s*<\/script>/gi,(m,a,s,b)=>{const q=g(s);return q?'<script'+a+b+'>/*@@S:'+q.name+'@@*/'+q.content.replace(/<\/script/gi,'<\\/script')+'/*@@E@@*/<\/script>':m})}
+function fit(){const W=pm==='m'?390:1280,w=$('#pw').clientWidth,s=Math.min(1,w/W),fr=$('#fr'),h=$('#pw').clientHeight;
+  fr.style.width=W+'px';fr.style.height=h/s+'px';fr.style.transform='scale('+s+')';$('#bx').style.width=W*s+'px'}
+const PYH_LAMA=c=>'<body style="margin:0;background:#101820;color:#dfe8ef;font:14px/1.5 monospace;padding:12px"><pre id="o" style="white-space:pre-wrap;margin:0">Memuat Python...</pre><script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"><\/script><script>(async()=>{const o=document.getElementById("o");try{const p=await loadPyodide();o.textContent="";const w=t=>o.textContent+=t+"\\n";p.setStdout({batched:w});p.setStderr({batched:w});p.setStdin({stdin:()=>prompt("input()")});await p.runPythonAsync('+JSON.stringify(c).replace(/</g,'\\u003c')+')}catch(e){o.textContent+=e.message}})()<\/script>';
+const PYH=c=>{const kode=JSON.stringify(c).replace(/</g,'\\u003c');
+  return '<body style="margin:0;background:#101820;color:#dfe8ef;font:14px/1.5 monospace;padding:8px">'+
+  '<canvas id="c" tabindex="0" style="display:block;max-width:100%;height:auto;background:#000;touch-action:none;outline:none"></canvas>'+
+  '<pre id="o" style="white-space:pre-wrap;margin:8px 0 0">Memuat Python...</pre>'+
+  '<script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"><\/script>'+
+  '<script>(async()=>{const o=document.getElementById("o");try{const p=await loadPyodide();o.textContent="";'+
+  'const w=t=>o.textContent+=t+"\\n";p.setStdout({batched:w});p.setStderr({batched:w});p.setStdin({stdin:()=>prompt("input()")});'+
+  'const cv=document.getElementById("c");p.canvas.setCanvas2D(cv);cv.focus();cv.addEventListener("pointerdown",()=>cv.focus());'+
+  'const src='+kode+';await p.loadPackagesFromImports(src);await p.runPythonAsync(src)}catch(e){o.textContent+=e.message}})()<\/script>'};
+function run(){if(ext()==='py'){$('#fr').srcdoc=PYH(files[cur].content);fit();return}let h=build();if(h!=null)h=prep(h);$('#fr').srcdoc=h==null?'<p style="font:16px sans-serif;padding:16px;color:#555">Belum ada file HTML untuk ditampilkan.</p>':h;fit()}
+function mode(m){pm=m;$('#pm').classList.toggle('on',m==='m');$('#pd').classList.toggle('on',m==='d');fit()}
+$('#pm').onclick=()=>mode('m');$('#pd').onclick=()=>mode('d');$('#pr').onclick=run;
+addEventListener('resize',()=>{if(view==='prev')fit()});
+
+/* error */
+let PF=null,SEG=[],ERR=[];
+function ln(s,i){let n=1;for(let k=s.indexOf('\n');k>-1&&k<i;k=s.indexOf('\n',k+1))n++;return n}
+function lint(f){const out=[];if(!f)return out;const t=f.content,V=/^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i,O=/^(p|li|dt|dd|tr|td|th|thead|tbody|tfoot|option|html|head|body)$/i,st=[],re=/<!-{2}[\s\S]*?-{2}>|<(\/?)([a-zA-Z][\w:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;let m;
+  const add=(l,x)=>out.push({f:f.name,l,m:x});
+  while((m=re.exec(t))){if(!m[2])continue;const n=m[2].toLowerCase(),l=ln(t,m.index);
+    if(m[1]){if(V.test(n))continue;let k=st.length-1;while(k>=0&&st[k].n!==n)k--;
+      if(k<0)add(l,'Tag penutup </'+n+'> tidak punya pasangan pembuka');
+      else{for(let j=st.length-1;j>k;j--)if(!O.test(st[j].n))add(st[j].l,'Tag <'+st[j].n+'> belum ditutup');st.length=k}}
+    else{if(n==='link'||n==='script'){const a=/\b(?:href|src)\s*=\s*["']([^"']+)["']/i.exec(m[3]);
+        if(a&&!/^(https?:)?\/\/|^data:|^#/i.test(a[1])&&(n==='script'||/\.css$/i.test(a[1]))&&!files.some(x=>x.name===f.name.replace(/[^/]*$/,'')+a[1].replace(/^\.\//,'')||x.name===a[1].replace(/^\.\//,'')))add(l,'File "'+a[1]+'" tidak ditemukan di proyek')}
+      if(!V.test(n)&&!/\/$/.test(m[3])){st.push({n,l});if(n==='script'||n==='style'){const e=t.toLowerCase().indexOf('</'+n,re.lastIndex);if(e>-1)re.lastIndex=e}}}}
+  st.forEach(s=>{if(!O.test(s.n))add(s.l,'Tag <'+s.n+'> belum ditutup')});return out}
+function prep(h){SEG=[];const re=/\/\*@@S:(.+?)@@\*\/[\s\S]*?\/\*@@E@@\*\//g;let m;
+  while((m=re.exec(h)))SEG.push({n:m[1],a:ln(h,m.index),b:ln(h,m.index+m[0].length)});
+  ERR=lint(PF);showErr();
+  const cat='<script>(function(){function M(){var d=Object.create(null);return{getItem:function(k){return k in d?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d=Object.create(null)},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){try{window[n].getItem("x")}catch(e){try{Object.defineProperty(window,n,{value:M(),configurable:true})}catch(x){}}})})();addEventListener("error",function(e){parent.postMessage({k:"kodeku",m:e.message,l:e.lineno},"*")});addEventListener("unhandledrejection",function(e){parent.postMessage({k:"kodeku",m:"Promise ditolak: "+(e.reason&&e.reason.message||e.reason)},"*")});<\/script>';
+  return /<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,x=>x+cat):cat+h}
+function showErr(){$('#er').innerHTML=ERR.map((x,i)=>'<button data-e="'+i+'"><b>'+E(x.f)+(x.l?':'+x.l:'')+'</b>'+E(x.m)+'</button>').join('');fit()}
+function where(l){for(const s of SEG)if(l>=s.a&&l<=s.b)return{f:s.n,l:l-s.a+1};let sh=0;for(const s of SEG)if(s.b<l)sh+=s.b-s.a;return{f:PF?PF.name:'',l:l-sh}}
+function jump(n,l){const i=files.findIndex(x=>x.name===n);if(i<0)return;cur=i;load();save();show('edit');l=l||1;const L=files[cur].content.split('\n');let o=0;for(let k=0;k<l-1&&k<L.length;k++)o+=L[k].length+1;
+  setTimeout(()=>{ta.focus();ta.setSelectionRange(o,o+(L[l-1]||'').length);ta.scrollTop=Math.max(0,(l-4)*20);sync()},60)}
+$('#er').addEventListener('click',e=>{const b=e.target.closest('button'),x=b&&ERR[+b.dataset.e];if(x&&x.f)jump(x.f,x.l)});
+addEventListener('message',e=>{const d=e.data;if(!d||d.k!=='kodeku'||e.source!==$('#fr').contentWindow)return;
+  const w=d.l?where(d.l):{f:'',l:0};if(ERR.length>=50||ERR.some(x=>x.f===w.f&&x.l===w.l&&x.m===d.m))return;ERR.push({f:w.f,l:w.l,m:d.m});showErr()});
+
+/* awan */
+const msg=t=>{$('#cm').textContent=t};
+async function T(fn,ok){try{msg('Memproses…');const r=await fn();msg(r||ok)}catch(e){msg('Gagal: '+e.message)}}
+const b64e=s=>{let x='';new TextEncoder().encode(s).forEach(c=>x+=String.fromCharCode(c));return btoa(x)};
+const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,'')),c=>c.charCodeAt(0)));
+
+/* GitHub */
+function ghCfg(){try{return JSON.parse(localStorage.getItem('kodeku.gh')||'{}')}catch(e){return{}}}
+function ghSave(){const c={token:$('#gk').value.trim(),repo:$('#gr').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/$/,''),branch:$('#gb').value.trim()||'main',path:$('#gp').value.trim().replace(/^\/|\/$/g,'')};
+  if(!c.token||!/^[\w.-]+\/[\w.-]+$/.test(c.repo))throw new Error('Isi token dan repo (pemilik/nama)');
+  localStorage.setItem('kodeku.gh',JSON.stringify(c));return c}
+async function ghReq(p,o){const c=ghCfg();o=o||{};
+  const r=await fetch('https://api.github.com/repos/'+c.repo+p,{method:o.method||'GET',body:o.body,headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json','Content-Type':'application/json'}});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}throw new Error(r.status+' '+m)}return r.json()}
+const gref=()=>'?ref='+encodeURIComponent(ghCfg().branch);
+const gpath=n=>(ghCfg().path?ghCfg().path+'/':'')+n;
+async function ghPush(f,m,force){const c=ghCfg(),p=encodeURI(gpath(f.name));let sha;
+  try{sha=(await ghReq('/contents/'+p+gref())).sha}catch(e){if(!/^404/.test(e.message))throw e}
+  if(sha&&sha!==f.sha&&!force)throw new Error('BENTROK');
+  const b={message:m,content:b64e(f.content),branch:c.branch};if(sha)b.sha=sha;
+  const r=await ghReq('/contents/'+p,{method:'PUT',body:JSON.stringify(b)});f.sha=r.content.sha;save()}
+function doPush(f,m,force){T(async()=>{try{await ghPush(f,m,force)}catch(e){
+  if(e.message==='BENTROK'){ask(f.name+' di GitHub berbeda dengan versi terakhir yang kamu ambil. Timpa dengan versi HP?','',()=>doPush(f,m,true),false);return 'Menunggu konfirmasi'}throw e}},'Terkirim: '+f.name)}
+async function ghList(){ghSave();const c=ghCfg(),d=await ghReq('/contents'+(c.path?'/'+encodeURI(c.path):'')+gref());
+  if(!Array.isArray(d))throw new Error('Bukan folder');const ok=/\.(html?|css|js|json|svg|txt|md)$/i;
+  $('#gx').innerHTML=(c.path?'<div class="row"><button class="nm" data-d="..">⬆ Naik satu folder</button></div>':'')+d.filter(x=>x.type==='dir'||ok.test(x.name)).map(x=>'<div class="row"><button class="nm" data-'+(x.type==='dir'?'d':'o')+'="'+E(x.path)+'">'+(x.type==='dir'?'📁 ':'')+E(x.name)+'</button></div>').join('');
+  return d.length+' item di '+(c.path||'akar')}
+function ghOpen(path){T(async()=>{const r=await ghReq('/contents/'+encodeURI(path)+gref());if(!r.content)throw new Error('File terlalu besar atau bukan teks');
+  const ct=b64d(r.content),i=files.findIndex(x=>x.name===r.name);
+  const put=()=>{if(i>-1){files[i].content=ct;files[i].sha=r.sha;cur=i}else{files.push({name:r.name,content:ct,sha:r.sha});cur=files.length-1}load();save();show('edit')};
+  if(i>-1&&files[i].content!==ct)ask('Timpa file lokal '+r.name+' dengan versi GitHub?','',put,false);else put();
+  return 'Dibuka: '+r.name},'')}
+$('#gs').onclick=()=>T(async()=>{ghSave();return 'Pengaturan GitHub tersimpan'},'');
+$('#gl').onclick=()=>T(ghList,'');
+$('#g1').onclick=()=>{const f=files[cur];ask('Pesan commit','Update '+f.name,m=>T(async()=>{ghSave();doPush(f,m||'Update '+f.name)},''))};
+$('#ga').onclick=()=>ask('Pesan commit','Update dari Kodeku',m=>T(async()=>{ghSave();let n=0;const skip=[];
+  for(const f of files){try{await ghPush(f,m||'Update dari Kodeku');n++}catch(e){if(e.message==='BENTROK')skip.push(f.name);else throw e}}
+  return n+' file terkirim'+(skip.length?'. Dilewati karena beda di GitHub: '+skip.join(', ')+' (kirim satu per satu untuk menimpa)':'')},''));
+$('#gx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.d!==undefined){const c=ghCfg();c.path=b.dataset.d==='..'?c.path.split('/').slice(0,-1).join('/'):b.dataset.d;$('#gp').value=c.path;T(ghList,'')}
+  else if(b.dataset.o)ghOpen(b.dataset.o)});
+
+/* Firebase */
+const fbCfg=()=>{try{return JSON.parse(localStorage.getItem('kodeku.fb')||'null')}catch(e){return null}};
+let FBP=null;
+function fbInit(){return FBP||(FBP=(async()=>{const cfg=fbCfg();if(!cfg)throw new Error('Simpan config Firebase dulu');const B='https://www.gstatic.com/firebasejs/10.12.2/';
+  const [a,au,st]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+  const app=a.initializeApp(cfg);return{au,st,auth:au.getAuth(app),db:st.getFirestore(app)}})().catch(e=>{FBP=null;throw e}))}
+function cloudUI(){const c=ghCfg();$('#gk').value=c.token||'';$('#gr').value=c.repo||'';$('#gb').value=c.branch||'';$('#gp').value=c.path||'';
+  const fc=fbCfg();if(fc&&!$('#fc').value)$('#fc').value=JSON.stringify(fc,null,1);
+  if(fc&&!FBP)fbInit().then(f=>f.au.onAuthStateChanged(f.auth,u=>{$('#fm').textContent=u?'Masuk sebagai '+u.email:'Belum masuk'})).catch(e=>{$('#fm').textContent='Firebase: '+e.message})}
+$('#fs').onclick=()=>{const o={};$('#fc').value.replace(/["']?(\w+)["']?\s*:\s*["']([^"']+)["']/g,(m,k,v)=>{o[k]=v});
+  if(!o.apiKey||!o.projectId)return msg('Config belum lengkap (perlu apiKey dan projectId)');
+  localStorage.setItem('kodeku.fb',JSON.stringify(o));msg('Config tersimpan. Muat ulang halaman agar terpakai.')};
+const fbAuth=reg=>T(async()=>{const f=await fbInit(),e=$('#fe').value.trim(),p=$('#fw').value;if(!e||!p)throw new Error('Isi email dan kata sandi');
+  await(reg?f.au.createUserWithEmailAndPassword:f.au.signInWithEmailAndPassword)(f.auth,e,p);return 'Berhasil masuk'},'');
+$('#fi2').onclick=()=>fbAuth(false);$('#fd').onclick=()=>fbAuth(true);
+$('#fo').onclick=()=>T(async()=>{const f=await fbInit();await f.au.signOut(f.auth);return 'Sudah keluar'},'');
+$('#fu').onclick=()=>T(async()=>{const f=await fbInit(),u=f.auth.currentUser;if(!u)throw new Error('Belum masuk');
+  await f.st.setDoc(f.st.doc(f.db,'kodeku',u.uid),{files:JSON.stringify(files.map(x=>({name:x.name,content:x.content}))),updated:Date.now()});return files.length+' file terkirim ke Firebase'},'');
+$('#fv').onclick=()=>T(async()=>{const f=await fbInit(),u=f.auth.currentUser;if(!u)throw new Error('Belum masuk');
+  const s=await f.st.getDoc(f.st.doc(f.db,'kodeku',u.uid));if(!s.exists())throw new Error('Belum ada data di Firebase');const arr=JSON.parse(s.data().files);
+  ask('Ganti semua file di HP dengan '+arr.length+' file dari Firebase?','',()=>{files=arr;cur=0;load();save();msg('Diambil '+arr.length+' file')},false);return 'Menunggu konfirmasi'},'');
+
+/* welcome */
+const IDBP=new Promise(r=>{try{const q=indexedDB.open('mfawdzi-recent',1);q.onupgradeneeded=()=>q.result.createObjectStore('r',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+const rq=(db,m,fn)=>new Promise(r=>{try{const q=fn(db.transaction('r',m).objectStore('r'));q.onsuccess=()=>r(q.result===undefined?true:q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
+async function recAll(){const db=await IDBP;if(!db)return[];const a=await rq(db,'readonly',s=>s.getAll());return(Array.isArray(a)?a:[]).sort((x,y)=>y.t-x.t)}
+async function recAdd(r){const db=await IDBP;if(!db||!r.files||!r.files.length)return;
+  let n=0;r.files.forEach(f=>n+=f.content.length);if(n>4e6){if(!r.h)return;r.files=null}
+  r.id=r.k+':'+r.name;r.t=Date.now();
+  if(await rq(db,'readwrite',s=>s.put(r))===null&&r.h){delete r.h;await rq(db,'readwrite',s=>s.put(r))}
+  const all=await recAll();for(const x of all.slice(10))await rq(db,'readwrite',s=>s.delete(x.id))}
+async function recOpen(r){
+  if(r.k==='folder'){let a=r.files||[],d=null;
+    if(r.h&&r.h.requestPermission){try{if(await r.h.requestPermission({mode:'readwrite'})==='granted'){const x=[];await rd(r.h,'',x);if(x.length){a=x;d=r.h}}}catch(e){}}
+    if(!a.length)return;
+    ask('Buka folder "'+r.name+'" ('+a.length+' file)? Semua file di editor akan diganti.','',()=>{files=a;DH=d;LW=new Map(d?a.map(f=>[f.name,f.content]):[]);const x=a.findIndex(f=>/^index\.html?$/i.test(f.name));cur=x>=0?x:0;load();save();show('edit')},false)}
+  else if(r.files){r.files.forEach(f=>files.push({name:uniq(f.name),content:f.content}));cur=files.length-1;load();save();show('edit')}}
+let WR=[];
+async function welUI(){const rs=await recAll();WR=rs;
+  const dt=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+  $('#wrc').innerHTML='<button class="wr" data-i="-1"><span>Sesi terakhir</span><small>'+files.length+' file · '+E(files.slice(0,3).map(f=>f.name).join(', '))+(files.length>3?'…':'')+'</small></button>'+rs.map((r,i)=>'<button class="wr" data-i="'+i+'"><span>'+E(r.name)+'</span><small>'+(r.k==='folder'?'Folder':'File')+(r.files?' · '+r.files.length+' file':'')+' · '+dt(r.t)+'</small></button>').join('');
+  let on=true;try{on=localStorage.getItem('kodeku.wel')!=='0'}catch(e){}$('#wsk').checked=on}
+$('#wrc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(i<0)show('edit');else if(WR[i])recOpen(WR[i])});
+$('#wn').onclick=()=>$('#nw').click();$('#wo').onclick=()=>$('#op').click();$('#wf').onclick=()=>$('#of').click();
+$('#wcl').onclick=async()=>{const db=await IDBP;if(db)await rq(db,'readwrite',s=>s.clear());welUI()};
+$('#wsk').onchange=e=>{try{localStorage.setItem('kodeku.wel',e.target.checked?'1':'0')}catch(_){}};
+
+/* tinggi layar saat keyboard muncul */
+const vv=window.visualViewport,app=$('#app');
+function vfit(){app.style.height=(vv?vv.height:innerHeight)+'px';if(view==='prev')fit()}
+if(vv){vv.addEventListener('resize',vfit);vv.addEventListener('scroll',()=>scrollTo(0,0))}vfit();
+
+let wl1=true;try{wl1=localStorage.getItem('kodeku.wel')!=='0'}catch(e){}
+load();show(wl1?'wel':'edit');$('#st').textContent='Tersimpan';
+</script>
+<script>
+(()=>{
+const o=$('#to'),i=$('#ti'),tp=$('#tp');let py=null,H=[],hi=0,repl=false,buf=[],busy=false;
+const w=t=>{o.textContent+=t+'\n';o.scrollTop=o.scrollHeight};
+let CWD='';
+const nf=n=>{const a=files.findIndex(f=>f.name===CWD+n);return a>=0?a:files.findIndex(f=>f.name===n)};
+const PR=()=>'C:\\'+CWD.replace(/\/$/,'').replace(/\//g,'\\')+'>';
+const bad=n=>!n||/^\/|\\|\.\./.test(n)||nf(n)>=0;
+window.termUI=()=>{if(!o.textContent)w('Kodeku Terminal (ketik help)\n');setTimeout(()=>i.focus(),50)};
+async function P(){if(py)return py;w('Memuat Python (sekali saja)...');
+  if(!window.loadPyodide)await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js';s.onload=r;s.onerror=()=>j(new Error('Gagal memuat Python, cek internet'));document.head.appendChild(s)});
+  py=await loadPyodide();const cv=document.createElement('canvas');cv.id='pgc';cv.tabIndex=0;cv.style.cssText='display:none;flex:none;width:100%;max-height:62%;object-fit:contain;background:#000;touch-action:none;outline:none';o.parentNode.insertBefore(cv,o);py.canvas.setCanvas2D(cv);py.setStdout({batched:w});py.setStderr({batched:w});py.setStdin({stdin:()=>prompt('input()')});return py}
+const mount=p=>files.forEach(f=>{try{const d=f.name.replace(/\/?[^/]*$/,'');if(d)p.FS.mkdirTree(d);p.FS.writeFile(f.name,f.content)}catch(e){}});
+async function cmd(l){
+  const a=l.trim().split(/\s+/),c=a[0].toLowerCase(),r=a.slice(1);if(!c)return;
+  if(c==='help')w('dir | ls          daftar file\ntype | cat <f>   isi file\ncls | clear      bersihkan layar\ndel | rm <f>     hapus file\nren | mv <a> <b> ganti nama\ncopy | cp <a> <b> salin file\necho <teks>      cetak teks\npython <f.py>    jalankan file\npython           mode interaktif (exit() untuk keluar)');
+  else if(c==='dir'||c==='ls'){const seen={},out=[];
+    files.forEach(f=>{if(!f.name.startsWith(CWD))return;const rest=f.name.slice(CWD.length),s=rest.indexOf('/');
+      if(s<0){if(rest!=='.gitkeep')out.push(rest+'   ('+f.content.length+' B)')}
+      else{const d=rest.slice(0,s);if(!seen[d]){seen[d]=1;out.unshift('['+d+']')}}});
+    w(out.length?out.join('\n'):'(kosong)')}
+  else if(c==='type'||c==='cat'){const k=nf(r[0]);w(k<0?'File tidak ditemukan: '+(r[0]||''):files[k].content)}
+  else if(c==='cls'||c==='clear')o.textContent='';
+  else if(c==='echo')w(r.join(' '));
+  else if(c==='del'||c==='rm'){const k=nf(r[0]);if(k<0)w('File tidak ditemukan');else if(files.length<2)w('Sisakan minimal 1 file');else{files.splice(k,1);if(k<cur)cur--;else if(cur>=files.length)cur=files.length-1;load();save();w('Dihapus: '+r[0])}}
+  else if(c==='ren'||c==='mv'){const k=nf(r[0]);if(k<0||bad(r[1]))w('Gagal: file tidak ada / nama baru tidak valid');else{files[k].name=r[1];load();save();w('OK')}}
+  else if(c==='copy'||c==='cp'){const k=nf(r[0]);if(k<0||bad(r[1]))w('Gagal: file tidak ada / nama baru tidak valid');else{files.push({name:r[1],content:files[k].content});save();w('OK')}}
+  else if(c==='pip'||c==='pip3'){
+    const nm=r.slice(1).filter(x=>!x.startsWith('-'));
+    if(r[0]!=='install'||!nm.length){w('Pemakaian: pip install nama-paket');return}
+    const p=await P();w('Memasang '+nm.join(', ')+' ...');
+    try{await p.loadPackage('micropip');const mp=p.pyimport('micropip');
+      for(const n of nm)await mp.install(n);
+      w('Berhasil dipasang: '+nm.join(', '))}
+    catch(e){w('Gagal: '+String(e.message).trim().split('\n').pop())}}
+  else if(c==='node'||c==='nodejs'){
+    const k=nf(r[0]);if(!r[0]){w('Pemakaian: node namafile.js');return}
+    if(k<0){w('File tidak ditemukan: '+r[0]);return}
+    const runner=function(code){
+      const S=x=>{try{return typeof x==='string'?x:(JSON.stringify(x,null,1)??String(x))}catch(e){return String(x)}};
+      const P=(...a)=>parent.postMessage({t:'log',m:a.map(S).join(' ')},'*');
+      console.log=console.info=console.debug=P;console.error=console.warn=(...a)=>P('Error:',...a);
+      const AF=Object.getPrototypeOf(async function(){}).constructor;
+      (async()=>{try{await new AF(code)()}catch(e){P('Error: '+e.message)}parent.postMessage({t:'done'},'*')})()};
+    await new Promise(res=>{
+      const fr=document.createElement('iframe');fr.sandbox='allow-scripts';fr.style.display='none';let t;
+      const end=()=>{clearTimeout(t);removeEventListener('message',on);fr.remove();res()};
+      const on=e=>{if(e.source!==fr.contentWindow)return;const d=e.data||{};
+        if(d.t==='log')w(d.m);else if(d.t==='done')setTimeout(end,1000)};
+      addEventListener('message',on);
+      t=setTimeout(()=>{w('Dihentikan: lebih dari 10 detik');end()},10000);
+      fr.srcdoc='<script>('+runner.toString()+')('+JSON.stringify(files[k].content).replace(/</g,'\\u003c')+')<\/script>';
+      document.body.appendChild(fr)})}
+  else if(c==='pwd')w('C:\\'+CWD.replace(/\/$/,'').replace(/\//g,'\\'));
+  else if(c==='mkdir'||c==='md'){const n=(r[0]||'').replace(/\/+$/,'');
+    if(!n||/^\/|\\|\.\./.test(n)){w('Pemakaian: mkdir namafolder');return}
+    if(files.some(f=>f.name.startsWith(CWD+n+'/'))){w('Folder sudah ada');return}
+    files.push({name:CWD+n+'/.gitkeep',content:''});save();w('Folder dibuat: '+n)}
+  else if(c==='touch'){const n=r[0]||'';
+    if(!n||/^\/|\\|\.\./.test(n)){w('Pemakaian: touch namafile');return}
+    if(nf(n)>=0){w('File sudah ada');return}
+    files.push({name:CWD+n,content:''});save();w('File dibuat: '+n)}
+  else if(c==='cd'||c==='chdir'){const n=(r[0]||'').replace(/\/+$/,'');
+    if(!n||n==='/'||n==='\\'){CWD=''}
+    else if(n==='..'){CWD=CWD.replace(/[^/]+\/$/,'')}
+    else if(files.some(f=>f.name.startsWith(CWD+n+'/'))){CWD+=n+'/'}
+    else{w('Folder tidak ditemukan: '+n);return}
+    tp.textContent=PR()}
+  else if(c==='python'||c==='py'||c==='python3'){
+    if(!r[0]){await P();repl=true;buf=[];tp.textContent='>>>';w('Python (Pyodide). Ketik exit() untuk keluar.');return}
+    const k=nf(r[0]);if(k<0){w('File tidak ditemukan: '+r[0]);return}
+    const p=await P();mount(p);
+    try{await p.loadPackagesFromImports(files[k].content);(function(){const cv=document.getElementById('pgc');if(cv){cv.style.display=/pygame/.test(files[k].content)?'block':'none';cv.focus()}})();await p.runPythonAsync(files[k].content,{filename:r[0],globals:p.globals.get('dict')()})}
+    catch(e){const m=String(e.message),x=Math.max(m.indexOf('File "<exec>"'),m.indexOf('File "'+r[0]+'"'));w(x>0?'Traceback:\n  '+m.slice(x):m)}}
+  else w("'"+a[0]+"' tidak dikenal. Ketik help.")}
+async function rep(l){
+  if(/^\s*(exit|quit)(\(\))?\s*$/.test(l)){repl=false;tp.textContent=PR();return}
+  buf.push(l);if(l.trim()&&/:\s*$/.test(buf[0].trimEnd())){tp.textContent='...';return}
+  const code=buf.join('\n');buf=[];tp.textContent='>>>';if(!code.trim())return;
+  const p=await P();mount(p);
+  try{const v=await p.runPythonAsync(code);if(v!==undefined)w(typeof v==='string'?"'"+v+"'":String(v))}
+  catch(e){const m=String(e.message).trim().split('\n');w(m[m.length-1])}}
+i.addEventListener('keydown',async e=>{
+  if(e.key==='ArrowUp'){if(hi>0)i.value=H[--hi];e.preventDefault();return}
+  if(e.key==='ArrowDown'){hi=Math.min(hi+1,H.length);i.value=H[hi]||'';e.preventDefault();return}
+  if(e.key!=='Enter'||busy)return;
+  const l=i.value;i.value='';w(tp.textContent+' '+l);if(l.trim())H.push(l);hi=H.length;
+  busy=true;try{await(repl?rep(l):cmd(l))}catch(x){w('Error: '+x.message)}busy=false;i.focus()});
+})();
+</script>
+<script>
+(()=>{
+let S={fz:13,tb:2};try{Object.assign(S,JSON.parse(localStorage.getItem('kodeku.set')||'{}'))}catch(e){}
+const R=document.documentElement.style,sp=$('#sp');
+const ap=()=>{R.setProperty('--fz',S.fz+'px');R.setProperty('--tb',S.tb);window.TB=S.tb;$('#fzv').textContent=S.fz;
+  document.querySelectorAll('#sp [data-tb]').forEach(b=>b.classList.toggle('on',+b.dataset.tb===S.tb));
+  try{localStorage.setItem('kodeku.set',JSON.stringify(S))}catch(e){}};
+const fz=d=>{S.fz=Math.min(18,Math.max(12,S.fz+d));ap();if(typeof sync==='function')sync()};
+$('#fzm').onclick=()=>fz(-1);$('#fzp').onclick=()=>fz(1);
+document.querySelectorAll('#sp [data-tb]').forEach(b=>b.onclick=()=>{S.tb=+b.dataset.tb;ap()});
+const lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+$('#sw').onchange=e=>{ls('kodeku.wel',e.target.checked?'1':'0');$('#wsk').checked=e.target.checked};
+$('#ss').onchange=e=>{ls('kodeku.snd',e.target.checked?'1':'0');try{SND=e.target.checked}catch(x){}};
+$('#sx').onclick=()=>sp.classList.remove('on');
+sp.addEventListener('click',e=>{if(e.target===sp)sp.classList.remove('on')});
+$('#sb').onclick=()=>dl(new Blob([JSON.stringify({app:'mfcode',files,cur})],{type:'application/json'}),'mfcode-cadangan-'+new Date().toISOString().slice(0,10)+'.json');
+$('#sr2').onclick=()=>$('#sf').click();
+$('#sf').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  const no=()=>ask('File cadangan tidak valid',0,()=>{},false);let d;try{d=JSON.parse(await f.text())}catch(x){return no()}
+  const a=d&&d.files;if(!Array.isArray(a)||!a.length||!a.every(x=>x&&typeof x.name==='string'&&typeof x.content==='string'&&!/^\/|\\|\.\./.test(x.name)))return no();
+  ask('Pulihkan '+a.length+' file? File yang ada sekarang akan diganti.',0,()=>{files=a.map(x=>({name:x.name,content:x.content}));cur=0;load();fl();save();sp.classList.remove('on')},false)};
+ap();
+})();
+</script>
+<script>
+(()=>{
+const sp=$('#sp');
+const fmt=b=>b>=1073741824?(b/1073741824).toFixed(1)+' GB':b>=1048576?(b/1048576).toFixed(1)+' MB':Math.max(1,Math.round(b/1024))+' KB';
+async function mem(){
+  const n=files.reduce((a,f)=>a+new Blob([f.content]).size,0);$('#m1').textContent=files.length+' file · '+fmt(n);
+  try{const e=await navigator.storage.estimate();$('#m2').textContent=fmt(e.usage)+' / '+fmt(e.quota);$('#m2b').style.width=Math.max(1,Math.min(100,e.usage/e.quota*100))+'%'}catch(x){$('#m2').textContent='tidak tersedia'}
+  $('#m3').textContent=navigator.deviceMemory?'±'+navigator.deviceMemory+' GB':'tidak tersedia';
+  const h=performance.memory;$('#m4').textContent=h?fmt(h.usedJSHeapSize)+' / '+fmt(h.jsHeapSizeLimit):'tidak tersedia'}
+function openSet(t){let w='1',s='1';try{w=localStorage.getItem('kodeku.wel');s=localStorage.getItem('kodeku.snd')}catch(e){}
+  $('#sw').checked=w!=='0';$('#ss').checked=s!=='0';sp.classList.add('on');mem();cekUpd();if(t)setTimeout(()=>$(t).scrollIntoView({block:'start'}),60)}
+function go(id){sp.classList.remove('on');show('cloud');setTimeout(()=>{const e=$(id);e.scrollIntoView({block:'center'});e.focus()},120)}
+function acc(){let g={},f=null;try{g=ghCfg()}catch(e){}try{f=fbCfg()}catch(e){}
+  $('#wgs').textContent=g.token&&g.repo?'Terhubung · '+g.repo:g.token?'Token tersimpan':'Belum masuk';
+  $('#wfs').textContent=f?'Config tersimpan':'Belum diatur'}
+const APP_VER='1.0';
+const UPD_COL='MF Studio code',UPD_DOC='perbarui';
+let UPD=null;
+const vnum=v=>String(v).replace(/[^0-9.]/g,'').split('.').map(n=>+n||0);
+const vnew=(a,b)=>{const x=vnum(a),y=vnum(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0}return false};
+const gd=u=>{const m=String(u).match(/\/d\/([\w-]+)|[?&]id=([\w-]+)/);return m?'https://drive.google.com/uc?export=download&id='+(m[1]||m[2]):u};
+const DEV_FB={projectId:'promo-app-charger',apiKey:'AIzaSyBDxtmKCC8Cb6eMB7_FG5uLevRXBRDe3FA',col:'MF studio code/app'};
+async function cekUpd(){
+  try{
+    const u='https://firestore.googleapis.com/v1/projects/'+DEV_FB.projectId+'/databases/(default)/documents/'+DEV_FB.col.split('/').map(encodeURIComponent).join('/')+'?key='+DEV_FB.apiKey;
+    const r=await fetch(u);
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const J=await r.json();
+    const F=J.fields||{};
+    const g=k=>{for(const x in F)if(x.toLowerCase()===k)return F[x].stringValue};
+    const d={version:g('version'),link:g('link'),catatan:g('catatan')};
+    if(d.version&&d.link&&vnew(d.version,APP_VER)){UPD=gd(d.link);
+      $('#ver').textContent='Update Versi '+d.version+' tersedia';
+      $('#updt').textContent='Update Versi '+d.version;
+      $('#updn').textContent=d.catatan||'Ketuk untuk mengunduh dari Google Drive';
+      $('#upd').style.display='flex';
+      if($('#hset'))$('#hset').classList.add('upd')}
+    else{UPD=null;$('#upd').style.display='none';
+      if($('#hset'))$('#hset').classList.remove('upd')}
+  }catch(e){$('#ver').textContent='Cek update gagal: '+e.message}}
+async function cekUpdLama(){
+  if(!fbCfg())return;
+  try{const f=await fbInit();const s=await f.st.getDoc(f.st.doc(f.db,UPD_COL,UPD_DOC));
+    if(!s.exists())return;const raw=s.data(),g=k=>{for(const x in raw)if(x.toLowerCase()===k)return raw[x]};const d={version:g('version')||g('versi'),link:g('link'),catatan:g('catatan')};
+    if(d.version&&d.link&&vnew(d.version,APP_VER)){UPD=gd(d.link);
+      $('#ver').textContent='Update Versi '+d.version+' tersedia';
+      $('#updt').textContent='Update Versi '+d.version;
+      $('#updn').textContent=d.catatan||'Ketuk untuk mengunduh dari Google Drive';
+      $('#upd').style.display='flex'}
+    else{UPD=null;$('#upd').style.display='none'}
+  }catch(e){}}
+$('#upd').onclick=()=>{if(UPD)window.open(UPD,'_blank')};
+setTimeout(cekUpd,1500);
+$('#wset').onclick=()=>{openSet();$('#sp>div').scrollTop=0};$('#sx2').onclick=()=>sp.classList.remove('on');
+$('#wgh').onclick=()=>go('#gk');$('#wfb').onclick=()=>go(fbCfg()?'#fe':'#fc');
+$('#fgo').onclick=()=>T(async()=>{const f=await fbInit();await f.au.signInWithPopup(f.auth,new f.au.GoogleAuthProvider());return 'Berhasil masuk dengan Google'},'');
+const _s=show;show=function(v){_s(v);if(v==='wel')acc()};acc();
+})();
+</script>
+<script>
+(()=>{
+const bl=$('#bl'),own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
+let on=false;try{on=localStorage.getItem('kodeku.bel')==='1'}catch(e){}
+$('#sbl').checked=on;
+$('#sbl').onchange=e=>{on=e.target.checked;try{localStorage.setItem('kodeku.bel',on?'1':'0')}catch(x){}if(!on)bl.classList.remove('on')};
+const H={
+html:['Pembuka dan penutup seluruh halaman web.','<html lang="id"> ... </html>'],
+head:['Info halaman yang tidak tampil: judul, CSS, pengaturan.','<head><title>Halo</title></head>'],
+body:['Isi halaman yang terlihat di layar.','<body><h1>Halo</h1></body>'],
+title:['Judul halaman, tampil di tab browser.','<title>Halo</title>'],
+meta:['Info tambahan halaman, misalnya ukuran layar HP atau jenis huruf.','<meta charset="utf-8">'],
+link:['Menyambungkan file lain ke halaman, biasanya file CSS.','<link rel="stylesheet" href="style.css">'],
+style:['Tempat menulis CSS langsung di dalam HTML.','<style>h1{color:red}</style>'],
+script:['Tempat JavaScript, langsung atau dari file lain lewat src.','<script src="app.js"><\/script>'],
+h1:['Judul terbesar. h2 sampai h6 makin kecil.','<h1>Judul</h1>'],
+p:['Satu paragraf teks.','<p>Halo semua</p>'],
+a:['Tautan ke halaman lain. href berisi alamat tujuan.','<a href="https://google.com">Buka</a>'],
+img:['Menampilkan gambar. src berisi nama file gambar.','<img src="logo.png" alt="Logo">'],
+div:['Kotak pembungkus untuk mengelompokkan elemen. Biasanya ditata dengan CSS.','<div class="kartu">...</div>'],
+span:['Pembungkus kecil di dalam teks, untuk memberi gaya pada sebagian kata.','<span>penting</span>'],
+button:['Tombol yang bisa diketuk. Aksinya diatur lewat JavaScript.','<button id="b">Ketuk</button>'],
+input:['Kolom isian untuk pengguna. type menentukan jenisnya.','<input type="text" placeholder="Nama">'],
+form:['Pembungkus kumpulan isian yang dikirim bersama.','<form>...</form>'],
+ul:['Daftar berbutir. Isinya item li.','<ul><li>Satu</li></ul>'],
+li:['Satu item di dalam daftar ul atau ol.','<li>Apel</li>'],
+id:['Nama unik sebuah elemen. CSS dan JS memakainya untuk menemukan elemen ini. Satu id hanya dipakai sekali.','<button id="b">'],
+class:['Nama kelompok gaya. Banyak elemen boleh memakai class yang sama.','<p class="merah">'],
+href:['Alamat tujuan sebuah tautan atau file CSS.','<a href="halaman.html">'],
+src:['Alamat file gambar atau script.','<img src="logo.png">'],
+alt:['Teks pengganti gambar, dibaca saat gambar gagal tampil.','<img src="a.png" alt="Kucing">'],
+type:['Jenis isian pada input.','<input type="password">'],
+placeholder:['Teks petunjuk yang hilang saat isian diketik.','<input placeholder="Nama">']};
+const C={
+color:['Warna tulisan.','color: red;'],
+background:['Warna atau gambar latar.','background: teal;'],
+'background-color':['Warna latar.','background-color: #eee;'],
+'font-size':['Ukuran huruf.','font-size: 16px;'],
+'font-family':['Jenis huruf.','font-family: sans-serif;'],
+'font-weight':['Tebal tipisnya huruf.','font-weight: bold;'],
+margin:['Jarak di luar elemen.','margin: 10px;'],
+padding:['Jarak di dalam elemen, antara isi dan tepinya.','padding: 12px;'],
+border:['Garis tepi elemen.','border: 1px solid gray;'],
+'border-radius':['Membuat sudut membulat.','border-radius: 8px;'],
+width:['Lebar elemen.','width: 100%;'],
+height:['Tinggi elemen.','height: 200px;'],
+'max-width':['Lebar paling besar yang boleh dicapai elemen.','max-width: 430px;'],
+display:['Cara elemen ditampilkan: block, flex, grid, atau none (sembunyi).','display: flex;'],
+flex:['Pembagian ruang untuk anak di dalam kotak flex.','flex: 1;'],
+'flex-direction':['Arah susunan anak: row (menyamping) atau column (menurun).','flex-direction: column;'],
+'justify-content':['Mengatur posisi anak sepanjang arah susunan.','justify-content: center;'],
+'align-items':['Mengatur posisi anak ke arah tegak lurus susunan.','align-items: center;'],
+gap:['Jarak antar anak di dalam flex atau grid.','gap: 8px;'],
+grid:['Membuat tata letak baris dan kolom.','display: grid;'],
+position:['Cara elemen diletakkan: relative, absolute, fixed, sticky.','position: absolute;'],
+'z-index':['Urutan tumpukan. Angka besar tampil di atas.','z-index: 10;'],
+overflow:['Cara menangani isi yang melebihi kotak: hidden, auto, scroll.','overflow: auto;'],
+opacity:['Tingkat tembus pandang, 0 sampai 1.','opacity: 0.5;'],
+cursor:['Bentuk kursor saat di atas elemen.','cursor: pointer;'],
+'text-align':['Rata teks: left, center, right.','text-align: center;'],
+'line-height':['Jarak antar baris teks.','line-height: 1.5;'],
+'box-shadow':['Bayangan di sekitar elemen.','box-shadow: 0 2px 6px #0003;'],
+transition:['Membuat perubahan gaya berjalan halus.','transition: .3s;'],
+transform:['Menggeser, memutar, atau memperbesar elemen.','transform: scale(1.1);']};
+const J={
+const:['Membuat variabel yang nilainya tidak bisa diganti.','const nama = "Budi";'],
+let:['Membuat variabel yang nilainya boleh diganti.','let skor = 0;'],
+var:['Cara lama membuat variabel. Sekarang lebih baik pakai let atau const.','var x = 1;'],
+function:['Membuat blok kode yang bisa dipanggil berkali-kali.','function sapa(n){ return "Halo " + n; }'],
+return:['Mengirim hasil keluar dari function.','return a + b;'],
+if:['Menjalankan kode hanya jika syaratnya benar.','if (skor > 10) { ... }'],
+else:['Kode yang dijalankan jika syarat if tidak terpenuhi.','if (a) {...} else {...}'],
+for:['Mengulang kode beberapa kali.','for (let i = 0; i < 5; i++) { ... }'],
+while:['Mengulang kode selama syaratnya masih benar.','while (n > 0) { n--; }'],
+true:['Nilai benar.','let aktif = true;'],
+false:['Nilai salah.','let aktif = false;'],
+null:['Nilai kosong yang sengaja diberikan.','let x = null;'],
+undefined:['Nilai untuk sesuatu yang belum diisi.','let x; // undefined'],
+this:['Menunjuk ke objek yang sedang menjalankan kode.','this.nama'],
+new:['Membuat objek baru dari sebuah class.','new Date()'],
+class:['Cetakan untuk membuat objek.','class Hewan { ... }'],
+async:['Menandai function yang memakai await.','async function ambil(){...}'],
+await:['Menunggu proses yang lama selesai, misalnya ambil data internet.','const r = await fetch(url);'],
+try:['Mencoba menjalankan kode yang mungkin gagal.','try { ... } catch(e) { ... }'],
+catch:['Menangani kesalahan dari blok try.','catch(e) { console.log(e) }'],
+document:['Mewakili seluruh halaman HTML. Dari sini elemen dicari.','document.title'],
+getElementById:['Mengambil satu elemen HTML berdasarkan id-nya.','document.getElementById("b")'],
+querySelector:['Mengambil elemen pertama yang cocok dengan selector CSS.','document.querySelector(".kartu")'],
+querySelectorAll:['Mengambil semua elemen yang cocok dengan selector CSS.','document.querySelectorAll("li")'],
+addEventListener:['Menunggu sebuah kejadian, misalnya klik. Saat terjadi, function dijalankan.','tombol.addEventListener("click", () => {...})'],
+textContent:['Isi tulisan sebuah elemen. Mengubahnya langsung mengganti teks di halaman.','el.textContent = "Halo";'],
+innerHTML:['Isi HTML sebuah elemen. Hati-hati jika isinya dari input pengguna.','el.innerHTML = "<b>Halo</b>";'],
+classList:['Menambah, menghapus, atau menukar class sebuah elemen.','el.classList.add("aktif")'],
+style:['Mengubah gaya CSS sebuah elemen lewat JS.','el.style.color = "red";'],
+console:['Alat untuk menampilkan pesan saat menguji kode.','console.log("Halo")'],
+log:['Mencetak nilai ke console.','console.log(skor)'],
+setTimeout:['Menjalankan function sekali setelah jeda waktu (milidetik).','setTimeout(() => {...}, 1000)'],
+setInterval:['Menjalankan function berulang tiap jeda waktu.','setInterval(() => {...}, 1000)'],
+localStorage:['Penyimpanan kecil di browser yang tetap ada setelah ditutup.','localStorage.setItem("k","v")'],
+JSON:['Alat mengubah objek menjadi teks dan sebaliknya.','JSON.stringify(data)'],
+Math:['Kumpulan fungsi hitung.','Math.round(2.6)'],
+random:['Menghasilkan angka acak antara 0 dan 1.','Math.random()'],
+floor:['Membulatkan angka ke bawah.','Math.floor(2.9) // 2'],
+length:['Jumlah huruf pada teks atau item pada array.','daftar.length'],
+push:['Menambah item ke akhir array.','daftar.push("apel")'],
+forEach:['Menjalankan function untuk setiap item array.','daftar.forEach(x => console.log(x))'],
+map:['Membuat array baru dengan mengubah setiap item.','[1,2].map(x => x * 2)'],
+filter:['Membuat array baru berisi item yang lolos syarat.','[1,5].filter(x => x > 2)'],
+fetch:['Mengambil data dari internet.','const r = await fetch(url);']};
+const KAMUS={html:H,css:C,js:J};
+function ctx(v,p){const x=ext();
+  if(x==='css')return'css';if(x==='js'||x==='json')return'js';if(!/^html?$/.test(x))return null;
+  const b=v.slice(0,p).toLowerCase();
+  const s=b.lastIndexOf('<script'),se=b.lastIndexOf('<\/script');
+  if(s>se&&b.indexOf('>',s)>-1)return'js';
+  const t=b.lastIndexOf('<style'),te=b.lastIndexOf('<\/style');
+  if(t>te&&b.indexOf('>',t)>-1)return'css';
+  return'html'}
+function tampil(){
+  if(!on||view!=='edit'){bl.classList.remove('on');return}
+  const v=ta.value,p=ta.selectionStart,c=ctx(v,p);
+  if(!c){bl.classList.remove('on');return}
+  const re=c==='js'?/[\w$]/:/[\w-]/;let a=p,b=p;
+  while(a>0&&re.test(v[a-1]))a--;while(b<v.length&&re.test(v[b]))b++;
+  const w=v.slice(a,b),d=w&&own(KAMUS[c],c==='js'?w:w.toLowerCase());
+  if(!d){bl.classList.remove('on');return}
+  bl.innerHTML='<button class="x" id="blx" aria-label="Tutup">×</button><b>'+E(w)+'</b> <small style="color:var(--mu)">'+c.toUpperCase()+'</small><p>'+E(d[0])+'</p><code>'+E(d[1])+'</code>';
+  bl.classList.add('on')}
+/* ===== MODE BELAJAR PAKET: ketuk kode -> tampil 1 paket + penjelasan ===== */
+(()=>{const s=document.createElement('style');
+s.textContent='#bl mark{background:var(--ac);color:#000;border-radius:3px;padding:0 2px}#bl ul{margin:4px 0 0;padding-left:18px}#bl li{margin-bottom:3px}#bl h4{margin:12px 0 0;font-size:12px;color:var(--mu);font-weight:600}#bl .on2{color:var(--ac)}';
+document.head.appendChild(s)})();
+
+/* --- kamus tambahan (tambah sendiri di sini kapan saja) --- */
+const SISI={top:'ATAS',right:'KANAN',bottom:'BAWAH',left:'KIRI'};
+const CX={
+top:['Jarak dari sisi ATAS (dipakai bersama position).','top: 0;'],
+bottom:['Jarak dari sisi BAWAH (dipakai bersama position).','bottom: 0;'],
+left:['Jarak dari sisi KIRI (dipakai bersama position).','left: 10px;'],
+right:['Jarak dari sisi KANAN (dipakai bersama position).','right: 10px;'],
+inset:['Jarak dari keempat sisi sekaligus (atas, kanan, bawah, kiri).','inset: 0;'],
+'min-height':['Tinggi paling KECIL yang dijaga elemen.','min-height: 100px;'],
+'max-height':['Tinggi paling BESAR yang boleh dicapai elemen.','max-height: 300px;'],
+'min-width':['Lebar paling KECIL yang dijaga elemen.','min-width: 100px;'],
+'flex-wrap':['Kalau isi flex tidak muat, boleh turun ke baris baru (wrap).','flex-wrap: wrap;'],
+'grid-template-columns':['Membagi grid menjadi kolom. 1fr = satu bagian ruang.','grid-template-columns: 1fr 1fr;'],
+'grid-template-rows':['Membagi grid menjadi baris.','grid-template-rows: auto 1fr;'],
+'aspect-ratio':['Perbandingan lebar:tinggi elemen, misal 4/5.','aspect-ratio: 16/9;'],
+content:['Isi tambahan untuk ::before atau ::after.','content: "";'],
+'text-decoration':['Garis pada teks: underline, line-through, none.','text-decoration: none;'],
+'text-transform':['Mengubah huruf: uppercase (BESAR), lowercase (kecil).','text-transform: uppercase;'],
+'text-overflow':['Cara menampilkan teks yang kepanjangan, misal ellipsis (...).','text-overflow: ellipsis;'],
+'letter-spacing':['Jarak antar huruf.','letter-spacing: 1px;'],
+'white-space':['Cara teks turun baris: nowrap (tidak turun), pre-wrap (ikut enter).','white-space: nowrap;'],
+'word-break':['Cara memotong kata panjang agar tidak keluar kotak.','word-break: break-all;'],
+'object-fit':['Cara gambar mengisi kotaknya: cover (penuh), contain (utuh).','object-fit: cover;'],
+animation:['Menjalankan animasi yang dibuat dengan @keyframes.','animation: gerak 1s infinite;'],
+filter:['Efek pada tampilan: blur, kecerahan, dll.','filter: blur(4px);'],
+'backdrop-filter':['Efek (misal blur) pada apa yang ada DI BELAKANG elemen.','backdrop-filter: blur(6px);'],
+'list-style':['Bentuk titik pada daftar ul/ol. none = tanpa titik.','list-style: none;'],
+outline:['Garis di luar tepi (mirip border, tidak makan tempat).','outline: 2px solid blue;'],
+'pointer-events':['none = elemen tidak bisa diketuk/diklik.','pointer-events: none;'],
+'user-select':['Boleh atau tidaknya teks diblok/dipilih.','user-select: none;'],
+visibility:['hidden = tidak terlihat tapi tempatnya tetap ada.','visibility: hidden;'],
+float:['Mengapungkan elemen ke kiri atau kanan (cara lama).','float: left;'],
+'vertical-align':['Posisi tegak elemen sejajar teks.','vertical-align: middle;'],
+'font-style':['Gaya huruf: normal atau italic (miring).','font-style: italic;'],
+resize:['Boleh tidaknya kotak ditarik untuk diubah ukurannya.','resize: none;'],
+appearance:['Menghilangkan tampilan bawaan browser pada tombol/isian.','appearance: none;'],
+'scroll-behavior':['smooth = gulir halus saat pindah posisi.','scroll-behavior: smooth;'],
+'accent-color':['Warna utama pada checkbox, radio, dll.','accent-color: teal;'],
+'color-scheme':['Memberi tahu browser: tema terang atau gelap.','color-scheme: dark;'],
+fill:['Warna isi gambar SVG.','fill: red;'],
+stroke:['Warna garis gambar SVG.','stroke: black;'],
+'clip-path':['Memotong elemen menjadi bentuk tertentu.','clip-path: circle(50%);'],
+'will-change':['Memberi tahu browser bahwa properti ini akan berubah (agar mulus).','will-change: transform;'],
+'border-collapse':['collapse = garis tabel menyatu.','border-collapse: collapse;']};
+const VAL={
+flex:'isi di dalamnya berjajar (kiri-kanan atau atas-bawah).',grid:'isi di dalamnya diatur seperti tabel (baris dan kolom).',
+block:'elemen memakai satu baris penuh.','inline-block':'sejajar teks, tapi ukurannya bisa diatur.',inline:'mengalir seperti teks biasa.',
+none:'tidak ada / disembunyikan.',center:'rata TENGAH.',left:'sisi KIRI.',right:'sisi KANAN.',top:'sisi ATAS.',bottom:'sisi BAWAH.',
+start:'awal.',end:'akhir.','space-between':'isi disebar, sisa ruang di ANTARA isi.','space-around':'isi disebar, sisa ruang di sekeliling isi.',
+'space-evenly':'isi disebar rata.',wrap:'boleh turun ke baris baru.',nowrap:'dilarang turun baris.',column:'tersusun menurun.',row:'tersusun menyamping.',
+solid:'garis lurus penuh.',dashed:'garis putus-putus.',dotted:'garis titik-titik.',bold:'huruf TEBAL.',normal:'standar / bawaan.',italic:'huruf miring.',
+absolute:'posisi bebas, menempel ke induk yang "relative".',relative:'posisi relatif ke tempat aslinya.',fixed:'menempel di layar, tidak ikut digulir.',
+sticky:'ikut gulir lalu menempel di tepi.',static:'posisi normal.',auto:'dihitung otomatis oleh browser.',hidden:'disembunyikan / dipotong.',
+scroll:'bisa digulir.',visible:'terlihat.',pointer:'kursor berbentuk tangan.',inherit:'ikut nilai milik induknya.',transparent:'bening.',
+cover:'menutup penuh kotak.',contain:'muat utuh di dalam kotak.',uppercase:'HURUF BESAR.',underline:'bergaris bawah.',ellipsis:'dipotong jadi "...".',
+'pre-wrap':'enter dan spasi dipertahankan.','no-repeat':'tidak diulang.',repeat:'diulang.',stretch:'diregangkan memenuhi ruang.',baseline:'sejajar dasar tulisan.',
+'border-box':'padding dan border dihitung di dalam lebar.',pre:'teks apa adanya.',smooth:'halus.',infinite:'berulang terus.',ease:'mulai-akhir pelan, tengah cepat.',
+linear:'kecepatan tetap.',both:'dua-duanya.',all:'semua.',dark:'tema gelap.',light:'tema terang.',medium:'sedang.',thin:'tipis.',thick:'tebal.'};
+const SIM={
+'=>':'Panah function: cara singkat menulis function. (a) => a*2 artinya function yang mengembalikan a dikali 2.',
+'===':'Sama persis (nilai dan jenisnya). Hasilnya benar/salah.','==':'Sama nilainya (kurang ketat dari ===).',
+'!==':'TIDAK sama persis.','!=':'Tidak sama nilainya.','&&':'DAN: benar jika kedua sisi benar.','||':'ATAU: benar jika salah satu sisi benar.',
+'!':'TIDAK: membalik benar menjadi salah, dan sebaliknya.','=':'Mengisi nilai. a = 5 artinya a diisi dengan 5.',
+'+=':'Tambah ke nilai sekarang. n += 2 sama dengan n = n + 2.','-=':'Kurangi dari nilai sekarang.','++':'Tambah 1.','--':'Kurangi 1.',
+'+':'Tambah angka, atau gabung teks.','-':'Kurang.','*':'Kali.','/':'Bagi.','%':'Sisa bagi. 7 % 2 = 1.',
+'>':'Lebih besar dari.','<':'Lebih kecil dari.','>=':'Lebih besar atau sama dengan.','<=':'Lebih kecil atau sama dengan.',
+'?':'Bagian dari pilihan singkat: syarat ? jikaBenar : jikaSalah.',':':'Pemisah nama dan isinya (di objek), atau bagian dari pilihan singkat.',
+'{':'Pembuka satu blok/paket kode.','}':'Penutup satu blok/paket kode.','(':'Pembuka isi/ argumen.',')':'Penutup isi/ argumen.',
+'[':'Pembuka array (daftar) atau pengambil item.',']':'Penutup array (daftar).',';':'Akhir satu perintah.',',':'Pemisah antar item.',
+'.':'Titik: masuk ke fitur milik objek di depannya.','...':'Sebar: membuka isi array/objek.'};
+const AX={
+lang:'Bahasa halaman (id = Indonesia).',charset:'Jenis penulisan huruf. utf-8 = mendukung hampir semua huruf.',name:'Nama sebuah isian/info.',
+content:'Isi dari info (dipakai bersama name).',rel:'Hubungan file yang disambung, misal stylesheet.',value:'Isi bawaan sebuah isian atau tombol.',
+for:'Menyambung label ke isian lewat id-nya.',action:'Alamat tujuan pengiriman form.',method:'Cara kirim form: get atau post.',
+target:'Tempat membuka tautan, misal _blank = tab baru.',width:'Lebar.',height:'Tinggi.',disabled:'Dinonaktifkan: tidak bisa diketuk.',
+checked:'Kotak sudah tercentang dari awal.',required:'Isian wajib diisi.',hidden:'Disembunyikan dari tampilan.',multiple:'Boleh memilih banyak.',
+accept:'Jenis file yang boleh dipilih.',title:'Teks bantuan yang muncul saat ditunjuk.',tabindex:'Urutan fokus saat tombol Tab ditekan.',
+role:'Peran elemen untuk pembaca layar.',autocomplete:'Boleh/tidaknya browser mengisi otomatis.',spellcheck:'Pemeriksa ejaan.',
+rows:'Jumlah baris tampak pada kotak teks.',cols:'Jumlah kolom tampak pada kotak teks.',selected:'Pilihan sudah terpilih dari awal.',
+viewBox:'Area gambar SVG: x y lebar tinggi.',fill:'Warna isi gambar SVG.',stroke:'Warna garis gambar SVG.',d:'Rangkaian perintah gambar garis (SVG).',
+min:'Nilai paling kecil.',max:'Nilai paling besar.',step:'Loncatan nilai.',maxlength:'Jumlah huruf paling banyak.',readonly:'Hanya bisa dibaca.',
+autofocus:'Langsung aktif saat halaman dibuka.',defer:'Script jalan setelah halaman selesai dimuat.',async:'Script jalan tanpa menunggu.',
+sandbox:'Batasan keamanan untuk iframe.',style:'Gaya CSS langsung pada elemen ini.'};
+const POLAH=[[/^on[a-z]+$/,'Event: menjalankan JavaScript saat kejadian ini terjadi (misal onclick = saat diketuk).'],
+[/^data-/,'Data tambahan buatan sendiri; bisa dibaca lewat JavaScript.'],[/^aria-/,'Info bantuan untuk pembaca layar (aksesibilitas).']];
+
+function cssInfo(p){
+  if(own(C,p))return C[p];if(own(CX,p))return CX[p];
+  if(p.startsWith('--'))return['Variabel buatan sendiri: nilai disimpan di sini, dipakai ulang lewat var('+p+').',p+': #ff0;'];
+  let m;
+  if(m=p.match(/^(margin|padding)-(top|right|bottom|left)$/))return[(m[1]==='margin'?'Jarak LUAR':'Jarak DALAM')+' elemen, sisi '+SISI[m[2]]+' saja.',p+': 10px;'];
+  if(m=p.match(/^border-(top|right|bottom|left)$/))return['Garis tepi sisi '+SISI[m[1]]+' saja: tebal, jenis, warna.',p+': 2px solid gray;'];
+  if(m=p.match(/^border-(top|bottom)-(left|right)-radius$/))return['Lengkung salah satu sudut saja.',p+': 12px;'];
+  if(m=p.match(/^border-(width|style|color)$/))return['Garis tepi: '+{width:'TEBAL',style:'JENIS',color:'WARNA'}[m[1]]+'nya saja.',p+': ...;'];
+  if(m=p.match(/^(min|max)-(width|height)$/))return[(m[1]==='min'?'Ukuran paling KECIL':'Ukuran paling BESAR')+' untuk '+(m[2]==='width'?'lebar':'tinggi')+'.',p+': 100px;'];
+  const g=[[/^background-/,'Pengaturan tambahan latar belakang (gambar, ulangan, posisi, ukuran).'],[/^font-/,'Pengaturan tambahan huruf (ukuran, tebal, jenis).'],
+  [/^text-/,'Pengaturan tambahan tulisan (rata, garis, bayangan).'],[/^grid-/,'Pengaturan tata letak grid (baris/kolom).'],
+  [/^flex-/,'Pengaturan susunan flex (arah, bungkus, pembagian ruang).'],[/^(align|justify|place)-/,'Mengatur posisi isi di dalam kotak flex/grid.'],
+  [/^transition-/,'Pengaturan tambahan efek perubahan halus.'],[/^animation-/,'Pengaturan tambahan animasi.'],[/^overflow-/,'Cara menangani isi yang melebihi kotak.'],
+  [/^border-/,'Pengaturan tambahan garis tepi.'],[/^(-webkit-|-moz-)/,'Versi khusus browser tertentu dari sebuah properti.']];
+  for(const [r,d] of g)if(r.test(p))return[d,p+': ...;'];
+  return cssFallback(p)}
+
+function nilaiInfo(v){
+  const h=[],seen={};const add=s=>{if(s&&!seen[s]){seen[s]=1;h.push(s)}};
+  if(/!important/.test(v))add('!important = paksa aturan ini menang atas aturan lain.');
+  (v.match(/var\(\s*--[\w-]+/g)||[]).forEach(x=>{const n=x.replace(/var\(\s*/,'');add('var('+n+') = pakai variabel '+n+' yang sudah dibuat (biasanya di :root).')});
+  if(/calc\(/.test(v))add('calc() = hitung ukuran, boleh campur satuan (misal 100% - 20px).');
+  if(/clamp\(|min\(|max\(/.test(v))add('clamp(kecil, ideal, besar) / min() / max() = ukuran yang menyesuaikan layar tapi dibatasi.');
+  if(/rgba?\(|hsla?\(/.test(v))add('rgb() / hsl() = warna ditulis lewat angka.');
+  if(/url\(/.test(v))add('url() = alamat file (gambar/font).');
+  if(/gradient\(/.test(v))add('gradient() = warna yang berubah halus dari satu ke warna lain.');
+  if(/repeat\(|minmax\(/.test(v))add('repeat(n, ukuran) = ulangi ukuran n kali. minmax(a,b) = paling kecil a, paling besar b.');
+  if(/#[0-9a-f]{3,8}\b/i.test(v))add('#xxxxxx = kode warna (merah, hijau, biru).');
+  if(/\d(px)\b/.test(v))add('px = ukuran tetap (pixel).');
+  if(/\d\s*rem\b/.test(v))add('rem = ukuran relatif ke huruf dasar halaman.');
+  if(/\d\s*em\b/.test(v))add('em = ukuran relatif ke huruf elemen itu.');
+  if(/\d%/.test(v))add('% = persen dari ukuran induknya.');
+  if(/\d(vh|dvh|svh)\b/.test(v))add('vh = persen tinggi layar. 100vh = setinggi layar.');
+  if(/\d(vw)\b/.test(v))add('vw = persen lebar layar.');
+  if(/\dch\b/.test(v))add('ch = lebar satu angka 0 pada huruf elemen itu.');
+  if(/\dfr\b/.test(v))add('fr = satu bagian dari sisa ruang (grid).');
+  if(/\d(ms)\b/.test(v))add('ms = milidetik. 1000ms = 1 detik.');
+  else if(/\d(s)\b/.test(v))add('s = detik.');
+  if(/\ddeg\b/.test(v))add('deg = derajat putaran.');
+  if(/(^|[\s,(])\.?\d+\.?\d*(?![\w%.])/.test(v)&&!/\d(px|rem|em|%|vh|vw|s|ms|deg|fr|ch)/.test(v))add('Angka tanpa satuan: dipakai apa adanya (misal 1 = penuh, 0 = nol).');
+  v.toLowerCase().split(/[\s,()\/]+/).forEach(k=>{
+    if(!k||!/^[a-z-]+$/.test(k))return;
+    if(own(VAL,k))add(k+' = '+VAL[k]);
+    else if(window.CSS&&CSS.supports&&CSS.supports('color',k))add(k+' = nama warna.')});
+  return h}
+
+function selInfo(s){
+  const o=[];
+  if(s[0]==='@'){
+    if(/^@media/i.test(s))o.push('@media = aturan bersyarat. Isinya hanya berlaku jika syarat dalam kurung terpenuhi (misal lebar layar).');
+    else if(/^@keyframes/i.test(s))o.push('@keyframes = membuat animasi bernama. Isinya langkah-langkah perubahan (from/to atau persen).');
+    else if(/^@font-face/i.test(s))o.push('@font-face = mendaftarkan font dari file sendiri.');
+    else if(/^@import/i.test(s))o.push('@import = memasukkan file CSS lain.');
+    else if(/^@supports/i.test(s))o.push('@supports = berlaku hanya jika browser mendukung fiturnya.');
+    else o.push('Aturan khusus CSS (diawali @).');
+    return o}
+  o.push('Selector = NAMA TARGET. Semua pengaturan di dalam { } berlaku untuk elemen yang cocok dengan nama ini.');
+  if(s.includes(','))o.push(', (koma) = beberapa target sekaligus; semuanya dapat aturan yang sama.');
+  (s.match(/\.[A-Za-z_][\w-]*/g)||[]).forEach(x=>o.push(x+' = class: elemen yang punya class="'+x.slice(1)+'".'));
+  (s.match(/#[A-Za-z_][\w-]*/g)||[]).forEach(x=>o.push(x+' = id: satu elemen yang punya id="'+x.slice(1)+'".'));
+  const PS={hover:'saat disentuh/ditunjuk',active:'saat sedang ditekan',focus:'saat dipilih/sedang diketik',before:'isi tambahan SEBELUM isi elemen (butuh content)',
+    after:'isi tambahan SESUDAH isi elemen (butuh content)','first-child':'hanya anak pertama','last-child':'hanya anak terakhir','nth-child':'anak urutan tertentu',
+    not:'kecuali yang cocok di dalam kurung',root:'elemen paling atas; tempat umum menyimpan variabel --x',checked:'saat tercentang',disabled:'saat dinonaktifkan',
+    placeholder:'teks petunjuk dalam isian',selection:'teks yang sedang diblok','focus-within':'saat ada isi di dalamnya yang dipilih'};
+  (s.match(/::?[a-z-]+/g)||[]).forEach(x=>{const k=x.replace(/^:+/,'');o.push(x+' = '+(own(PS,k)||'keadaan/bagian khusus elemen')+'.')});
+  if(/>/.test(s))o.push('> = anak langsung (satu tingkat di bawah).');
+  if(/\+/.test(s))o.push('+ = elemen yang tepat berada sesudahnya.');
+  if(/~/.test(s))o.push('~ = semua saudara sesudahnya.');
+  if(/\*/.test(s))o.push('* = semua elemen.');
+  if(/[\w\]\)]\s+[.#\w:\[*]/.test(s.replace(/,\s*/g,',')))o.push('Spasi = keturunan: target yang ada DI DALAM target sebelumnya.');
+  (s.split(/[\s>+~,]+/)).forEach(t=>{const m=t.match(/^([a-z][a-z0-9]*)(?![\w-])/i);if(m&&own(H,m[1].toLowerCase()))o.push(m[1]+' = semua tag <'+m[1].toLowerCase()+'>.')});
+  return o}
+
+function splitDecl(b){ // pecah isi { } jadi baris-baris pengaturan
+  const r=[];let from=0,dp=0,q='';
+  for(let i=0;i<=b.length;i++){const ch=b[i];
+    if(i<b.length){if(q){if(ch===q&&b[i-1]!=='\\')q='';continue}
+      if(ch==='"'||ch==="'"){q=ch;continue}
+      if(ch==='(')dp++;else if(ch===')')dp--;}
+    if(i===b.length||(ch===';'&&dp<=0)){
+      const raw=b.slice(from,i),t=raw.trim();
+      if(t)r.push({from,to:i,txt:t});
+      from=i+1}}
+  return r}
+function bounds(v,p,c){
+  if(!/^html?$/.test(ext()))return[0,v.length];
+  const k=c==='css'?'style':'script',lo=v.toLowerCase();
+  let s=lo.lastIndexOf('<'+k,p);s=lo.indexOf('>',s)+1;
+  let e=lo.indexOf('</'+k,p);if(e<0)e=v.length;
+  return[s,e]}
+function kode(code,a,b){
+  if(code.length>1400){const x=Math.max(0,a-500),y=Math.min(code.length,b+500),pf=x?1:0;
+    code=(x?'…':'')+code.slice(x,y)+(y<code.length?'…':'');a=a-x+pf;b=b-x+pf}
+  return'<code>'+E(code.slice(0,a))+'<mark>'+E(code.slice(a,b))+'</mark>'+E(code.slice(b))+'</code>'}
+const ul=a=>a.length?'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';
+
+function pCss(v,p){
+  const [s,e]=bounds(v,p,'css'),t=v.slice(s,e),q=p-s;
+  const co=t.lastIndexOf('/*',q-1),cc=t.lastIndexOf('*/',q-1);
+  if(co>-1&&co>cc){let ce=t.indexOf('*/',q);ce=ce<0?t.length:ce+2;const cm=t.slice(co,ce);
+    return'<b>Komentar</b> <small style="color:var(--mu)">CSS</small><p>Catatan untuk manusia. Browser mengabaikannya. Ditulis di antara /* dan */.</p>'+kode(cm,0,cm.length)}
+  const D=/[{};]/;let a=q-1;while(a>=0&&!D.test(t[a]))a--;
+  let b=q;while(b<t.length&&!D.test(t[b]))b++;
+  const seg=t.slice(a+1,b),f=a+1+(seg.length-seg.trimStart().length),l=b-(seg.length-seg.trimEnd().length);
+  if(!seg.trim()||q<f||q>l)return null;
+  const mid=(o)=>{let d=0,i=o;for(;i<t.length;i++){if(t[i]==='{')d++;else if(t[i]==='}'){d--;if(d===0)break}}return i};
+  let open,close,sel,inSel=false;
+  if(t[b]==='{'){open=b;inSel=true}
+  else{let i=a,d=0;open=-1;
+    for(;i>=0;i--){if(t[i]==='}')d++;else if(t[i]==='{'){if(d===0){open=i;break}d--}}
+    if(open<0)return null}
+  let ss=open-1;while(ss>=0&&!D.test(t[ss]))ss--;
+  sel=t.slice(ss+1,open).replace(/\/\*[\s\S]*?\*\//g,'').trim();close=mid(open);
+  const body=t.slice(open+1,close),ds=splitDecl(body);
+  let out='';
+  if(sel[0]==='@'&&inSel){ // judul at-rule: tampilkan judulnya saja
+    return'<b>'+E(sel)+'</b> <small style="color:var(--mu)">CSS</small>'+ul(selInfo(sel).map(E))+kode(sel+' { ... }',0,sel.length)}
+  const qb=q-(open+1);let hit=-1;
+  if(!inSel)ds.forEach((d,i)=>{if(qb>=d.from&&qb<=d.to)hit=i});
+  let code=sel+' {\n',hs=0,he=sel.length;
+  ds.forEach((d,i)=>{if(i===hit){hs=code.length+2;he=hs+d.txt.length+1}code+='  '+d.txt+';\n'});
+  code+='}';
+  if(inSel){out+='<b>'+E(sel)+'</b> <small style="color:var(--mu)">SELECTOR</small>'+ul(selInfo(sel).map(E))}
+  else if(hit>=0){const d=ds[hit],ix=d.txt.indexOf(':'),pr=(ix<0?d.txt:d.txt.slice(0,ix)).trim(),nv=ix<0?'':d.txt.slice(ix+1).trim(),inf=cssInfo(pr);
+    out+='<b>'+E(pr)+'</b> <small style="color:var(--mu)">CSS</small><p>'+E(inf[0])+'</p>';
+    if(nv){out+='<p>Nilai di sini: <b class="on2" style="font-family:var(--mono)">'+E(nv)+'</b></p>'+ul(nilaiInfo(nv).map(E))}
+    out+='<p style="color:var(--mu);font-size:12px">Contoh: '+E(inf[1])+'</p>'}
+  else return null;
+  out+=kode(code,hs,he);
+  if(ds.length){out+='<h4>SEMUA ISI PAKET INI ('+ds.length+' pengaturan)</h4><ul>';
+    ds.forEach((d,i)=>{const ix=d.txt.indexOf(':'),pr=(ix<0?d.txt:d.txt.slice(0,ix)).trim(),nv=ix<0?'':d.txt.slice(ix+1).trim();
+      out+='<li'+(i===hit?' class="on2"':'')+'><b>'+E(pr)+'</b>'+(nv?': '+E(nv.length>40?nv.slice(0,40)+'…':nv):'')+' → '+E(cssInfo(pr)[0])+'</li>'});
+    out+='</ul>'}
+  return out}
+
+function pHtml(v,p){
+  const q=Math.max(p-1,0),lt=v.lastIndexOf('<',q),gt=v.lastIndexOf('>',q);
+  if(lt>-1&&lt>gt){
+    const cs=v.slice(lt,lt+4)==='<!--';
+    let end=v.indexOf(cs?'-->':'>',p);end=end<0?v.length:end+(cs?3:1);
+    const tag=v.slice(lt,end),o=p-lt;
+    if(cs)return'<b>Komentar</b> <small style="color:var(--mu)">HTML</small><p>Catatan untuk manusia. Tidak tampil di halaman.</p>'+kode(tag,0,tag.length);
+    if(/^<!doctype/i.test(tag))return'<b>&lt;!DOCTYPE html&gt;</b><p>Memberi tahu browser bahwa ini halaman HTML modern. Selalu ditulis paling atas.</p>'+kode(tag,0,tag.length);
+    const m=tag.match(/^<(\/?)([a-zA-Z][\w:-]*)/);if(!m)return null;
+    const nm=m[2],low=nm.toLowerCase(),closing=!!m[1];
+    const at=[],re=/([^\s=\/>"']+)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s>"']+))?/g;let x;const rest=tag.slice(m[0].length);
+    while((x=re.exec(rest)))at.push({n:x[1],val:x[2]?x[2].replace(/^["']|["']$/g,''):null,s:m[0].length+x.index,e:m[0].length+x.index+x[0].length});
+    const tinfo=closing?['Tag PENUTUP: mengakhiri elemen yang dibuka dengan <'+low+'>.']:[own(H,low)?H[low][0]:tagFallback(nm)];
+    const ainfo=a=>{const n=a.n;let d=own(AX,n)||(own(H,n)?H[n][0]:null);
+      if(!d)for(const [r,t] of POLAH)if(r.test(n)){d=t;break}
+      return d||attrFallback(n,low)};
+    let hit=-1;at.forEach((a,i)=>{if(o>=a.s&&o<=a.e)hit=i});
+    let out='',hs=0,he=m[0].length;
+    if(o<=m[0].length||hit<0){out+='<b>&lt;'+(closing?'/':'')+E(nm)+'&gt;</b> <small style="color:var(--mu)">TAG HTML</small><p>'+E(tinfo[0])+'</p>'+(own(H,low)&&!closing?'<code>'+E(H[low][1])+'</code>':'')}
+    else{const a=at[hit];hs=a.s;he=a.e;
+      out+='<b>'+E(a.n)+'</b> <small style="color:var(--mu)">ATRIBUT</small><p>'+E(ainfo(a))+'</p>'+(a.val!==null?'<p>Isinya: <b class="on2" style="font-family:var(--mono)">'+E(a.val)+'</b></p>':'');
+      if(a.n.toLowerCase()==='style'&&a.val)out+=ul(splitDecl(a.val).map(d=>{const ix=d.txt.indexOf(':'),pr=(ix<0?d.txt:d.txt.slice(0,ix)).trim();return'<b>'+E(pr)+'</b> → '+E(cssInfo(pr)[0])}))}
+    out+=kode(tag,hs,he);
+    out+='<h4>SEMUA ISI TAG INI</h4><ul><li><b>&lt;'+(closing?'/':'')+E(nm)+'&gt;</b> → '+E(tinfo[0])+'</li>'+at.map((a,i)=>'<li'+(i===hit?' class="on2"':'')+'><b>'+E(a.n)+'</b>'+(a.val!==null?'="'+E(a.val.length>30?a.val.slice(0,30)+'…':a.val)+'"':'')+' → '+E(ainfo(a))+'</li>').join('')+'</ul>';
+    return out}
+  // di luar tag = teks isi halaman
+  let a=p,b=p;while(a>0&&/[^\s<>]/.test(v[a-1]))a--;while(b<v.length&&/[^\s<>]/.test(v[b]))b++;
+  const w=v.slice(a,b);if(!w)return null;
+  return'<b>'+E(w)+'</b> <small style="color:var(--mu)">TEKS</small><p>Teks isi halaman. Tampil di layar apa adanya, bukan perintah.</p>'}
+
+function pJs(v,p){
+  const [s,e]=bounds(v,p,'js'),t=v.slice(s,e),q=p-s;
+  const ls=t.lastIndexOf('\n',q-1)+1;let le=t.indexOf('\n',q);if(le<0)le=t.length;
+  const line=t.slice(ls,le),cp=q-ls;
+  // komentar /* */
+  const co=t.lastIndexOf('/*',q-1),cc=t.lastIndexOf('*/',q-1);
+  if(co>-1&&co>cc)return'<b>Komentar</b> <small style="color:var(--mu)">JS</small><p>Catatan untuk manusia. Tidak dijalankan.</p>';
+  // status kutip sampai kursor (untuk // dan string)
+  let qs='',cm=false;for(let i=0;i<cp;i++){const ch=line[i];
+    if(qs){if(ch==='\\'){i++;continue}if(ch===qs)qs='';continue}
+    if(ch==='"'||ch==="'"||ch==='`'){qs=ch;continue}
+    if(ch==='/'&&line[i+1]==='/'){cm=true;break}}
+  const lead=line.length-line.trimStart().length,tl=line.trim();
+  const pk=(a,b)=>kode(tl,Math.max(0,a-lead),Math.max(0,b-lead));
+  if(cm)return'<b>Komentar</b> <small style="color:var(--mu)">JS</small><p>Catatan untuk manusia setelah //. Tidak dijalankan.</p>'+pk(line.indexOf('//'),line.length);
+  const re=/[\w$]/;let a=cp,b=cp;while(a>0&&re.test(line[a-1]))a--;while(b<line.length&&re.test(line[b]))b++;
+  const w=line.slice(a,b);
+  const kn=()=>{const seen={},r=[];(tl.match(/[A-Za-z_$][\w$]*/g)||[]).forEach(k=>{if(!seen[k]&&own(J,k)){seen[k]=1;r.push('<b>'+E(k)+'</b> → '+E(J[k][0]))}});
+    return r.length?'<h4>KATA DIKENAL DI BARIS INI</h4>'+ul(r.slice(0,8)):''};
+  if(qs&&!w)return'<b>Teks (string)</b><p>Tulisan di dalam tanda kutip. Dibaca apa adanya, bukan perintah.</p>'+pk(cp,cp);
+  if(!w){ // simbol
+    const set='=!<>&|+-*/%?:.,;(){}[]';let i=cp;if(!set.includes(line[i]||'')&&set.includes(line[i-1]||''))i--;
+    if(!set.includes(line[i]||''))return null;
+    let r0=i,r1=i;while(r0>0&&set.includes(line[r0-1]))r0--;while(r1<line.length-1&&set.includes(line[r1+1]))r1++;
+    for(let n=3;n>=1;n--)for(let st=Math.max(r0,i-n+1);st<=Math.min(i,r1-n+1);st++){const k=line.slice(st,st+n);
+      if(own(SIM,k))return'<b>'+E(k)+'</b> <small style="color:var(--mu)">SIMBOL</small><p>'+E(SIM[k])+'</p>'+pk(st,st+n)+kn()}
+    return null}
+  let d;
+  if(qs)d=['Teks (string): tulisan di dalam tanda kutip. Dibaca apa adanya, bukan perintah.'];
+  else if(own(J,w))d=J[w];
+  else if(/^\d/.test(w))d=['Angka.'];
+  else{const bf=line.slice(0,a),af=line.slice(b);let m;
+    if(/\.\s*$/.test(bf)){const ob=(bf.replace(/\.\s*$/,'').match(/([\w$\]\)]+)$/)||[])[1]||'objek di depannya';
+      d=[jsDot(ob,w,/^\s*\(/.test(af))]}
+    else if(/\b(function|class)\s+$/.test(bf))d=['Nama yang kamu buat untuk '+(/class\s+$/.test(bf)?'class':'function')+' ini. Dipanggil lewat nama ini.']
+    else if(/\b(const|let|var)\s+$/.test(bf))d=['Nama variabel baru buatanmu: wadah untuk menyimpan nilai.']
+    else if(/^\s*\(/.test(af))d=['Nama function, dipanggil di sini (buatan sendiri atau bawaan browser).']
+    else if(/^\s*:/.test(af)&&/[{,]\s*$/.test(bf))d=['Nama isi di dalam objek { nama: nilai }.']
+    else d=[jsFallback(w)]}
+  return'<b>'+E(w)+'</b> <small style="color:var(--mu)">JS</small><p>'+E(d[0])+'</p>'+(d[1]?'<code>'+E(d[1])+'</code>':'')+
+    '<h4>SATU BARIS INI</h4>'+pk(a,b)+kn()}
+
+function tampil(){
+  if(!on||view!=='edit'){bl.classList.remove('on');return}
+  const v=ta.value,p=ta.selectionStart,c=ctx(v,p);
+  if(!c){bl.classList.remove('on');return}
+  let h=null;try{h=c==='css'?pCss(v,p):c==='js'?pJs(v,p):pHtml(v,p)}catch(x){h=null}
+  if(!h){bl.classList.remove('on');return}
+  bl.innerHTML='<div class="jdl"><button class="x" id="blx" aria-label="Tutup">×</button>📖 MODE BELAJAR</div>'+h;
+  bl.scrollTop=0;bl.classList.add('on')}
+
+/* ===== MODE BELAJAR TAHAP 2: teks lebih besar + CSS / HTML / JS saling terhubung ===== */
+(()=>{const s=document.createElement('style');
+// Ubah angka di bawah kalau mau teks lebih besar/kecil: 16px = ukuran tulisan penjelasan
+s.textContent='#bl{max-height:40dvh;font-size:16px;line-height:1.6;padding:12px 14px 70px}#bl b{font-size:17px}#bl code{font-size:14px;line-height:1.5;padding:8px 10px}#bl li{margin-bottom:7px}#bl h4{font-size:13px;margin-top:16px}#bl .jp{display:inline-block;padding:4px 10px;margin:2px 6px 2px 0;font-size:14px;border:1px solid var(--ac);border-radius:8px;background:transparent;color:var(--ac)}#bl .hub{margin-top:14px;padding-top:4px;border-top:1px dashed var(--ln)}#bl .kos{color:var(--mu)}#bl::before{content:"📖 MODE BELAJAR";display:block;position:sticky;top:-12px;margin:-12px -14px 10px;padding:9px 14px;background:var(--ac);color:#000;font-weight:700;font-size:14px;letter-spacing:.5px;z-index:2}#bl .x{position:sticky;top:-26px;z-index:3;margin:-8px -6px 0 8px;background:transparent;border:0;color:#000;font-size:20px}#bl .jdl{position:sticky;top:-12px;margin:-12px -14px 10px;padding:8px 14px;background:var(--ac);color:#000;font-weight:700;font-size:14px;letter-spacing:.5px;z-index:2}#bl .jdl .x{background:transparent;border:0;color:#000;font-size:18px;padding:0 6px}';
+document.head.appendChild(s)})();
+
+
+/* kamus CSS tambahan (singkatan yang sering dipakai) */
+Object.assign(CX,{
+font:['Singkatan: mengatur huruf sekaligus. Urutan: tebal ukuran jenis-huruf. Contoh 600 .95rem = tebal 600, ukuran .95rem.','font: 600 16px sans-serif;'],
+'grid-column':['Elemen grid mulai/berakhir di kolom ke berapa. span 2 = lebar 2 kolom.','grid-column: span 2;'],
+'grid-row':['Elemen grid mulai/berakhir di baris ke berapa.','grid-row: span 2;'],
+'place-items':['Singkatan: posisi isi di grid/flex (tegak dan datar sekaligus).','place-items: center;'],
+'place-content':['Singkatan: posisi seluruh isi dalam kotak.','place-content: center;'],
+'align-self':['Posisi SATU elemen saja di dalam kotak flex/grid.','align-self: center;'],
+'justify-self':['Posisi datar satu elemen di dalam grid.','justify-self: end;'],
+order:['Urutan tampil elemen flex/grid. Angka kecil tampil lebih dulu.','order: 2;'],
+'flex-grow':['Seberapa mau elemen melebar mengisi sisa ruang.','flex-grow: 1;'],
+'flex-shrink':['Seberapa mau elemen mengecil kalau ruang sempit.','flex-shrink: 0;'],
+'flex-basis':['Ukuran awal elemen flex sebelum membagi ruang.','flex-basis: 200px;'],
+'row-gap':['Jarak antar BARIS di flex/grid.','row-gap: 10px;'],
+'column-gap':['Jarak antar KOLOM di flex/grid.','column-gap: 10px;'],
+'margin-inline':['Jarak LUAR kiri dan kanan sekaligus.','margin-inline: auto;'],
+'padding-inline':['Jarak DALAM kiri dan kanan sekaligus.','padding-inline: 16px;'],
+'margin-block':['Jarak LUAR atas dan bawah sekaligus.','margin-block: 10px;'],
+'padding-block':['Jarak DALAM atas dan bawah sekaligus.','padding-block: 10px;'],
+'text-shadow':['Bayangan pada tulisan.','text-shadow: 0 1px 2px #0006;'],
+'text-indent':['Menjorokkan baris pertama paragraf.','text-indent: 2em;'],
+'-webkit-line-clamp':['Memotong teks setelah sekian baris (dengan ...).','-webkit-line-clamp: 2;'],
+translate:['Menggeser elemen tanpa mengubah tempat aslinya.','translate: 10px 0;'],
+rotate:['Memutar elemen.','rotate: 45deg;'],
+scale:['Memperbesar/memperkecil elemen.','scale: 1.2;'],
+'outline-offset':['Jarak garis outline dari tepi elemen.','outline-offset: 2px;'],
+'touch-action':['Gerakan sentuh yang diizinkan pada elemen.','touch-action: manipulation;'],
+'overscroll-behavior':['Mencegah halaman ikut bergulir saat isi sudah mentok.','overscroll-behavior: contain;'],
+'writing-mode':['Arah penulisan teks (mendatar atau tegak).','writing-mode: vertical-rl;'],
+columns:['Membagi teks menjadi beberapa kolom seperti koran.','columns: 2;'],
+'table-layout':['Cara tabel menghitung lebar kolom.','table-layout: fixed;'],
+isolation:['Membuat elemen jadi tumpukan sendiri agar z-index tidak bocor.','isolation: isolate;'],
+mask:['Menyembunyikan sebagian elemen memakai bentuk/gambar.','mask: url(bentuk.svg);'],
+transform:['Menggeser, memutar, atau memperbesar elemen.','transform: scale(1.1);']});
+
+const rx=n=>n.replace(/[-\/\\^$*+?.()|[\]{}]/g,'\\$&');
+function kinds(f){ // tiap baris file ini termasuk html / css / js ?
+  const n=f.name.toLowerCase(),L=f.content.split('\n');
+  if(/\.css$/.test(n))return L.map(()=>'css');
+  if(/\.(js|json)$/.test(n))return L.map(()=>'js');
+  if(!/\.html?$/.test(n))return L.map(()=>'x');
+  let st='html';
+  return L.map(l=>{const lo=l.toLowerCase();let k=st;
+    if(st==='html'){
+      if(/<style\b/.test(lo)){k='css';st=/<\/style/.test(lo.slice(lo.indexOf('<style')))?'html':'css'}
+      else if(/<script\b/.test(lo)&&!/<script[^>]*\bsrc=/.test(lo)){k='js';st=/<\/script/.test(lo.slice(lo.indexOf('<script')))?'html':'js'}}
+    else if(/<\/(style|script)/.test(lo))st='html';
+    return k})}
+function hasClass(line,n){return[...line.matchAll(/class\s*=\s*\\?["']([^"']*)["']/g)].some(m=>m[1].split(/\s+/).includes(n))}
+function refs(k,n){ // cari semua tempat nama ini dipakai di SEMUA file
+  const r={html:[],css:[],js:[]},e=rx(n);
+  files.forEach(f=>{const ks=kinds(f);
+    f.content.split('\n').forEach((line,i)=>{const kd=ks[i];let ok=false;
+      if(k==='class'){
+        if(kd==='html')ok=hasClass(line,n);
+        else if(kd==='css'){const part=line.split('{')[0];ok=(line.includes('{')||/,\s*$/.test(line.trim()))&&new RegExp('\\.'+e+'(?![\\w-])').test(part)}
+        else if(kd==='js')ok=hasClass(line,n)||(/classList|className|querySelector|getElementsByClassName|closest|matches/.test(line)&&new RegExp('[\'"`.\\s(,]'+e+'(?![\\w-])').test(line))}
+      else if(k==='id'){
+        if(kd==='html')ok=new RegExp('\\bid\\s*=\\s*\\\\?["\']'+e+'["\']').test(line);
+        else if(kd==='css'){const part=line.split('{')[0];ok=(line.includes('{')||/,\s*$/.test(line.trim()))&&new RegExp('#'+e+'(?![\\w-])').test(part)}
+        else if(kd==='js')ok=new RegExp('getElementById\\(\\s*["\'`]'+e+'["\'`]|["\'`]#'+e+'(?![\\w-])|["\'`]'+e+'["\'`]').test(line)}
+      else if(k==='defvar'){if(kd==='css')ok=new RegExp(e+'\\s*:').test(line)}
+      else if(k==='usevar'){if(kd==='css')ok=new RegExp('var\\(\\s*'+e+'\\b').test(line)}
+      if(ok){const o=kd==='x'?null:r[kd];if(o)o.push({f:f.name,l:i+1,t:line.trim().slice(0,70)})}})});
+  return r}
+const NM={html:'HTML',css:'CSS',js:'JS'};
+function daftar(list,label){
+  if(!list.length)return'<li>'+label+': <span class="kos">belum ditemukan</span></li>';
+  const more=list.length>5?' <span class="kos">(+'+(list.length-5)+' lagi)</span>':'';
+  return'<li>'+label+': '+list.slice(0,5).map(x=>'<button class="jp" data-j="'+E(x.f)+'|'+x.l+'">'+E(x.f)+' · baris '+x.l+'</button>').join('')+more+
+    '<br><small class="kos">'+E(list[0].t)+'</small></li>'}
+function blokNama(names,show,pesan){
+  if(!names.length)return'';
+  let o='<h4>TERHUBUNG KE MANA?</h4><p class="kos" style="font-size:14px">'+pesan+'</p>';
+  names.forEach(x=>{const r=refs(x.k,x.n);
+    o+='<p style="margin-bottom:0"><b class="on2">'+(x.k==='class'?'.':'#')+E(x.n)+'</b> <small class="kos">'+(x.k==='class'?'class':'id')+'</small></p><ul>'+show.map(s=>daftar(r[s],NM[s])).join('')+'</ul>'});
+  return o}
+function uniq(a){const s={};return a.filter(x=>{const k=x.k+x.n;if(s[k])return false;return s[k]=1})}
+function sambungFile(){ // file ini dipasang oleh HTML yang mana?
+  const f=files[cur].name,n=f.split('/').pop(),r=[];
+  if(!/\.(css|js)$/i.test(f))return'';
+  const re=/\.css$/i.test(f)?new RegExp('<link[^>]*href\\s*=\\s*["\'](?:\\.?/)?'+rx(f)+'["\']','i'):new RegExp('<script[^>]*src\\s*=\\s*["\'](?:\\.?/)?'+rx(f)+'["\']','i');
+  files.forEach(h=>{if(/\.html?$/i.test(h.name))h.content.split('\n').forEach((l,i)=>{if(re.test(l))r.push({f:h.name,l:i+1,t:l.trim().slice(0,70)})})});
+  return'<h4>FILE INI DIPASANG OLEH</h4><ul>'+(r.length?daftar(r,'HTML'):'<li><span class="kos">Belum ada HTML yang memasang file ini. Tambahkan di &lt;head&gt;: '+(/\.css$/i.test(f)?E('<link rel="stylesheet" href="'+n+'">'):E('<script src="'+n+'"><\/script>'))+'</span></li>')+'</ul>'}
+
+function cssSel(t,q){
+  const D=/[{};]/;let a=q-1;while(a>=0&&!D.test(t[a]))a--;
+  let b=q;while(b<t.length&&!D.test(t[b]))b++;
+  let open=-1;
+  if(t[b]==='{')open=b;
+  else{let d=0;for(let i=a;i>=0;i--){if(t[i]==='}')d++;else if(t[i]==='{'){if(d===0){open=i;break}d--}}}
+  if(open<0)return null;
+  let ss=open-1;while(ss>=0&&!D.test(t[ss]))ss--;
+  return{sel:t.slice(ss+1,open).replace(/\/\*[\s\S]*?\*\//g,'').trim(),decl:t.slice(a+1,b).trim()}}
+function hubungan(c,v,p){
+  let o='';
+  if(c==='css'){
+    const [s,e]=bounds(v,p,'css'),r=cssSel(v.slice(s,e),p-s);if(!r||!r.sel||r.sel[0]==='@')return'';
+    const nm=[];(r.sel.match(/\.[A-Za-z_][\w-]*/g)||[]).forEach(x=>nm.push({k:'class',n:x.slice(1)}));
+    (r.sel.match(/#[A-Za-z_][\w-]*/g)||[]).forEach(x=>nm.push({k:'id',n:x.slice(1)}));
+    o+=blokNama(uniq(nm).slice(0,4),['html','js'],'Aturan CSS ini hanya bekerja kalau ada elemen HTML (atau JavaScript) yang memakai nama yang sama. Ketuk tombol untuk melompat ke barisnya.');
+    const d=r.decl,vm=d.match(/var\(\s*(--[\w-]+)/),dm=d.match(/^\s*(--[\w-]+)\s*:/);
+    if(vm){const x=refs('defvar',vm[1]);o+='<h4>VARIABEL '+E(vm[1])+' DIBUAT DI</h4><ul>'+daftar(x.css,'CSS')+'</ul>'}
+    else if(dm){const x=refs('usevar',dm[1]);o+='<h4>VARIABEL '+E(dm[1])+' DIPAKAI DI</h4><ul>'+daftar(x.css,'CSS')+'</ul>'}
+    if(/\.css$/i.test(files[cur].name))o+=sambungFile();
+  }else if(c==='html'){
+    const q=Math.max(p-1,0),lt=v.lastIndexOf('<',q),gt=v.lastIndexOf('>',q);if(!(lt>-1&&lt>gt))return'';
+    let end=v.indexOf('>',p);end=end<0?v.length:end+1;const tag=v.slice(lt,end),nm=[];let m;
+    const cm=tag.match(/\bclass\s*=\s*["']([^"']*)["']/);if(cm)cm[1].split(/\s+/).filter(Boolean).forEach(x=>nm.push({k:'class',n:x}));
+    const im=tag.match(/\bid\s*=\s*["']([^"']*)["']/);if(im&&im[1])nm.push({k:'id',n:im[1]});
+    o+=blokNama(uniq(nm).slice(0,4),['css','js'],'CSS memberi tampilan pada elemen ini lewat nama class/id yang sama. JavaScript bisa mencari dan mengubahnya lewat nama itu juga.');
+    const fm=tag.match(/^<(link|script)\b[^>]*\b(?:href|src)\s*=\s*["']([^"']+)["']/i);
+    if(fm&&!/^https?:|^\/\//i.test(fm[2])){const nmf=fm[2].replace(/^\.?\//,''),ix=files.findIndex(x=>x.name===nmf);
+      o+='<h4>TERSAMBUNG KE FILE</h4><ul><li>'+(ix>=0?'<button class="jp" data-j="'+E(nmf)+'|1">'+E(nmf)+'</button> <span class="kos">'+(/css$/i.test(nmf)?'berisi CSS (tampilan)':'berisi JavaScript (aksi)')+'</span>':'<b>'+E(nmf)+'</b> <span class="kos">belum ada di editor. Buat file bernama persis begitu lewat menu File.</span>')+'</li></ul>'}
+  }else if(c==='js'){
+    const [s,e]=bounds(v,p,'js'),t=v.slice(s,e),q=p-s,ls=t.lastIndexOf('\n',q-1)+1;let le=t.indexOf('\n',q);if(le<0)le=t.length;
+    const line=t.slice(ls,le),nm=[];let m;
+    const g=(re,fn)=>{re.lastIndex=0;while((m=re.exec(line)))fn(m)};
+    g(/getElementById\(\s*["'`]([\w-]+)["'`]/g,m=>nm.push({k:'id',n:m[1]}));
+    g(/["'`]#([\w-]+)/g,m=>nm.push({k:'id',n:m[1]}));
+    g(/querySelector(?:All)?\(\s*["'`]\.([\w-]+)/g,m=>nm.push({k:'class',n:m[1]}));
+    g(/(?:classList\.(?:add|remove|toggle|contains|replace)|getElementsByClassName)\(\s*["'`]([\w-]+)["'`]/g,m=>nm.push({k:'class',n:m[1]}));
+    g(/className\s*\+?=\s*["'`]([\w-]+)/g,m=>nm.push({k:'class',n:m[1]}));
+    g(/class\s*=\s*\\?["']([^"']+)/g,m=>m[1].split(/\s+/).filter(Boolean).forEach(x=>nm.push({k:'class',n:x})));
+    o+=blokNama(uniq(nm).slice(0,4),['html','css'],'JavaScript mencari elemen lewat nama id/class. Nama itu harus sama persis dengan yang ada di HTML. Ketuk tombol untuk melompat.');
+    if(/\.js$/i.test(files[cur].name))o+=sambungFile();
+  }
+  return o?'<div class="hub">'+o+'</div>':''}
+
+bl.addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;
+  const i=b.dataset.j.lastIndexOf('|');bl.classList.remove('on');jump(b.dataset.j.slice(0,i),+b.dataset.j.slice(i+1))});
+
+function tampil(){
+  if(!on||view!=='edit'){bl.classList.remove('on');return}
+  const v=ta.value,p=ta.selectionStart,c=ctx(v,p);
+  if(!c){bl.classList.remove('on');return}
+  let h=null;try{h=c==='css'?pCss(v,p):c==='js'?pJs(v,p):pHtml(v,p)}catch(x){h=null}
+  if(!h){bl.classList.remove('on');return}
+  try{h+=hubungan(c,v,p)}catch(x){}
+  bl.innerHTML='<button class="x" id="blx" aria-label="Tutup">×</button>'+h;
+  bl.scrollTop=0;bl.classList.add('on')}
+
+/* ===== MODE BELAJAR TAHAP 3: JARING PENGAMAN (tanya browser kalau kamus belum punya) ===== */
+const SVGA='fill stroke stroke-width stroke-linecap stroke-linejoin cx cy r rx ry x y x1 x2 y1 y2 points transform opacity viewBox xmlns d width height offset stop-color'.split(' ');
+function tagFallback(nm){
+  const low=nm.toLowerCase();
+  try{
+    const jn=Object.prototype.toString.call(document.createElement(low)).slice(8,-1);
+    if(jn!=='HTMLUnknownElement'){
+      if(low.includes('-'))return'Tag buatan sendiri (custom element). Namanya memakai tanda - dan hidupnya diatur oleh JavaScript.';
+      const jk=jn.replace(/^HTML|Element$/g,'');
+      return'Tag HTML resmi'+(jk?' (jenis '+jk+')':'')+'. Penjelasan lengkapnya belum ada di kamus.'}
+    const sv=Object.prototype.toString.call(document.createElementNS('http://www.w3.org/2000/svg',nm)).slice(8,-1);
+    if(sv!=='SVGElement')return'Tag gambar SVG ('+sv.replace(/^SVG|Element$/g,'')+'). Dipakai untuk menggambar bentuk di halaman.'
+  }catch(e){}
+  return'Browser tidak mengenal tag <'+nm+'>. Mungkin salah ketik, atau tag buatan sendiri.'}
+function attrFallback(n,tag){
+  try{const el=document.createElement(tag),pr=new Set();
+    for(let o=el;o;o=Object.getPrototypeOf(o))Object.getOwnPropertyNames(o).forEach(k=>pr.add(k.toLowerCase()));
+    if(pr.has(n.toLowerCase().replace(/-/g,'')))return'Atribut HTML resmi untuk tag <'+tag+'>. Penjelasan lengkapnya belum ada di kamus.';
+    if(SVGA.includes(n))return'Atribut gambar SVG: mengatur bentuk, warna, atau ukuran gambar.'
+  }catch(e){}
+  return'Atribut "'+n+'" tidak dikenal browser untuk tag <'+tag+'>. Bisa nama buatan sendiri, atau salah ketik.'}
+function cssFallback(p){
+  let ok=false;try{ok=CSS.supports(p,'inherit')}catch(e){}
+  return[ok?'Properti CSS resmi (browser mengenalnya) untuk mengatur tampilan. Penjelasan lengkapnya belum ada di kamus.':'Browser tidak mengenal properti "'+p+'". Mungkin salah ketik, atau fitur yang terlalu baru.',p+': ...;']}
+const PRO=[[Array.prototype,'Array (daftar)'],[String.prototype,'String (teks)'],[Number.prototype,'Number (angka)'],[Date.prototype,'Date (tanggal dan jam)'],
+  [Promise.prototype,'Promise (hasil yang datang nanti)'],[Map.prototype,'Map'],[Set.prototype,'Set'],[RegExp.prototype,'RegExp (pola teks)'],
+  [CSSStyleDeclaration.prototype,'style (gaya CSS elemen)'],[DOMTokenList.prototype,'classList (daftar class)'],[Storage.prototype,'penyimpanan browser'],
+  [HTMLElement.prototype,'elemen HTML'],[Element.prototype,'elemen halaman'],[Node.prototype,'bagian halaman'],[Document.prototype,'document (halaman)'],
+  [Event.prototype,'kejadian (event)'],[EventTarget.prototype,'penerima kejadian'],[Math,'Math (hitungan)'],[JSON,'JSON'],[console,'console'],
+  [Object,'Object'],[Array,'Array'],[Number,'Number'],[Promise,'Promise'],[Function.prototype,'Function'],[Object.prototype,'Object (benda)']];
+function jsDot(ob,w,call){
+  const jenis=call?'Perintah':'Isi',tail=call?' Dijalankan dengan tanda ( ).':'';
+  try{for(const [o,nm] of PRO)if(w in o)return jenis+' bawaan milik '+nm+'.'+tail}catch(e){}
+  return jenis+' milik "'+ob+'". Bisa bawaan browser, bisa juga buatan sendiri.'+tail}
+function jsFallback(w){
+  try{if(w in window){const t=typeof window[w];
+    return t==='function'?'Perintah bawaan browser. Dipakai dengan tanda ( ), misalnya '+w+'(...).':'Benda bawaan browser bernama "'+w+'". Dari sinilah kita memakai fitur-fitur browser.'}}catch(e){}
+  return'Nama buatan sendiri (bukan bawaan JavaScript). Bisa variabel (wadah nilai) atau function (kumpulan perintah). Lihat kotak "DIBUAT DI MANA?" di bawah.'}
+function jsDef(v,p){
+  const [s,e]=bounds(v,p,'js'),t=v.slice(s,e),q=p-s;let a=q,b=q;
+  while(a>0&&/[\w$]/.test(t[a-1]))a--;while(b<t.length&&/[\w$]/.test(t[b]))b++;
+  const w=t.slice(a,b);if(!w||/^\d/.test(w)||own(J,w))return'';
+  const e0=rx(w),RD=[[new RegExp('\\b(?:async\\s+)?function\\s*\\*?\\s*'+e0+'\\s*\\('),'function (kumpulan perintah)'],
+    [new RegExp('\\bclass\\s+'+e0+'\\b'),'class (cetakan benda)'],
+    [new RegExp('\\b(?:const|let|var)\\s+'+e0+'\\b'),'variabel (wadah nilai)'],
+    [new RegExp('\\b'+e0+'\\s*=\\s*(?:async\\s*)?(?:function|\\([^)]*\\)\\s*=>|[\\w$]+\\s*=>)'),'function (kumpulan perintah)']];
+  const defs=[],uses=[];let jenis='';
+  files.forEach(f=>{const ks=kinds(f);f.content.split('\n').forEach((line,i)=>{
+    if(ks[i]!=='js')return;if(!new RegExp('(^|[^\\w$.])'+e0+'(?![\\w$])').test(line)&&!new RegExp('\\.'+e0+'(?![\\w$])').test(line))return;
+    const rd=RD.find(x=>x[0].test(line));const it={f:f.name,l:i+1,t:line.trim().slice(0,70)};
+    if(rd){defs.push(it);if(!jenis)jenis=rd[1]}else uses.push(it)})});
+  if(!defs.length&&!uses.length)return'';
+  try{if(!defs.length&&w in window)return''}catch(x){}
+  if(!defs.length&&t[a-1]==='.')return'';
+  let o='<div class="hub"><h4>DIBUAT DI MANA?</h4>';
+  if(defs.length)o+='<p style="margin:2px 0">"'+E(w)+'" adalah <b>'+E(jenis)+'</b> buatan di kodemu.</p><ul>'+daftar(defs,'Dibuat')+'</ul>';
+  else o+='<p class="kos" style="font-size:14px">Tidak ditemukan tempat pembuatannya di file yang terbuka. Mungkin bawaan browser atau ada di file lain.</p>';
+  if(uses.length)o+='<ul>'+daftar(uses,'Dipakai')+'</ul>';
+  return o+'</div>'}
+
+function tampil(){
+  if(!on||view!=='edit'){bl.classList.remove('on');return}
+  const v=ta.value,p=ta.selectionStart,c=ctx(v,p);
+  if(!c){bl.classList.remove('on');return}
+  let h=null;try{h=c==='css'?pCss(v,p):c==='js'?pJs(v,p):pHtml(v,p)}catch(x){h=null}
+  if(!h){bl.classList.remove('on');return}
+  try{h+=hubungan(c,v,p)}catch(x){}
+  try{if(c==='js')h+=jsDef(v,p)}catch(x){}
+  bl.innerHTML='<button class="x" id="blx" aria-label="Tutup">×</button>'+h;
+  bl.scrollTop=0;bl.classList.add('on')}
+ta.addEventListener('click',()=>setTimeout(tampil,0));
+/* ===== MODE BELAJAR DI PREVIEW: sentuh elemen di layar -> sorot + kartu asal kodenya ===== */
+(()=>{const s=document.createElement('style');
+s.textContent='#lp{display:none;flex:none;max-height:46%;overflow:auto;background:var(--pn);border-top:2px solid #ff9f1c;padding:10px 12px 40px;font-size:15px;line-height:1.55}#lp.on{display:block}#lp .x{float:right;padding:2px 10px}#lp .bx{border-left:4px solid;padding:2px 0 2px 10px;margin:10px 0}#lp .bx.h{border-color:#7cc4ff}#lp .bx.c{border-color:#9fd88f}#lp .bx.j{border-color:#f0a07a}#lp .bx .l{display:block;font-size:12px;font-weight:700;letter-spacing:.06em}#lp .bx.h .l{color:#7cc4ff}#lp .bx.c .l{color:#9fd88f}#lp .bx.j .l{color:#f0a07a}#lp .jp{display:inline-block;padding:3px 9px;margin:2px 6px 2px 0;font-size:13px;border:1px solid var(--ac);border-radius:8px;background:transparent;color:var(--ac)}#lp .kos{color:var(--mu)}#lp small{font-family:var(--mono);font-size:12px;word-break:break-all}#lp h4{margin:12px 0 4px;font-size:12px;color:var(--mu);font-weight:600}#pl.on{border-color:#ff9f1c;color:#ff9f1c}';
+document.head.appendChild(s)})();
+
+const KID={div:'Kotak pembungkus',span:'Pembungkus teks kecil',p:'Paragraf teks',h1:'Judul besar',h2:'Judul',h3:'Sub-judul',h4:'Sub-judul kecil',button:'Tombol',a:'Tautan',img:'Gambar',ul:'Daftar',ol:'Daftar bernomor',li:'Satu isi daftar',input:'Kolom isian',textarea:'Kotak tulis',select:'Pilihan menurun',label:'Label isian',form:'Formulir',svg:'Gambar vektor (SVG)',path:'Garis gambar (SVG)',table:'Tabel',tr:'Baris tabel',td:'Sel tabel',th:'Judul kolom tabel',nav:'Bilah navigasi',header:'Bagian kepala',footer:'Bagian kaki',main:'Isi utama',section:'Satu bagian halaman',article:'Satu kartu/artikel',aside:'Panel samping',canvas:'Kanvas gambar',video:'Video',audio:'Audio',body:'Seluruh isi halaman',strong:'Teks tebal',em:'Teks miring',small:'Teks kecil',b:'Teks tebal',i:'Teks miring atau ikon',hr:'Garis pemisah',br:'Pindah baris'};
+let PL=on;
+
+/* 1) beri tiap tag nomor baris (hanya saat Mode Belajar Preview menyala) */
+function annot(src){
+  let last=0,line=1;
+  return src.replace(/\x3C!-{2}[\s\S]*?-{2}>|\x3C(script|style)\b(?:"[^"]*"|'[^']*'|[^>"'])*>[\s\S]*?\x3C\/\1\s*>|\x3C([a-zA-Z][\w:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/gi,(m,blk,tn,at,off)=>{
+    if(!tn||/^(html|head|meta|title|link|base)$/i.test(tn))return m;
+    line+=(src.slice(last,off).match(/\n/g)||[]).length;last=off;
+    return'<'+tn+' data-kl="'+line+'"'+at+'>'})}
+
+/* 2) skrip yang berjalan DI DALAM Preview: menyorot dan melapor elemen yang disentuh */
+const LEARN=function(){
+  var box=document.createElement('div'),lab=document.createElement('div'),st=document.createElement('style');
+  st.textContent='#__kb{position:fixed;pointer-events:none;border:3px solid #ff9f1c;background:rgba(255,159,28,.2);border-radius:4px;z-index:2147483647;box-sizing:border-box;display:none}#__kb.p{animation:__kp .5s ease-out}@keyframes __kp{0%{box-shadow:0 0 0 0 rgba(255,159,28,.9)}100%{box-shadow:0 0 0 18px rgba(255,159,28,0)}}#__kt{position:fixed;pointer-events:none;background:#ff9f1c;color:#000;font:700 12px/1 monospace;padding:4px 7px;border-radius:5px;z-index:2147483647;white-space:nowrap;display:none}';
+  box.id='__kb';lab.id='__kt';
+  document.documentElement.appendChild(st);document.documentElement.appendChild(box);document.documentElement.appendChild(lab);
+  var sel=null;
+  function name(el){var s=el.tagName.toLowerCase();if(el.id)s+='#'+el.id;var c=(el.getAttribute('class')||'').trim().split(/\s+/).filter(Boolean);if(c.length)s+='.'+c[0];return s}
+  function place(el,pulse){var r=el.getBoundingClientRect();box.style.display='block';box.style.left=r.left+'px';box.style.top=r.top+'px';box.style.width=r.width+'px';box.style.height=r.height+'px';
+    lab.textContent=name(el);lab.style.display='block';var ty=r.top-24;if(ty<2)ty=r.bottom+4;lab.style.top=ty+'px';lab.style.left=Math.max(2,Math.min(r.left,innerWidth-lab.offsetWidth-2))+'px';
+    if(pulse){box.classList.remove('p');void box.offsetWidth;box.classList.add('p')}}
+  function path(a){var p=[];while(a&&a!==document.body&&a.parentElement){p.unshift([].indexOf.call(a.parentElement.children,a));a=a.parentElement}return p}
+  function rules(el){var out=[];
+    function walk(list,media){for(var i=0;i<list.length;i++){var r=list[i];
+      if(r.type===1){try{if(el.matches(r.selectorText))out.push({s:r.selectorText,c:r.style.cssText.slice(0,160),m:media})}catch(e){}}
+      else if(r.type===4){try{if(!window.matchMedia||matchMedia(r.media.mediaText).matches)walk(r.cssRules,r.media.mediaText)}catch(e){}}
+      else if(r.type===12&&r.cssRules){walk(r.cssRules,media)}}}
+    for(var k=0;k<document.styleSheets.length;k++){try{walk(document.styleSheets[k].cssRules,'')}catch(e){}}
+    return out}
+  function send(el){
+    var kl=null,own=false,n=el;while(n&&n.getAttribute){var v=n.getAttribute('data-kl');if(v){kl=+v;own=(n===el);break}n=n.parentElement}
+    var cl=(el.getAttribute('class')||'').trim().split(/\s+/).filter(Boolean),r=el.getBoundingClientRect(),ch=[],a=el;
+    while(a&&a!==document.documentElement){ch.unshift({n:name(a),p:path(a)});a=a.parentElement}
+    var ev=[];for(var i=0;i<el.attributes.length;i++){var at=el.attributes[i];if(/^on/i.test(at.name))ev.push(at.name+'="'+at.value.slice(0,50)+'"')}
+    var tx=[].filter.call(el.childNodes,function(x){return x.nodeType===3}).map(function(x){return x.textContent}).join(' ').replace(/\s+/g,' ').trim().slice(0,50);
+    parent.postMessage({k:'kodeku-pick',tag:el.tagName.toLowerCase(),id:el.id||'',cl:cl,txt:tx,kl:kl,own:own,rect:[r.left,r.top,r.width,r.height],vp:[innerWidth,innerHeight],rules:rules(el).slice(0,40),inline:el.getAttribute('style')||'',ev:ev,ch:ch.slice(-6)},'*')}
+  function pick(el){sel=el;place(el,true);send(el)}
+  function tgt(e){var t=e.target;if(t&&t.nodeType!==1)t=t.parentElement;return(t&&t!==box&&t!==lab&&t!==document.documentElement)?t:null}
+  addEventListener('pointerdown',function(e){var t=tgt(e);if(t)place(t,false)},true);
+  addEventListener('pointermove',function(e){if(e.pointerType==='mouse'){var t=tgt(e);if(t)place(t,false)}},true);
+  addEventListener('pointercancel',function(){if(sel)place(sel);else{box.style.display=lab.style.display='none'}},true);
+  addEventListener('click',function(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();var t=tgt(e);if(t)pick(t)},true);
+  ['mouseup','dblclick','submit','contextmenu'].forEach(function(n){addEventListener(n,function(e){e.preventDefault();e.stopPropagation()},true)});
+  addEventListener('scroll',function(){if(sel&&document.contains(sel))place(sel)},true);
+  addEventListener('resize',function(){if(sel)place(sel)});
+  addEventListener('message',function(e){var d=e.data;if(!d||d.k!=='kodeku-cmd')return;
+    if(d.c==='select'){var el=document.body;for(var i=0;i<d.p.length&&el;i++)el=el.children[d.p[i]];if(el){if(el.scrollIntoView)el.scrollIntoView({block:'nearest'});pick(el)}}
+    if(d.c==='clear'){sel=null;box.style.display=lab.style.display='none'}})
+};
+
+/* 3) pasang ke Preview */
+const _prep=prep;
+prep=function(h){let r=_prep(h);if(!PL)return r;
+  try{r=annot(r)}catch(e){}
+  const i=r.toLowerCase().lastIndexOf('</body>'),sc='<script>('+LEARN.toString()+')()<\/script>';
+  return i>-1?r.slice(0,i)+sc+r.slice(i):r+sc};
+
+/* 4) kartu penjelasan di bawah Preview */
+const lp=document.createElement('div');lp.id='lp';$('#pw').after(lp);
+const pbb=document.createElement('button');pbb.id='pl';pbb.textContent='🔎 Belajar';pbb.setAttribute('aria-label','Mode Belajar di Preview');
+$('#pb').insertBefore(pbb,$('#pb .sp'));
+function plUI(){pbb.classList.toggle('on',PL);if(!PL){lp.classList.remove('on');lp.innerHTML=''}fit()}
+pbb.onclick=()=>{PL=!PL;plUI();if(view==='prev')run()};
+plUI();
+const jb=(f,l)=>'<button class="jp" data-j="'+E(f)+'|'+l+'">'+E(f)+' · baris '+l+'</button>';
+function ruleLine(sel,media){
+  const nz=s=>s.replace(/\s*([,>+~{}:;])\s*/g,'$1').replace(/\s+/g,' ').trim(),segs=sel.split(',').map(nz);let hit=null;
+  files.forEach(f=>{const ks=kinds(f);f.content.split('\n').forEach((line,i)=>{
+    if(ks[i]!=='css'||(hit&&!media))return;const t=nz(line);
+    if(segs.some(s=>new RegExp('(^|[{};,])'+rx(s)+'(?=[,{])').test(t)))hit={f:f.name,l:i+1}})});
+  return hit}
+function kartu(d){
+  const nm=d.tag+(d.id?'#'+d.id:'')+(d.cl.length?'.'+d.cl[0]:'');
+  let h='<button class="x" id="lpx" aria-label="Tutup">×</button><b style="font-family:var(--mono);color:#ff9f1c;font-size:17px">📍 '+E(nm)+'</b>'+
+    '<p style="margin:2px 0">'+E(KID[d.tag]||(own(H,d.tag)?H[d.tag][0]:'Elemen <'+d.tag+'>'))+(d.txt?'. Tulisannya: “'+E(d.txt)+'”':'')+'</p>';
+  let loc=d.kl!=null?where(d.kl):null;
+  h+='<div class="bx h"><span class="l">KERANGKA · HTML</span>';
+  if(loc&&d.own)h+='Elemen ini ditulis di '+jb(loc.f,loc.l);
+  else if(loc)h+='Elemen ini <b>dibuat oleh JavaScript</b>, jadi tidak ada tulisannya di HTML. Wadah terdekatnya ada di '+jb(loc.f,loc.l);
+  else h+='Elemen ini dibuat oleh JavaScript dan wadahnya tidak ditemukan di HTML.';
+  h+='</div>';
+  const seen={};let rl=d.rules.filter(r=>{const k=r.s+'|'+r.m;if(seen[k])return false;return seen[k]=1});
+  rl.sort((a,b)=>(/[.#]/.test(b.s)?1:0)-(/[.#]/.test(a.s)?1:0));
+  h+='<div class="bx c"><span class="l">DANDANAN · CSS</span>';
+  rl.slice(0,8).forEach(r=>{const L=ruleLine(r.s,r.m);h+='<div style="margin-bottom:6px"><b style="font-size:14px;color:#9fd88f">'+E(r.s)+'</b>'+(r.m?' <span class="kos">(hanya untuk layar: '+E(r.m)+')</span>':'')+(L?' '+jb(L.f,L.l):'')+'<br><small class="kos">'+E(r.c)+'</small></div>'});
+  if(rl.length>8)h+='<span class="kos">+'+(rl.length-8)+' aturan lain</span><br>';
+  if(d.inline)h+='<div>Gaya langsung di tag (style="..."): <small>'+E(d.inline)+'</small></div>';
+  if(!rl.length&&!d.inline)h+='<span class="kos">Tidak ada aturan CSS khusus yang mengenai elemen ini.</span>';
+  h+='</div>';
+  const js=[],sj={};
+  d.cl.forEach(c=>refs('class',c).js.forEach(x=>{const k=x.f+x.l;if(!sj[k]){sj[k]=1;js.push(x)}}));
+  if(d.id)refs('id',d.id).js.forEach(x=>{const k=x.f+x.l;if(!sj[k]){sj[k]=1;js.push(x)}});
+  if(!d.own){const re=new RegExp('<'+rx(d.tag)+'[\\s>/]');
+    files.forEach(f=>{const ks=kinds(f);f.content.split('\n').forEach((line,i)=>{if(ks[i]!=='js'||!re.test(line))return;const k=f.name+(i+1);if(!sj[k]&&js.length<12){sj[k]=1;js.push({f:f.name,l:i+1,t:line.trim().slice(0,70)})}})})}
+  h+='<div class="bx j"><span class="l">AKSI · JAVASCRIPT</span>';
+  if(d.ev.length)h+='<div>Di tag ini ada <small>'+E(d.ev.join(' '))+'</small>: saat disentuh, JS di dalamnya dijalankan.</div>';
+  js.slice(0,5).forEach(x=>{h+='<div style="margin-bottom:6px">'+jb(x.f,x.l)+'<br><small class="kos">'+E(x.t)+'</small></div>'});
+  if(js.length>5)h+='<span class="kos">+'+(js.length-5)+' baris lain</span><br>';
+  if(!js.length&&!d.ev.length)h+='<span class="kos">Tidak ada JavaScript yang menyebut elemen ini.</span>';
+  h+='</div>';
+  h+='<h4>INDUKNYA (ketuk untuk memilih yang lebih besar)</h4>'+d.ch.map((c,i)=>'<button class="jp" data-p="'+c.p.join(',')+'" data-e="'+(c.p.length)+'">'+E(c.n)+'</button>').join('<span class="kos">›</span>');
+  return h}
+addEventListener('message',e=>{const d=e.data;if(!d||d.k!=='kodeku-pick'||e.source!==$('#fr').contentWindow||!PL)return;
+  try{lp.innerHTML=kartu(d)}catch(x){lp.innerHTML='<span class="kos">Gagal membaca elemen: '+E(String(x.message))+'</span>'}
+  lp.classList.add('on');lp.scrollTop=0;fit()});
+lp.addEventListener('click',e=>{
+  const b=e.target.closest('[data-j]');if(b){const i=b.dataset.j.lastIndexOf('|');lp.classList.remove('on');fit();jump(b.dataset.j.slice(0,i),+b.dataset.j.slice(i+1));return}
+  const c=e.target.closest('[data-p]');if(c){const p=c.dataset.p?c.dataset.p.split(',').map(Number):[];$('#fr').contentWindow.postMessage({k:'kodeku-cmd',c:'select',p},'*');return}
+  if(e.target.id==='lpx'){lp.classList.remove('on');try{$('#fr').contentWindow.postMessage({k:'kodeku-cmd',c:'clear'},'*')}catch(x){}fit()}});
+  ta.addEventListener('click',()=>setTimeout(tampil,0));
+/* ===== TOMBOL "KEMBALI KE PREVIEW BELAJAR" (muncul setelah melompat ke kode dari kartu Preview) ===== */
+(()=>{const s=document.createElement('style');
+s.textContent='#bk{display:none;flex:none;align-items:center;gap:8px;padding:6px 10px;background:#2a2113;border-bottom:2px solid #ff9f1c}#bk.on{display:flex}#bk #bkb{background:#ff9f1c;color:#000;border:0;font-weight:700;padding:8px 12px;white-space:nowrap}#bk #bkn{flex:1;min-width:0;font:12px var(--mono);color:#ffcf8a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#bk #bkx{padding:4px 10px}';
+document.head.appendChild(s)})();
+let LASTPICK=null,FROMPV=null;
+const bk=document.createElement('div');bk.id='bk';
+bk.innerHTML='<button id="bkb">↩ Kembali ke Preview</button><span id="bkn"></span><button id="bkx" aria-label="Tutup">×</button>';
+$('#v-edit').insertBefore(bk,$('#v-edit').firstChild);
+function bkUI(){const ok=!!FROMPV&&view==='edit';bk.classList.toggle('on',ok);if(ok)$('#bkn').textContent='tadi: '+FROMPV.n}
+/* ingat elemen terakhir yang disentuh di Preview */
+addEventListener('message',e=>{const d=e.data;if(!d||d.k!=='kodeku-pick'||e.source!==$('#fr').contentWindow)return;
+  LASTPICK={p:d.ch.length?d.ch[d.ch.length-1].p:[],n:d.tag+(d.id?'#'+d.id:'')+(d.cl.length?'.'+d.cl[0]:'')};
+  scrollTo(0,0);document.body.scrollTop=0});
+/* saat tombol "file · baris" di kartu diketuk, catat dari elemen mana kita berangkat */
+lp.addEventListener('click',e=>{if(e.target.closest('[data-j]')&&LASTPICK)FROMPV=LASTPICK},true);
+const _shk=show;show=function(v){_shk(v);bkUI()};
+$('#bkb').onclick=()=>{const p=FROMPV?FROMPV.p:[],fr=$('#fr');
+  const once=()=>{fr.removeEventListener('load',once);setTimeout(()=>{try{fr.contentWindow.postMessage({k:'kodeku-cmd',c:'select',p},'*')}catch(x){}},350)};
+  fr.addEventListener('load',once);PL=true;plUI();FROMPV=null;show('prev')};
+$('#bkx').onclick=()=>{FROMPV=null;bkUI()};
+bkUI();
+ta.addEventListener('click',()=>setTimeout(tampil,0));
+ta.addEventListener('keyup',e=>{if(/^(Arrow|Home|End|Page)/.test(e.key))tampil()});
+ta.addEventListener('input',()=>bl.classList.remove('on'));
+})();
+</script>
+</body>
+</html>
