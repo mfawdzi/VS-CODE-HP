@@ -171,6 +171,77 @@ mark{background:#5ec2a755;color:inherit;border-radius:2px}
 #bl code{font-family:var(--mono);font-size:12px;background:var(--bg);padding:6px 8px;border-radius:6px;display:block;margin-top:6px;white-space:pre-wrap}
 #bl .x{float:right;padding:2px 10px}
 </style>
+<style>
+  /* Tema MF Code. Pasang SETELAH <style> utama. Hapus baris <link> untuk kembali ke tampilan lama. */
+:root{--bg:#0f1720;--pn:#17232f;--ln:#263748;--tx:#e8f0f7;--mu:#90a5b8;--ac:#4cb3ff;--on:#06131f;--r:10px}
+button{border-radius:var(--r);min-height:36px;transition:background .15s,border-color .15s}
+input,select{border-radius:var(--r)}
+@media(hover:hover){button:hover{border-color:var(--ac)}}
+#app{background:var(--bg);box-shadow:0 0 40px #0006}
+
+/* kepala: nama file di atas, status di bawahnya */
+header{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-columns:auto;grid-auto-flow:column dense;align-items:center;column-gap:8px;padding:8px 12px;background:var(--pn)}
+header .sp{display:none}
+#hn{grid-column:1;grid-row:1}
+#st{grid-column:1;grid-row:2;font-size:11px;overflow:hidden;text-overflow:ellipsis}
+header button{grid-row:1/span 2;min-height:38px}
+#sv,#nw,#apk{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+#sv:active,#nw:active,#apk:active{filter:brightness(.85)}
+
+/* tab */
+#tabs{padding:0 8px;gap:2px}
+.tab{border:0;border-radius:0;padding:10px 12px}
+.tab.on{background:transparent;box-shadow:inset 0 -2px 0 var(--ac)}
+
+/* halaman File */
+#v-files{padding:16px 12px}
+#v-files .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+#v-files .bar button{min-height:46px;padding:6px;font-size:13px;line-height:1.25}
+#fl .row{gap:2px;padding:4px;background:var(--pn);border:1px solid var(--ln);border-radius:14px}
+#fl .row:has(.nm.on){border-color:var(--ac)}
+#fl .row button{border:0;background:transparent;color:var(--mu);font-size:12px;padding:6px 8px}
+#fl .row button:active{background:var(--ln)}
+#fl .row .nm{position:relative;min-width:0;padding:8px 4px 8px 42px;color:var(--tx);font-size:13px;white-space:nowrap}
+#fl .row .nm::before{content:"";position:absolute;left:10px;top:50%;width:22px;height:22px;margin-top:-11px;background:var(--mu);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l4 4v14H6zM14 3v4h4'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.7' stroke-linejoin='round'%3E%3Cpath d='M6 3h8l4 4v14H6zM14 3v4h4'/%3E%3C/svg%3E") center/contain no-repeat}
+#fl .row .nm.on::before{background:var(--ac)}
+#fl .row small{font-size:11px;margin-top:2px}
+#fl .row .dg{color:var(--dg)}
+.hint{line-height:1.5}
+
+/* navigasi bawah */
+nav button{min-height:58px;font-size:11px;gap:3px;justify-content:center}
+nav button.on{font-weight:600}
+nav svg{box-sizing:border-box;width:52px;height:28px;padding:3px 15px;border-radius:14px}
+nav button.on svg{background:color-mix(in srgb,var(--ac) 18%,transparent)}
+nav img,nav button img{width:28px;height:28px;margin:0}
+
+/* kotak dialog */
+#md div,#tm div{border-radius:16px;box-shadow:0 16px 48px #0008}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* halaman utama: satu kolom, tanpa garis scroll */
+#v-wel{padding:30px 22px 20px;overflow-x:hidden;scrollbar-width:none}
+#v-wel::-webkit-scrollbar{display:none}
+#v-wel .wg{display:block}
+
+/* isi halaman utama lebih kecil dan di tengah */
+#v-wel.on{display:flex;flex-direction:column;justify-content:safe center;padding:24px max(40px,calc(50% - 120px))}
+#v-wel>*{flex-shrink:0}
+#v-wel .lg img{width:52px;height:52px}
+#v-wel h1{font-size:21px}
+#v-wel .tg{font-size:14px;margin:12px 0 20px}
+#v-wel .wg>div{margin-bottom:18px}
+
+/* jarak antarbaris */
+#v-wel{line-height:1.5}
+#v-wel h2{margin-bottom:4px}
+#v-wel .wa{padding:7px 8px;font-size:15px}
+#v-wel .wr{padding:6px 8px}
+#v-wel .wk{margin-top:10px}
+</style>
 </head>
 <body>
 <div id="app">
@@ -281,7 +352,7 @@ mark{background:#5ec2a755;color:inherit;border-radius:2px}
     <button data-v="edit" class="on"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>Editor</button>
     <button data-v="files"><svg viewBox="0 0 24 24"><path d="M4 5h6l2 2h8v12H4z"/></svg>File</button>
     <button data-v="cloud"><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 000-8 6 6 0 00-11.5 1.5A3.5 3.5 0 007 18z"/></svg>Awan</button>
-    <button data-v="term"><svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h8"/></svg>CMD</button>
+    <button data-v="term"><svg viewBox="0 0 24 24"><path d="M4 6l6 6-6 6M12 18h8"/></svg>Terminal</button>
   </nav>
 </div>
 <div id="tm"><div></div></div>
@@ -295,7 +366,7 @@ if(!files.length)files=[
 {name:'style.css',content:'body {\n  font-family: sans-serif;\n  padding: 24px;\n  background: #f4f7f9;\n}\n\nh1 {\n  color: #1d6f5a;\n}\n'},
 {name:'app.js',content:'const tombol = document.getElementById("b");\nlet n = 0;\n\ntombol.addEventListener("click", () => {\n  n++;\n  tombol.textContent = "Diketuk " + n + " kali";\n});\n'}];
 
-const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const sp=(c,s)=>'<i class="'+c+'">'+E(s)+'</i>';
 const KW='const|let|var|function|return|if|else|for|while|new|class|import|export|from|await|async|true|false|null|undefined|this|switch|case|break|continue|try|catch|throw|of|in|typeof|default';
 const RJ=new RegExp('(\\/\\/.*|\\/\\*[\\s\\S]*?\\*\\/)|("(?:\\\\.|[^"\\\\\\n])*"|\'(?:\\\\.|[^\'\\\\\\n])*\'|`(?:\\\\.|[^`\\\\])*`)|\\b('+KW+')\\b|(\\d+\\.?\\d*)|(\\w+|[\\s\\S])','g');
@@ -415,7 +486,7 @@ $('#cf').onclick=()=>ask('Tutup semua file'+(DH?' dan putuskan folder "'+DH.name
 $('#st').onclick=()=>{if(DH)ask('Putuskan sinkron dengan folder '+DH.name+'?','',()=>{DH=null;$('#st').textContent='Sinkron dimatikan'},false)};
 $('#of').onclick=async()=>{if(!window.showDirectoryPicker)return openInput();let d;try{d=await showDirectoryPicker({mode:'readwrite'})}catch(e){return e.name==='AbortError'?0:openInput()}
   const a=[];await rd(d,'',a);if(!a.length)return;recAdd({k:'folder',name:d.name,files:a,h:d});
-  ask('Ganti semua file di editor dengan '+a.length+' file dari folder "'+d.name+'"? Perubahan akan otomatis ditulis ke folder ini.','',()=>{files=a;DH=d;LW=new Map(a.map(f=>[f.name,f.content]));const x=a.findIndex(f=>/^index\.html?$/i.test(f.name));cur=x>=0?x:0;load();save();show('files')},false)};
+  ask('Ganti semua file di editor dengan '+a.length+' file dari folder "'+d.name+'"? Tekan Simpan untuk menulis perubahan ke folder ini.','',()=>{files=a;DH=d;LW=new Map(a.map(f=>[f.name,f.content]));const x=a.findIndex(f=>/^index\.html?$/i.test(f.name));cur=x>=0?x:0;load();save();show('files')},false)};
 function openInput(){const i=document.createElement('input');i.type='file';i.webkitdirectory=true;i.multiple=true;
   i.onchange=async()=>{const a=[];for(const f of i.files){const p=f.webkitRelativePath.split('/').slice(1).join('/');
     if(p&&!/(^|\/)(node_modules|\.git)\//.test(p)&&/\.(html?|css|js|json|svg|txt|md|xml|py)$/i.test(p)&&f.size<1e6)a.push({name:p,content:await f.text()})}recAdd({k:'folder',name:i.files[0]?i.files[0].webkitRelativePath.split('/')[0]:'folder',files:a});
@@ -597,6 +668,8 @@ if(vv){vv.addEventListener('resize',vfit);vv.addEventListener('scroll',()=>scrol
 
 let wl1=true;try{wl1=localStorage.getItem('kodeku.wel')!=='0'}catch(e){}
 load();show(wl1?'wel':'edit');$('#st').textContent='Tersimpan';
+const flush=()=>{try{localStorage.setItem(K,JSON.stringify({files,cur}))}catch(e){}};
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 </script>
 <script>
 (()=>{
@@ -669,6 +742,7 @@ async function cmd(l){
   else if(c==='python'||c==='py'||c==='python3'){
     if(!r[0]){await P();repl=true;buf=[];tp.textContent='>>>';w('Python (Pyodide). Ketik exit() untuk keluar.');return}
     const k=nf(r[0]);if(k<0){w('File tidak ditemukan: '+r[0]);return}
+    if(!confirm('Jalankan '+r[0]+'? Kode Python bisa membaca token GitHub yang tersimpan. Lanjutkan hanya kalau kamu percaya isinya.'))return;
     const p=await P();mount(p);
     try{await p.loadPackagesFromImports(files[k].content);(function(){const cv=document.getElementById('pgc');if(cv){cv.style.display=/pygame/.test(files[k].content)?'block':'none';cv.focus()}})();await p.runPythonAsync(files[k].content,{filename:r[0],globals:p.globals.get('dict')()})}
     catch(e){const m=String(e.message),x=Math.max(m.indexOf('File "<exec>"'),m.indexOf('File "'+r[0]+'"'));w(x>0?'Traceback:\n  '+m.slice(x):m)}}
@@ -763,7 +837,7 @@ async function cekUpdLama(){
       $('#upd').style.display='flex'}
     else{UPD=null;$('#upd').style.display='none'}
   }catch(e){}}
-$('#upd').onclick=()=>{if(UPD)window.open(UPD,'_blank')};
+$('#upd').onclick=()=>{if(UPD&&/^https:\/\/(drive|docs)\.google\.com\//.test(UPD))window.open(UPD,'_blank','noopener')};
 setTimeout(cekUpd,1500);
 $('#wset').onclick=()=>{openSet();$('#sp>div').scrollTop=0};$('#sx2').onclick=()=>sp.classList.remove('on');
 $('#wgh').onclick=()=>go('#gk');$('#wfb').onclick=()=>go(fbCfg()?'#fe':'#fc');
@@ -1532,7 +1606,7 @@ function kartu(d){
   if(js.length>5)h+='<span class="kos">+'+(js.length-5)+' baris lain</span><br>';
   if(!js.length&&!d.ev.length)h+='<span class="kos">Tidak ada JavaScript yang menyebut elemen ini.</span>';
   h+='</div>';
-  h+='<h4>INDUKNYA (ketuk untuk memilih yang lebih besar)</h4>'+d.ch.map((c,i)=>'<button class="jp" data-p="'+c.p.join(',')+'" data-e="'+(c.p.length)+'">'+E(c.n)+'</button>').join('<span class="kos">›</span>');
+  h+='<h4>INDUKNYA (ketuk untuk memilih yang lebih besar)</h4>'+d.ch.map((c,i)=>'<button class="jp" data-p="'+[].concat(c.p).map(Number).join(',')+'" data-e="'+[].concat(c.p).length+'">'+E(c.n)+'</button>').join('<span class="kos">›</span>');
   return h}
 addEventListener('message',e=>{const d=e.data;if(!d||d.k!=='kodeku-pick'||e.source!==$('#fr').contentWindow||!PL)return;
   try{lp.innerHTML=kartu(d)}catch(x){lp.innerHTML='<span class="kos">Gagal membaca elemen: '+E(String(x.message))+'</span>'}
@@ -1567,6 +1641,145 @@ ta.addEventListener('click',()=>setTimeout(tampil,0));
 ta.addEventListener('keyup',e=>{if(/^(Arrow|Home|End|Page)/.test(e.key))tampil()});
 ta.addEventListener('input',()=>bl.classList.remove('on'));
 })();
+
+/* ===== BUAT APK dari proyek HTML (dirakit dan ditandatangani di perangkat, tanpa server) ===== */
+(()=>{
+const TPL={'AndroidManifest.xml':'AwAIAPQHAAABABwAbAQAACEAAAAAAAAAAAAAAKAAAAAAAAAAAAAAABoAAAA0AAAAUgAAAHYAAACCAAAAkAAAAKoAAAC4AAAAzAAAAOoAAAD8AAAAVAEAAFgBAABqAQAAngEAANIBAADmAQAABgIAABACAAAYAgAAJgIAADoCAABcAgAAlgIAALACAADOAgAA4gIAAAwDAAAqAwAAOgMAAHIDAACGAwAACwB2AGUAcgBzAGkAbwBuAEMAbwBkAGUAAAALAHYAZQByAHMAaQBvAG4ATgBhAG0AZQAAAA0AbQBpAG4AUwBkAGsAVgBlAHIAcwBpAG8AbgAAABAAdABhAHIAZwBlAHQAUwBkAGsAVgBlAHIAcwBpAG8AbgAAAAQAbgBhAG0AZQAAAAUAbABhAGIAZQBsAAAACwBhAGwAbABvAHcAQgBhAGMAawB1AHAAAAAFAHQAaABlAG0AZQAAAAgAZQB4AHAAbwByAHQAZQBkAAAADQBjAG8AbgBmAGkAZwBDAGgAYQBuAGcAZQBzAAAABwBhAG4AZAByAG8AaQBkAAAAKgBoAHQAdABwADoALwAvAHMAYwBoAGUAbQBhAHMALgBhAG4AZAByAG8AaQBkAC4AYwBvAG0ALwBhAHAAawAvAHIAZQBzAC8AYQBuAGQAcgBvAGkAZAAAAAAAAAAHAHAAYQBjAGsAYQBnAGUAAAAYAHAAbABhAHQAZgBvAHIAbQBCAHUAaQBsAGQAVgBlAHIAcwBpAG8AbgBDAG8AZABlAAAAGABwAGwAYQB0AGYAbwByAG0AQgB1AGkAbABkAFYAZQByAHMAaQBvAG4ATgBhAG0AZQAAAAgAbQBhAG4AaQBmAGUAcwB0AAAADgBjAG8AbQAuAGsAbwBkAGUAawB1AC4AYQBwAHAAAAADADEALgAwAAAAAgAyADMAAAAFADYALgAwAC4AMQAAAAgAdQBzAGUAcwAtAHMAZABrAAAADwB1AHMAZQBzAC0AcABlAHIAbQBpAHMAcwBpAG8AbgAAABsAYQBuAGQAcgBvAGkAZAAuAHAAZQByAG0AaQBzAHMAaQBvAG4ALgBJAE4AVABFAFIATgBFAFQAAAALAGEAcABwAGwAaQBjAGEAdABpAG8AbgAAAA0ATgBBAE0AQQBfAEEAUABMAEkASwBBAFMASQAAAAgAYQBjAHQAaQB2AGkAdAB5AAAAEwBjAG8AbQAuAGsAbwBkAGUAawB1AC4AdABwAGwALgBNAGEAaQBuAAAADQBpAG4AdABlAG4AdAAtAGYAaQBsAHQAZQByAAAABgBhAGMAdABpAG8AbgAAABoAYQBuAGQAcgBvAGkAZAAuAGkAbgB0AGUAbgB0AC4AYQBjAHQAaQBvAG4ALgBNAEEASQBOAAAACABjAGEAdABlAGcAbwByAHkAAAAgAGEAbgBkAHIAbwBpAGQALgBpAG4AdABlAG4AdAAuAGMAYQB0AGUAZwBvAHIAeQAuAEwAQQBVAE4AQwBIAEUAUgAAAAAAgAEIADAAAAAbAgEBHAIBAQwCAQFwAgEBAwABAQEAAQGAAgEBAAABARAAAQEfAAEBAAEQABgAAAACAAAA/////woAAAALAAAAAgEQAIgAAAACAAAA//////////8QAAAAFAAUAAUAAAAAAAAACwAAAAAAAAD/////CAAAEAEAAAALAAAAAQAAABIAAAAIAAADEgAAAP////8NAAAAEQAAAAgAAAMRAAAA/////w4AAAATAAAACAAAEBcAAAD/////DwAAABQAAAAIAAADFAAAAAIBEABMAAAAAwAAAP//////////FQAAABQAFAACAAAAAAAAAAsAAAACAAAA/////wgAABAYAAAACwAAAAMAAAD/////CAAAECIAAAADARAAGAAAAAMAAAD//////////xUAAAACARAAOAAAAAQAAAD//////////xYAAAAUABQAAQAAAAAAAAALAAAABAAAABcAAAAIAAADFwAAAAMBEAAYAAAABAAAAP//////////FgAAAAIBEABgAAAABQAAAP//////////GAAAABQAFAADAAAAAAAAAAsAAAAHAAAA/////wgAAAFBAgMBCwAAAAUAAAAZAAAACAAAAxkAAAALAAAABgAAAP////8IAAASAAAAAAIBEABgAAAABgAAAP//////////GgAAABQAFAADAAAAAAAAAAsAAAAEAAAAGwAAAAgAAAMbAAAACwAAAAgAAAD/////CAAAEv////8LAAAACQAAAP////8IAAARoA0AAAIBEAAkAAAABwAAAP//////////HAAAABQAFAAAAAAAAAAAAAIBEAA4AAAABwAAAP//////////HQAAABQAFAABAAAAAAAAAAsAAAAEAAAAHgAAAAgAAAMeAAAAAwEQABgAAAAHAAAA//////////8dAAAAAgEQADgAAAAHAAAA//////////8fAAAAFAAUAAEAAAAAAAAACwAAAAQAAAAgAAAACAAAAyAAAAADARAAGAAAAAcAAAD//////////x8AAAADARAAGAAAAAcAAAD//////////xwAAAADARAAGAAAAAgAAAD//////////xoAAAADARAAGAAAAAkAAAD//////////xgAAAADARAAGAAAAAoAAAD//////////xAAAAABARAAGAAAAAoAAAD/////CgAAAAsAAAA=','classes.dex':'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b20va29kZWt1L3RwbC9NYWluOwAjTGRhbHZpay9hbm5vdGF0aW9uL0VuY2xvc2luZ01ldGhvZDsAHkxkYWx2aWsvYW5ub3RhdGlvbi9Jbm5lckNsYXNzOwAVTGphdmEvbGFuZy9FeGNlcHRpb247ABJMamF2YS9sYW5nL1N0cmluZzsACU1haW4uamF2YQABVgACVkwAA1ZMTAACVloAAVoAAlpMAANaTEwAC2FjY2Vzc0ZsYWdzABphbmRyb2lkLmludGVudC5hY3Rpb24uVklFVwAJY2FuR29CYWNrABZmaWxlOi8vL2FuZHJvaWRfYXNzZXQvACRmaWxlOi8vL2FuZHJvaWRfYXNzZXQvd3d3L2luZGV4Lmh0bWwAC2dldFNldHRpbmdzAAZnb0JhY2sAB2xvYWRVcmwABG5hbWUADW9uQmFja1ByZXNzZWQACG9uQ3JlYXRlABNvblNhdmVJbnN0YW5jZVN0YXRlAAVwYXJzZQAMcmVzdG9yZVN0YXRlAAlzYXZlU3RhdGUAFXNldEFsbG93Q29udGVudEFjY2VzcwAOc2V0Q29udGVudFZpZXcAEnNldERhdGFiYXNlRW5hYmxlZAAUc2V0RG9tU3RvcmFnZUVuYWJsZWQAFHNldEphdmFTY3JpcHRFbmFibGVkACNzZXRNZWRpYVBsYXliYWNrUmVxdWlyZXNVc2VyR2VzdHVyZQASc2V0V2ViQ2hyb21lQ2xpZW50ABBzZXRXZWJWaWV3Q2xpZW50ABhzaG91bGRPdmVycmlkZVVybExvYWRpbmcADXN0YXJ0QWN0aXZpdHkACnN0YXJ0c1dpdGgABnRoaXMkMAAFdmFsdWUAAXcAEwEABw4AFQIAAAcOlxz/KwAHAAcOAB4ABw4ACgEAByw8eGk8PDw8PKWrWgERDwAdAQAHDgACDQE3GhoCDgIcBAAkHgABAQEAkCAWgIAEwAcXAdwHAAEBAwECGIGABLQIGQHMCAEEgAkBBKgKEAAAAAAAAAABAAAAAAAAAAEAAAA5AAAAcAAAAAIAAAATAAAAVAEAAAMAAAARAAAAoAEAAAQAAAACAAAAbAIAAAUAAAAfAAAAfAIAAAYAAAACAAAAdAMAAAMQAAABAAAAtAMAAAEgAAAGAAAAwAMAAAYgAAABAAAATAUAAAEQAAALAAAAXAUAAAIgAAA5AAAAtAUAAAMgAAAGAAAAkAkAAAQgAAACAAAAxQkAAAAgAAACAAAA0wkAAAAQAAABAAAA/AkAAA==',ikonMan:'AwAIABwIAAABABwAfAQAACIAAAAAAAAAAAAAAKQAAAAAAAAAAAAAABoAAAA0AAAAUgAAAHYAAACCAAAAjgAAAJwAAAC2AAAAxAAAANgAAAD2AAAACAEAAGABAABkAQAAdgEAAKoBAADeAQAA8gEAABICAAAcAgAAJAIAADICAABGAgAAaAIAAKICAAC8AgAA2gIAAO4CAAAYAwAANgMAAEYDAAB+AwAAkgMAAAsAdgBlAHIAcwBpAG8AbgBDAG8AZABlAAAACwB2AGUAcgBzAGkAbwBuAE4AYQBtAGUAAAANAG0AaQBuAFMAZABrAFYAZQByAHMAaQBvAG4AAAAQAHQAYQByAGcAZQB0AFMAZABrAFYAZQByAHMAaQBvAG4AAAAEAG4AYQBtAGUAAAAEAGkAYwBvAG4AAAAFAGwAYQBiAGUAbAAAAAsAYQBsAGwAbwB3AEIAYQBjAGsAdQBwAAAABQB0AGgAZQBtAGUAAAAIAGUAeABwAG8AcgB0AGUAZAAAAA0AYwBvAG4AZgBpAGcAQwBoAGEAbgBnAGUAcwAAAAcAYQBuAGQAcgBvAGkAZAAAACoAaAB0AHQAcAA6AC8ALwBzAGMAaABlAG0AYQBzAC4AYQBuAGQAcgBvAGkAZAAuAGMAbwBtAC8AYQBwAGsALwByAGUAcwAvAGEAbgBkAHIAbwBpAGQAAAAAAAAABwBwAGEAYwBrAGEAZwBlAAAAGABwAGwAYQB0AGYAbwByAG0AQgB1AGkAbABkAFYAZQByAHMAaQBvAG4AQwBvAGQAZQAAABgAcABsAGEAdABmAG8AcgBtAEIAdQBpAGwAZABWAGUAcgBzAGkAbwBuAE4AYQBtAGUAAAAIAG0AYQBuAGkAZgBlAHMAdAAAAA4AYwBvAG0ALgBrAG8AZABlAGsAdQAuAGEAcABwAAAAAwAxAC4AMAAAAAIAMgAzAAAABQA2AC4AMAAuADEAAAAIAHUAcwBlAHMALQBzAGQAawAAAA8AdQBzAGUAcwAtAHAAZQByAG0AaQBzAHMAaQBvAG4AAAAbAGEAbgBkAHIAbwBpAGQALgBwAGUAcgBtAGkAcwBzAGkAbwBuAC4ASQBOAFQARQBSAE4ARQBUAAAACwBhAHAAcABsAGkAYwBhAHQAaQBvAG4AAAANAE4AQQBNAEEAXwBBAFAATABJAEsAQQBTAEkAAAAIAGEAYwB0AGkAdgBpAHQAeQAAABMAYwBvAG0ALgBrAG8AZABlAGsAdQAuAHQAcABsAC4ATQBhAGkAbgAAAA0AaQBuAHQAZQBuAHQALQBmAGkAbAB0AGUAcgAAAAYAYQBjAHQAaQBvAG4AAAAaAGEAbgBkAHIAbwBpAGQALgBpAG4AdABlAG4AdAAuAGEAYwB0AGkAbwBuAC4ATQBBAEkATgAAAAgAYwBhAHQAZQBnAG8AcgB5AAAAIABhAG4AZAByAG8AaQBkAC4AaQBuAHQAZQBuAHQALgBjAGEAdABlAGcAbwByAHkALgBMAEEAVQBOAEMASABFAFIAAAAAAIABCAA0AAAAGwIBARwCAQEMAgEBcAIBAQMAAQECAAEBAQABAYACAQEAAAEBEAABAR8AAQEAARAAGAAAAAIAAAD/////CwAAAAwAAAACARAAiAAAAAIAAAD//////////xEAAAAUABQABQAAAAAAAAAMAAAAAAAAAP////8IAAAQAQAAAAwAAAABAAAAEwAAAAgAAAMTAAAA/////w4AAAASAAAACAAAAxIAAAD/////DwAAABQAAAAIAAAQFwAAAP////8QAAAAFQAAAAgAAAMVAAAAAgEQAEwAAAADAAAA//////////8WAAAAFAAUAAIAAAAAAAAADAAAAAIAAAD/////CAAAEBgAAAAMAAAAAwAAAP////8IAAAQIgAAAAMBEAAYAAAAAwAAAP//////////FgAAAAIBEAA4AAAABAAAAP//////////FwAAABQAFAABAAAAAAAAAAwAAAAEAAAAGAAAAAgAAAMYAAAAAwEQABgAAAAEAAAA//////////8XAAAAAgEQAHQAAAAFAAAA//////////8ZAAAAFAAUAAQAAAAAAAAADAAAAAgAAAD/////CAAAAUECAwEMAAAABgAAABoAAAAIAAADGgAAAAwAAAAFAAAA/////wgAAAEAAAJ/DAAAAAcAAAD/////CAAAEgAAAAACARAAYAAAAAYAAAD//////////xsAAAAUABQAAwAAAAAAAAAMAAAABAAAABwAAAAIAAADHAAAAAwAAAAJAAAA/////wgAABL/////DAAAAAoAAAD/////CAAAEaANAAACARAAJAAAAAcAAAD//////////x0AAAAUABQAAAAAAAAAAAACARAAOAAAAAcAAAD//////////x4AAAAUABQAAQAAAAAAAAAMAAAABAAAAB8AAAAIAAADHwAAAAMBEAAYAAAABwAAAP//////////HgAAAAIBEAA4AAAABwAAAP//////////IAAAABQAFAABAAAAAAAAAAwAAAAEAAAAIQAAAAgAAAMhAAAAAwEQABgAAAAHAAAA//////////8gAAAAAwEQABgAAAAHAAAA//////////8dAAAAAwEQABgAAAAIAAAA//////////8bAAAAAwEQABgAAAAJAAAA//////////8ZAAAAAwEQABgAAAAKAAAA//////////8RAAAAAQEQABgAAAAKAAAA/////wsAAAAMAAAA',arsc:'AgAMAFACAAABAAAAAQAcADgAAAABAAAAAAAAAAABAAAgAAAAAAAAAAAAAAATE3Jlcy9kcmF3YWJsZS9pYy5wbmcAAAAAAiABDAIAAH8AAABjAG8AbQAuAGsAbwBkAGUAawB1AC4AYQBwAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAIAEAAAIAAABYAQAAAQAAAAAAAAABABwAOAAAAAIAAAAAAAAAAAEAACQAAAAAAAAAAAAAAAcAAAAEBGF0dHIACAhkcmF3YWJsZQAAAAEAHAAoAAAAAQAAAAAAAAAAAQAAIAAAAAAAAAAAAAAAAgJpYwAAAAACAhAAEAAAAAEAAAAAAAAAAgIQABQAAAACAAAAAQAAAAAAAAABAlQAaAAAAAIAAAABAAAAWAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAIAAADAAAAAA=='};
+const KEY='kodeku.apkkey',en=new TextEncoder();
+const u8=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const b64=b=>{let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+const cat=(...a)=>{const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let p=0;for(const x of a){o.set(x,p);p+=x.length}return o};
+const le16=n=>new Uint8Array([n&255,n>>>8&255]);
+const le32=n=>new Uint8Array([n&255,n>>>8&255,n>>>16&255,n>>>24&255]);
+const le64=n=>cat(le32(n),le32(0));
+const lp=x=>cat(le32(x.length),x);
+const sha=async d=>new Uint8Array(await crypto.subtle.digest('SHA-256',d));
+
+/* 1) ganti nama paket dan nama aplikasi di AndroidManifest biner */
+function manifest(b,map){
+  const v=new DataView(b.buffer),P=8,size=v.getUint32(P+4,true),count=v.getUint32(P+8,true),start=P+v.getUint32(P+20,true);
+  if(v.getUint32(P+16,true)&256)throw new Error('Format manifest tidak didukung');
+  const data=[],offs=[];let off=0;
+  for(let i=0;i<count;i++){
+    const at=start+v.getUint32(P+28+i*4,true),len=v.getUint16(at,true);let s='';
+    for(let j=0;j<len;j++)s+=String.fromCharCode(v.getUint16(at+2+j*2,true));
+    if(Object.prototype.hasOwnProperty.call(map,s))s=map[s];
+    const o=new Uint8Array(4+s.length*2),d=new DataView(o.buffer);d.setUint16(0,s.length,true);
+    for(let j=0;j<s.length;j++)d.setUint16(2+j*2,s.charCodeAt(j),true);
+    offs.push(le32(off));data.push(o);off+=o.length}
+  let body=cat(...data);body=cat(body,new Uint8Array((4-body.length%4)%4));
+  const pool=cat(le16(1),le16(28),le32(28+count*4+body.length),le32(count),le32(0),le32(0),le32(28+count*4),le32(0),...offs,body);
+  const rest=b.subarray(P+size);
+  return cat(le16(3),le16(8),le32(8+pool.length+rest.length),pool,rest)}
+
+/* 2) ZIP tanpa kompresi, dipisah: isi, daftar isi, penutup */
+const CT=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc32=b=>{let r=-1;for(const x of b)r=CT[(r^x)&255]^(r>>>8);return(r^-1)>>>0};
+function zipParts(list){
+  const A=[],C=[];let off=0;
+  for(const [name,d] of list){
+    const n=en.encode(name),meta=cat(le16(0x800),le16(0),le32(0x21<<16),le32(crc32(d)),le32(d.length),le32(d.length),le16(n.length),le16(0));
+    const isi=name==='resources.arsc'?(4-(off+30+n.length)%4)%4:0,head=meta.slice(); /* resources.arsc wajib rata 4 byte */
+    new DataView(head.buffer).setUint16(head.length-2,isi,true);
+    const lokal=cat(le32(0x04034b50),le16(20),head,n,new Uint8Array(isi),d);
+    C.push(cat(le32(0x02014b50),le16(20),le16(20),meta,le16(0),le16(0),le16(0),le32(0),le32(off),n));
+    A.push(lokal);off+=lokal.length}
+  const entries=cat(...A),cd=cat(...C);
+  return{entries,cd,eocd:cat(le32(0x06054b50),le32(0),le16(list.length),le16(list.length),le32(cd.length),le32(entries.length),le16(0))}}
+
+/* 3) kunci dan sertifikat (dibuat sekali, dipakai lagi agar APK bisa di-update) */
+const der=(tag,...p)=>{const b=cat(...p),n=b.length;const h=n<128?[n]:n<256?[0x81,n]:[0x82,n>>8,n&255];return cat(new Uint8Array([tag,...h]),b)};
+const RSA={name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'};
+async function kunci(){
+  const s=localStorage.getItem(KEY);
+  if(s){const k=JSON.parse(s);return{priv:await crypto.subtle.importKey('jwk',k.jwk,RSA,false,['sign']),cert:u8(k.cert),pub:u8(k.pub)}}
+  const g=await crypto.subtle.generateKey({...RSA,modulusLength:2048,publicExponent:new Uint8Array([1,0,1])},true,['sign','verify']);
+  const pub=new Uint8Array(await crypto.subtle.exportKey('spki',g.publicKey));
+  const alg=der(0x30,der(6,new Uint8Array([42,134,72,134,247,13,1,1,11])),der(5));
+  const nama=der(0x30,der(0x31,der(0x30,der(6,new Uint8Array([85,4,3])),der(12,en.encode('KodeKu')))));
+  const serial=crypto.getRandomValues(new Uint8Array(8));serial[0]=(serial[0]&0x7f)|1;
+  const tbs=der(0x30,der(0xa0,der(2,new Uint8Array([2]))),der(2,serial),alg,nama,
+    der(0x30,der(0x17,en.encode('200101000000Z')),der(0x18,en.encode('20600101000000Z'))),nama,pub);
+  const sig=new Uint8Array(await crypto.subtle.sign(RSA,g.privateKey,tbs));
+  const cert=der(0x30,tbs,alg,der(3,new Uint8Array([0]),sig));
+  localStorage.setItem(KEY,JSON.stringify({jwk:await crypto.subtle.exportKey('jwk',g.privateKey),cert:b64(cert),pub:b64(pub)}));
+  return{priv:g.privateKey,cert,pub}}
+
+/* 4) tanda tangan APK Signature Scheme v2 */
+async function sign(z,k){
+  const d=[];
+  for(const bag of [z.entries,z.cd,z.eocd])for(let i=0;i<bag.length;i+=1048576){
+    const c=bag.subarray(i,i+1048576);d.push(await sha(cat(new Uint8Array([0xa5]),le32(c.length),c)))}
+  const top=await sha(cat(new Uint8Array([0x5a]),le32(d.length),...d));
+  const signed=cat(lp(lp(cat(le32(0x103),lp(top)))),lp(lp(k.cert)),lp(new Uint8Array(0)));
+  const sig=new Uint8Array(await crypto.subtle.sign(RSA,k.priv,signed));
+  const signer=cat(lp(signed),lp(lp(cat(le32(0x103),lp(sig)))),lp(k.pub));
+  const val=lp(lp(signer)),pair=cat(le64(4+val.length),le32(0x7109871a),val),n=le64(pair.length+24);
+  const blok=cat(n,pair,n,en.encode('APK Sig Block 42'));
+  const eocd=z.eocd.slice();new DataView(eocd.buffer).setUint32(16,z.entries.length+blok.length,true);
+  return cat(z.entries,blok,z.cd,eocd)}
+
+/* 5) rakit */
+async function buatAPK(nama,proyek,utama,ikon){
+  let id=nama.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,30);
+  if(!/^[a-z]/.test(id))id='app'+id;
+  const list=[['AndroidManifest.xml',manifest(u8(TPL[ikon?'ikonMan':'AndroidManifest.xml']),{'com.kodeku.app':'com.kodeku.u.'+id,'NAMA_APLIKASI':nama})],
+    ['classes.dex',u8(TPL['classes.dex'])]];
+  if(ikon)list.push(['resources.arsc',u8(TPL.arsc)],['res/drawable/ic.png',ikon]);
+  proyek.forEach(f=>{if(f.name!=='index.html'||f===utama)list.push(['assets/www/'+f.name,en.encode(f.content)])});
+  if(utama.name!=='index.html'){
+    const naik='../'.repeat(utama.name.split('/').length-1);
+    const isi=naik?'<meta http-equiv="refresh" content="0;url='+encodeURI(utama.name)+'">':utama.content;
+    list.push(['assets/www/index.html',en.encode(isi)])}
+  return sign(zipParts(list),await kunci())}
+
+/* 6) tombol */
+const btn=document.createElement('button');btn.id='apk';btn.textContent='Buat APK';
+document.querySelector('#zp').after(btn);
+btn.onclick=()=>{
+  const html=files.filter(f=>/\.html?$/i.test(f.name));
+  const utama=html.find(f=>f.name==='index.html')||(html.includes(files[cur])?files[cur]:html[0]);
+  if(!utama){alert('Belum ada file .html di proyek.');return}
+  if(!window.crypto||!crypto.subtle){alert('Perangkat ini tidak mendukung pembuatan APK. Buka lewat https atau Chrome terbaru.');return}
+  dialog(utama)};
+
+/* 7) ikon (opsional): dipotong persegi dan dikecilkan jadi 192 x 192 */
+async function jadiIkon(file){
+  const url=URL.createObjectURL(file);
+  try{const im=new Image();im.src=url;await im.decode();
+    const c=document.createElement('canvas');c.width=c.height=192;
+    const w=im.naturalWidth||192,h=im.naturalHeight||192,m=Math.min(w,h);
+    c.getContext('2d').drawImage(im,(w-m)/2,(h-m)/2,m,m,0,0,192,192);
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+    return new Uint8Array(await blob.arrayBuffer())}
+  catch(e){throw new Error('Gambar tidak bisa dibaca. Coba PNG atau JPG.')}
+  finally{URL.revokeObjectURL(url)}}
+
+function dialog(utama){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:999;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<div style="background:var(--pn,#222);color:inherit;border:1px solid var(--ln,#555);border-radius:12px;padding:16px;width:100%;max-width:340px;max-height:100%;overflow:auto">'+
+    '<b>Buat APK</b>'+
+    '<p style="margin:12px 0 4px">Nama aplikasi</p><input id="apkn" value="Aplikasiku" maxlength="40" style="width:100%;box-sizing:border-box;padding:8px">'+
+    '<p style="margin:12px 0 4px">Gambar ikon (opsional)</p><input id="apkf" type="file" accept="image/*" style="width:100%">'+
+    '<img id="apkp" alt="Contoh ikon" style="display:none;width:72px;height:72px;object-fit:cover;border-radius:16px;margin-top:8px">'+
+    '<p style="font-size:12px;opacity:.7;margin:8px 0">Kosongkan untuk memakai ikon bawaan. Nama yang sama akan memperbarui aplikasi yang sama.</p>'+
+    '<div style="display:flex;gap:8px;justify-content:flex-end"><button id="apkx">Batal</button><button id="apkok">Buat</button></div></div>';
+  document.body.appendChild(d);
+  const q=s=>d.querySelector(s);let url='';
+  const tutup=()=>{if(url)URL.revokeObjectURL(url);d.remove()};
+  q('#apkf').onchange=()=>{if(url)URL.revokeObjectURL(url);const f=q('#apkf').files[0];url=f?URL.createObjectURL(f):'';
+    q('#apkp').src=url;q('#apkp').style.display=f?'block':'none'};
+  q('#apkx').onclick=tutup;
+  q('#apkok').onclick=async()=>{
+    const n=q('#apkn').value.trim().slice(0,40)||'Aplikasiku',f=q('#apkf').files[0];
+    tutup();btn.disabled=true;btn.textContent='Membuat…';
+    try{const apk=await buatAPK(n,files,utama,f?await jadiIkon(f):null);
+      dl(new Blob([apk],{type:'application/vnd.android.package-archive'}),(n.replace(/[^\w-]+/g,'-')||'aplikasi')+'.apk')}
+    catch(e){alert('Gagal membuat APK: '+e.message)}
+    btn.disabled=false;btn.textContent='Buat APK'}}
+})();
+
 </script>
 </body>
 </html>
