@@ -1780,6 +1780,80 @@ function dialog(utama){
     btn.disabled=false;btn.textContent='Buat APK'}}
 })();
 
+/* ===== CARI & GANTI PINTAR: banyak baris, spasi longgar, notifikasi di atas ===== */
+(()=>{
+const el=id=>document.getElementById(id);
+/* kotak cari dan ganti jadi bisa banyak baris (input biasa membuang baris baru) */
+['q','rp'].forEach(id=>{const lama=el(id),t=document.createElement('textarea');
+  t.id=id;t.rows=3;t.placeholder=lama.placeholder;t.spellcheck=false;t.autocomplete='off';
+  t.style.cssText='width:100%;box-sizing:border-box;padding:10px;resize:vertical;font-family:var(--mono);font-size:13px;background:var(--pn);color:inherit;border:1px solid var(--ln);border-radius:10px';
+  lama.replaceWith(t);
+  t.addEventListener('focus',()=>setTimeout(()=>t.select(),0));          /* klik = pilih semua */
+  t.addEventListener('mouseup',e=>{if(t.dataset.baru){e.preventDefault();delete t.dataset.baru}});
+  t.addEventListener('mousedown',()=>{if(document.activeElement!==t)t.dataset.baru=1})});
+
+/* notifikasi */
+const box=document.createElement('div');box.setAttribute('role','status');
+box.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);width:min(92%,380px);box-sizing:border-box;z-index:1000;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-line;display:none;box-shadow:0 8px 24px #0008;color:#fff';
+document.body.appendChild(box);let jam;
+const info=(teks,ok=true)=>{box.textContent=(ok?'✓ ':'✕ ')+teks;box.style.background=ok?'#146c43':'#a52834';box.style.display='block';clearTimeout(jam);jam=setTimeout(()=>box.style.display='none',4000)};
+box.onclick=()=>box.style.display='none';
+
+const rapi=s=>s.replace(/\r\n?/g,'\n');
+const jenis=n=>(n.split('.').pop()||'').toUpperCase();
+const baris=(c,o)=>c.slice(0,o).split('\n').length;
+const aman=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+/* cara 1: persis sama. cara 2: abaikan beda spasi, baris baru, dan jenis tanda kutip */
+function pola(){
+  const q=rapi(el('q').value).replace(/[\u200B-\u200D\uFEFF]/g,'');
+  if(!q.trim())return null;
+  const fl=el('cs').checked?'g':'gi',persis=new RegExp(aman(q),fl);
+  const ada=files.some(f=>{persis.lastIndex=0;return persis.test(rapi(f.content))});persis.lastIndex=0;
+  if(ada)return{re:persis,longgar:false};
+  const s=q.trim().split(/\s+/).map(k=>aman(k).replace(/["“”]/g,'["“”]').replace(/['‘’]/g,"['‘’]")).join('\\s+')
+    .replace(/([>{};,(])(?!\\s)/g,'$1\\s*');
+  return{re:new RegExp(s,fl),longgar:true}}
+function semua(){
+  const p=pola(),hasil=[];if(!p)return{p,hasil};
+  files.forEach((f,fi)=>{if(el('sc').value!=='a'&&fi!==cur)return;const c=rapi(f.content);
+    for(const m of c.matchAll(p.re)){if(hasil.length>=300)break;hasil.push({fi,o:m.index,len:m[0].length,li:baris(c,m.index)-1,c})}});
+  return{p,hasil}}
+function ringkas(hasil){
+  const per={};hasil.forEach(h=>(per[h.fi]=per[h.fi]||[]).push(h.li+1));
+  return Object.entries(per).map(([i,L])=>files[i].name+' ('+jenis(files[i].name)+') baris '+L.slice(0,8).join(', ')+(L.length>8?', …':'')).join('\n')}
+
+let tunda;
+find=function(beri){
+  const {p,hasil}=semua();res=hasil;
+  el('rc').textContent=p?hasil.length+' hasil':'Ganti bekerja di file aktif, mulai dari posisi kursor.';
+  el('rs').innerHTML=hasil.map((r,i)=>{const a=Math.max(0,r.o-20);
+    return '<button data-k="'+i+'"><b>'+E(files[r.fi].name)+' : '+(r.li+1)+'</b><code>'+E(r.c.slice(a,r.o))+'<mark>'+E(r.c.slice(r.o,r.o+Math.min(r.len,80)))+'</mark>'+E(r.c.slice(r.o+r.len,r.o+r.len+30))+'</code></button>'}).join('');
+  clearTimeout(tunda);box.style.display='none';
+  if(p&&beri!==false)tunda=setTimeout(()=>hasil.length
+    ?info('Kode ditemukan ('+hasil.length+')\n'+ringkas(hasil)+(p.longgar?'\n(spasi/baris sedikit berbeda)':''))
+    :info('Kode tidak ditemukan',false),350)};
+go=function(r){cur=r.fi;load();save();show('edit');
+  setTimeout(()=>{ta.focus();ta.setSelectionRange(r.o,r.o+r.len);ta.scrollTop=Math.max(0,(r.li-3)*20);sync()},60)};
+['q','cs','sc'].forEach(i=>el(i).addEventListener('input',()=>find()));
+
+el('r1').onclick=()=>{
+  const p=pola();if(!p)return;const f=files[cur],c=rapi(f.content);
+  p.re.lastIndex=ta.selectionStart;let m=p.re.exec(c);if(!m){p.re.lastIndex=0;m=p.re.exec(c)}
+  if(!m){info('Tidak ditemukan di '+f.name+', belum ada yang diganti',false);return}
+  let baru=rapi(el('rp').value);if(p.longgar)baru=baru.trim();
+  f.content=c.slice(0,m.index)+baru+c.slice(m.index+m[0].length);load();save();
+  ta.setSelectionRange(m.index+baru.length,m.index+baru.length);find(false);
+  info(jenis(f.name)+' baris '+baris(c,m.index)+' sudah diganti\n'+f.name)};
+el('ra').onclick=()=>{
+  const {p,hasil}=semua();if(!p)return;
+  if(!hasil.length){info('Kode tidak ditemukan, belum ada yang diganti',false);return}
+  let baru=rapi(el('rp').value);if(p.longgar)baru=baru.trim();
+  const pesan=ringkas(hasil);let n=0;
+  files.forEach((f,i)=>{if(el('sc').value==='a'||i===cur){const c=rapi(f.content);p.re.lastIndex=0;
+    if(p.re.test(c))f.content=c.replace(p.re,()=>(n++,baru))}});
+  load();save();find(false);el('rc').textContent=n+' diganti';
+  info(n+' kode sudah diganti\n'+pesan)};
+})();
 </script>
 </body>
 </html>
