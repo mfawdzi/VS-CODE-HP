@@ -1854,6 +1854,82 @@ el('ra').onclick=()=>{
   load();save();find(false);el('rc').textContent=n+' diganti';
   info(n+' kode sudah diganti\n'+pesan)};
 })();
+
+/* ===== FILE BARU: langsung index.html, pilih Coding atau Vibe coding ===== */
+(()=>{
+const TEMPLATE=`Kamu adalah software engineer senior. Bantu saya membuat aplikasi.
+
+Standar wajib:
+- Keamanan: data pengguna tidak bisa dilihat atau diubah orang lain, tidak ada password atau kunci rahasia di dalam kode, semua isian diperiksa.
+- Keandalan: error dan internet putus ditangani dengan pesan yang jelas, data tidak hilang, ringan di HP murah.
+- Perawatan: kode rapi dan mudah diubah, ada panduan cara memakai dan memasangnya.
+- Antislop: desain sesuai tujuan aplikasi (bukan template generik), tanpa data karangan, tombol mati, atau fitur pura-pura. Kirim file HTML-nya.
+
+Aplikasi yang ingin saya buat: `;
+
+function buat(){const n=uniq('index.html');files.push({name:n,content:''});cur=files.length-1;load();save();show('edit')}
+
+function dialog(){
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:999;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<div style="background:var(--pn,#222);border:1px solid var(--ln,#555);border-radius:16px;padding:16px;width:100%;max-width:320px;box-shadow:0 16px 48px #0008">'+
+    '<b style="font-size:16px">File baru</b>'+
+    '<p style="margin:4px 0 14px;font-size:13px;opacity:.7">Dibuat sebagai index.html. Mau mulai dengan cara apa?</p>'+
+    '<button id="fbc" style="display:block;width:100%;text-align:left;padding:12px;margin-bottom:8px;line-height:1.4"><b>Coding</b><br><small style="opacity:.7">Tulis kode sendiri di editor</small></button>'+
+    '<button id="fbv" style="display:block;width:100%;text-align:left;padding:12px;margin-bottom:12px;line-height:1.4"><b>Vibe coding</b><br><small style="opacity:.7">Minta Claude membuatkan, lalu tempel hasilnya</small></button>'+
+    '<button id="fbx" style="width:100%;background:transparent;border:0;opacity:.7">Batal</button></div>';
+  document.body.appendChild(d);
+  const q=s=>d.querySelector(s),tutup=()=>d.remove();
+  q('#fbx').onclick=tutup;
+  d.addEventListener('click',e=>{if(e.target===d)tutup()});
+  q('#fbc').onclick=()=>{tutup();buat()};
+  q('#fbv').onclick=()=>{tutup();buat();
+    window.open('https://claude.ai/new?q='+encodeURIComponent(TEMPLATE),'_blank','noopener')}}
+
+document.getElementById('nw').onclick=dialog;
+})();
+
+/* ===== TANYA CLAUDE: kirim proyek (ZIP) + template ke Claude lewat satu ikon ===== */
+(()=>{
+const TEMPLATE=`Kamu adalah software engineer senior. Bantu saya mengubah atau memperbaiki kode di bawah.
+
+Aturan jawaban:
+- Jangan kirim ulang seluruh file.
+- Beri perubahan dengan format ini:
+  Cari: (potongan kode lama, disalin persis dari file saya, hanya muncul satu kali)
+  Ganti dengan: (kode baru)
+- Jangan mengubah bagian lain, dan jangan mengarang fungsi atau variabel yang tidak ada di file.
+- Jangan menambahkan password atau kunci rahasia ke dalam kode.
+
+Permintaan saya: `;
+const NAMA='kodeku-proyek.zip';
+
+const btn=document.createElement('button');
+btn.id='tc';btn.setAttribute('aria-label','Agent AI');btn.title='Agent AI';
+btn.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1" fill="currentColor"/><path d="M2 13v3M22 13v3"/><circle cx="9" cy="13.5" r="1.1" fill="currentColor"/><circle cx="15" cy="13.5" r="1.1" fill="currentColor"/><path d="M9.5 17h5"/></svg>';
+document.getElementById('re').after(btn);
+/* ikut tampil/sembunyi bersama tombol undo (hanya di editor) */
+const un=document.getElementById('un'),sinkron=()=>{btn.style.visibility=un.style.visibility};
+new MutationObserver(sinkron).observe(un,{attributes:true,attributeFilter:['style']});sinkron();
+
+const pesan=document.createElement('div');pesan.setAttribute('role','status');
+pesan.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 10px);width:min(92%,380px);box-sizing:border-box;z-index:1000;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.5;display:none;box-shadow:0 8px 24px #0008;background:#146c43;color:#fff';
+pesan.onclick=()=>pesan.style.display='none';document.body.appendChild(pesan);let jam;
+const info=t=>{pesan.textContent=t;pesan.style.display='block';clearTimeout(jam);jam=setTimeout(()=>pesan.style.display='none',9000)};
+
+btn.onclick=async()=>{
+  if(!files.length){info('Belum ada file di proyek.');return}
+  const blob=zip(files),berkas=new File([blob],NAMA,{type:'application/zip'});
+  /* HP: buka menu bagikan, pilih aplikasi Claude, ZIP dan template ikut terkirim */
+  if(navigator.canShare&&navigator.canShare({files:[berkas]})){
+    try{await navigator.share({files:[berkas],text:TEMPLATE});return}
+    catch(e){if(e.name==='AbortError')return}}
+  /* laptop: unduh ZIP, salin template, buka Claude */
+  dl(blob,NAMA);
+  let salin=false;try{await navigator.clipboard.writeText(TEMPLATE);salin=true}catch(e){}
+  window.open('https://claude.ai/new?q='+encodeURIComponent(TEMPLATE),'_blank','noopener');
+  info('ZIP sudah diunduh. Di Claude, lampirkan file '+NAMA+' (ikon +), lalu tulis permintaanmu.'+(salin?' Template sudah disalin juga.':''))};
+})();
 </script>
 </body>
 </html>
