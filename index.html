@@ -395,7 +395,7 @@ function cssErr(c){const o=[],st=[];let l=1,i=0,n=c.length;
     else i++}
   st.forEach(x=>o.push({l:x,m:'} expected (kurung { belum ditutup)'}));return o}
 function live(){const out=[];files.forEach(f=>{const t=f.content;if(/\.css$/i.test(f.name))cssErr(t).forEach(r=>out.push({f:f.name,l:r.l,m:'CSS: '+r.m}));
-  if(/\.html?$/i.test(f.name)){out.push(...lint(f));{const rs=/<style([^>]*)>([\s\S]*?)<\/style>/gi;let q;while((q=rs.exec(t)))cssErr(q[2]).forEach(r=>out.push({f:f.name,l:ln(t,q.index+q[0].indexOf('>')+1)+r.l-1,m:'CSS: '+r.m}))}
+  if(/\.html?$/i.test(f.name)){out.push(...lint(f));{const rs=/<style([^>]*)>([\s\S]*?)<\/style>/gi;let q;const u=t.replace(/(<script[^>]*>)([\s\S]*?)(<\/script>)/gi,(m,a,b,c)=>a+b.replace(/[^\n]/g,' ')+c);while((q=rs.exec(u)))cssErr(q[2]).forEach(r=>out.push({f:f.name,l:ln(t,q.index+q[0].indexOf('>')+1)+r.l-1,m:'CSS: '+r.m}))}
     if(/<[a-zA-Z\/][^<>]*$/.test(t))out.push({f:f.name,l:ln(t,t.length),m:'Tag tidak lengkap di akhir file'});
     const re=/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/gi;let m;
     while((m=re.exec(t))){if(/type\s*=/i.test(m[1])&&!/text\/javascript/i.test(m[1]))continue;
