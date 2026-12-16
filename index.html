@@ -471,9 +471,12 @@ $('#fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('#nw').onclick=()=>ask('Nama file baru','halaman.html',n=>{if(okName(n)){files.push({name:n,content:''});cur=files.length-1;load();save();show('edit')}});
 $('#op').onclick=()=>$('#fi').click();
 let DH=null,DT,LW=new Map();
-async function rd(d,p,a){for await(const [n,h] of d.entries()){if(n==='node_modules'||n==='.git')continue;
+const GB=new Map(),du=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
+function gambarSrc(n,dir){n=n.split(/[?#]/)[0];if(/^(https?:)?\/\/|^data:|^blob:/i.test(n))return null;const nz=p=>{const o=[];for(const s of p.split('/')){if(s==='..')o.pop();else if(s&&s!=='.')o.push(s)}return o.join('/')},all=[...GB.keys(),...files.map(x=>x.name)];let k=[nz(n[0]==='/'?n:dir+n),nz(n)].find(c=>all.includes(c));if(!k){const t='/'+nz(n);k=all.find(c=>c.endsWith(t))}if(!k)return null;if(GB.has(k))return GB.get(k);const f=files.find(x=>x.name===k);return f&&/\.svg$/i.test(k)?'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(f.content):null}
+function infoBuka(n){const x=files.findIndex(f=>/^index\.html?$/i.test(f.name)),d=new Set(files.filter(f=>f.name.includes('/')).map(f=>f.name.replace(/\/[^/]*$/,'')));$('#st').textContent='Folder '+n+' dibuka · '+files.length+' file'+(GB.size?' · '+GB.size+' gambar':'')+(d.size?' · '+d.size+' subfolder':'')+(x>=0?' · index.html jadi halaman utama':' · tidak ada index.html')+(DH?' · Simpan menulis ke folder':' · perubahan tersimpan di aplikasi')}
+async function rd(d,p,a){if(!p)GB.clear();for await(const [n,h] of d.entries()){if(n==='node_modules'||n==='.git')continue;
   if(h.kind==='directory')await rd(h,p+n+'/',a);
-  else if(/\.(html?|css|js|json|svg|txt|md|xml|py)$/i.test(n)){const f=await h.getFile();if(f.size<1e6)a.push({name:p+n,content:await f.text()})}}}
+  else{const im=/\.(png|jpe?g|gif|webp|svg|ico|bmp|avif)$/i.test(n),tx=/\.(html?|css|js|json|svg|txt|md|xml|py)$/i.test(n);if(im||tx){const f=await h.getFile();if(im&&f.size<5e6)GB.set(p+n,await du(f));if(tx&&f.size<1e6)a.push({name:p+n,content:await f.text()})}}}}
 async function wr(path,c){const P=path.split('/');let d=DH;for(const s of P.slice(0,-1))d=await d.getDirectoryHandle(s,{create:true});
   const w=await(await d.getFileHandle(P[P.length-1],{create:true})).createWritable();await w.write(c);await w.close()}
 async function sdisk(){if(!DH)return;try{for(const f of files)if(LW.get(f.name)!==f.content){await wr(f.name,f.content);LW.set(f.name,f.content)}$('#st').textContent='Tersimpan · '+DH.name}catch(e){$('#st').textContent='Gagal tulis folder'}}
@@ -485,9 +488,10 @@ $('#cf').onclick=()=>ask('Tutup semua file'+(DH?' dan putuskan folder "'+DH.name
 $('#st').onclick=()=>{if(DH)ask('Putuskan sinkron dengan folder '+DH.name+'?','',()=>{DH=null;$('#st').textContent='Sinkron dimatikan'},false)};
 $('#of').onclick=async()=>{if(!window.showDirectoryPicker)return openInput();let d;try{d=await showDirectoryPicker({mode:'readwrite'})}catch(e){return e.name==='AbortError'?0:openInput()}
   const a=[];await rd(d,'',a);if(!a.length)return;recAdd({k:'folder',name:d.name,files:a,h:d});
-  ask('Ganti semua file di editor dengan '+a.length+' file dari folder "'+d.name+'"? Tekan Simpan untuk menulis perubahan ke folder ini.','',()=>{files=a;DH=d;LW=new Map(a.map(f=>[f.name,f.content]));const x=a.findIndex(f=>/^index\.html?$/i.test(f.name));cur=x>=0?x:0;load();save();show('files')},false)};
+  ask('Ganti semua file di editor dengan '+a.length+' file dari folder "'+d.name+'"? Tekan Simpan untuk menulis perubahan ke folder ini.','',()=>{files=a;DH=d;LW=new Map(a.map(f=>[f.name,f.content]));const x=a.findIndex(f=>/^index\.html?$/i.test(f.name));cur=x>=0?x:0;load();save();show('files');infoBuka(d.name)},false)};
 function openInput(){const i=document.createElement('input');i.type='file';i.webkitdirectory=true;i.multiple=true;
-  i.onchange=async()=>{const a=[];for(const f of i.files){const p=f.webkitRelativePath.split('/').slice(1).join('/');
+  i.onchange=async()=>{GB.clear();const a=[];for(const f of i.files){const p=f.webkitRelativePath.split('/').slice(1).join('/');
+    if(p&&!/(^|\/)(node_modules|\.git)\//.test(p)&&/\.(png|jpe?g|gif|webp|ico|bmp|avif)$/i.test(p)&&f.size<5e6)GB.set(p,await du(f));
     if(p&&!/(^|\/)(node_modules|\.git)\//.test(p)&&/\.(html?|css|js|json|svg|txt|md|xml|py)$/i.test(p)&&f.size<1e6)a.push({name:p,content:await f.text()})}recAdd({k:'folder',name:i.files[0]?i.files[0].webkitRelativePath.split('/')[0]:'folder',files:a});
     if(!a.length)return;
     ask('Ganti semua file di editor dengan '+a.length+' file dari folder ini?','',()=>{files=a;const x=a.findIndex(f=>/^index\.html?$/i.test(f.name));cur=x>=0?x:0;load();save();show('files')},false)};
@@ -525,9 +529,9 @@ $('#ra').onclick=()=>{if(!$('#q').value)return;const r=rx(),rp=$('#rp').value,al
 
 /* preview */
 function build(){let f=files[cur];if(!/\.html?$/i.test(f.name))f=files.find(x=>/^index\.html?$/i.test(x.name))||files.find(x=>/\.html?$/i.test(x.name));if(!f)return null;PF=f;
-  const dir=f.name.replace(/[^/]*$/,''),g=n=>files.find(x=>x.name===dir+n.replace(/^\.\//,''))||files.find(x=>x.name===n.replace(/^\.\//,''));
+  const dir=f.name.replace(/[^/]*$/,''),nz=p=>{const o=[];for(const s of p.split('/')){if(s==='..')o.pop();else if(s&&s!=='.')o.push(s)}return o.join('/')},g=n=>{n=n.split(/[?#]/)[0];if(/^(https?:)?\/\/|^data:/i.test(n))return null;return files.find(x=>x.name===nz(n[0]==='/'?n:dir+n))||files.find(x=>x.name===nz(n))};
   return f.content.replace(/<link[^>]*?href=["']([^"']+)["'][^>]*>/gi,(m,h)=>{const q=g(h);return q&&/\.css$/i.test(h)?'<style>/*@@S:'+q.name+'@@*/'+q.content+'/*@@E@@*/</style>':m})
-    .replace(/<script([^>]*?)src=["']([^"']+)["']([^>]*)>\s*<\/script>/gi,(m,a,s,b)=>{const q=g(s);return q?'<script'+a+b+'>/*@@S:'+q.name+'@@*/'+q.content.replace(/<\/script/gi,'<\\/script')+'/*@@E@@*/<\/script>':m})}
+    .replace(/<script([^>]*?)src=["']([^"']+)["']([^>]*)>\s*<\/script>/gi,(m,a,s,b)=>{const q=g(s);return q?'<script'+a+b+'>/*@@S:'+q.name+'@@*/'+q.content.replace(/<\/script/gi,'<\\/script')+'/*@@E@@*/<\/script>':m}).replace(/(["'(])\s*([^"'()\s<>]+?\.(?:png|jpe?g|gif|webp|svg|ico|bmp|avif))(\?[^"'()]*)?\s*(?=["')])/gi,(m,a,n)=>{const d=gambarSrc(n,dir);return d?a+d:m})}
 function fit(){const W=pm==='m'?390:1280,w=$('#pw').clientWidth,s=Math.min(1,w/W),fr=$('#fr'),h=$('#pw').clientHeight;
   fr.style.width=W+'px';fr.style.height=h/s+'px';fr.style.transform='scale('+s+')';$('#bx').style.width=W*s+'px'}
 const PYH_LAMA=c=>'<body style="margin:0;background:#101820;color:#dfe8ef;font:14px/1.5 monospace;padding:12px"><pre id="o" style="white-space:pre-wrap;margin:0">Memuat Python...</pre><script src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js"><\/script><script>(async()=>{const o=document.getElementById("o");try{const p=await loadPyodide();o.textContent="";const w=t=>o.textContent+=t+"\\n";p.setStdout({batched:w});p.setStderr({batched:w});p.setStdin({stdin:()=>prompt("input()")});await p.runPythonAsync('+JSON.stringify(c).replace(/</g,'\\u003c')+')}catch(e){o.textContent+=e.message}})()<\/script>';
@@ -648,7 +652,7 @@ async function recOpen(r){
   if(r.k==='folder'){let a=r.files||[],d=null;
     if(r.h&&r.h.requestPermission){try{if(await r.h.requestPermission({mode:'readwrite'})==='granted'){const x=[];await rd(r.h,'',x);if(x.length){a=x;d=r.h}}}catch(e){}}
     if(!a.length)return;
-    ask('Buka folder "'+r.name+'" ('+a.length+' file)? Semua file di editor akan diganti.','',()=>{files=a;DH=d;LW=new Map(d?a.map(f=>[f.name,f.content]):[]);const x=a.findIndex(f=>/^index\.html?$/i.test(f.name));cur=x>=0?x:0;load();save();show('edit')},false)}
+    ask('Buka folder "'+r.name+'" ('+a.length+' file)? Semua file di editor akan diganti.','',()=>{files=a;DH=d;LW=new Map(d?a.map(f=>[f.name,f.content]):[]);const x=a.findIndex(f=>/^index\.html?$/i.test(f.name));cur=x>=0?x:0;load();save();show('edit');infoBuka(r.name)},false)}
   else if(r.files){r.files.forEach(f=>files.push({name:uniq(f.name),content:f.content}));cur=files.length-1;load();save();show('edit')}}
 let WR=[];
 async function welUI(){const rs=await recAll();WR=rs;
