@@ -602,7 +602,7 @@ async function ghPush(f,m,force){const c=ghCfg(),p=encodeURI(gpath(f.name));let 
   const b={message:m,content:b64e(f.content),branch:c.branch};if(sha)b.sha=sha;
   const r=await ghReq('/contents/'+p,{method:'PUT',body:JSON.stringify(b)});f.sha=r.content.sha;save()}
 function doPush(f,m,force){T(async()=>{try{await ghPush(f,m,force)}catch(e){
-  if(e.message==='BENTROK'){ask(f.name+' di GitHub berbeda dengan versi terakhir yang kamu ambil. Timpa dengan versi HP?','',()=>doPush(f,m,true),false);return 'Menunggu konfirmasi'}throw e}},'Terkirim: '+f.name)}
+  if(e.message==='BENTROK'){ask(f.name+' di GitHub berbeda dengan versi terakhir yang kamu ambil. Timpa dengan versi HP?','',()=>doPush(f,m,true),false);return 'Menunggu konfirmasi'}throw e}},'Terkirim: '+f.name+' → '+ghCfg().branch+'/'+gpath(f.name))}
 async function ghList(){ghSave();const c=ghCfg(),d=await ghReq('/contents'+(c.path?'/'+encodeURI(c.path):'')+gref());
   if(!Array.isArray(d))throw new Error('Bukan folder');const ok=/\.(html?|css|js|json|svg|txt|md)$/i;
   $('#gx').innerHTML=(c.path?'<div class="row"><button class="nm" data-d="..">⬆ Naik satu folder</button></div>':'')+d.filter(x=>x.type==='dir'||ok.test(x.name)).map(x=>'<div class="row"><button class="nm" data-'+(x.type==='dir'?'d':'o')+'="'+E(x.path)+'">'+(x.type==='dir'?'📁 ':'')+E(x.name)+'</button></div>').join('');
