@@ -87,6 +87,13 @@ mark{background:#5ec2a755;color:inherit;border-radius:2px}
 #v-cloud h3{margin:18px 0 8px;font-size:15px}
 #fc{width:100%;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:9px 11px;font:12px var(--mono);color:var(--tx)}
 #gx{margin-top:10px}
+.ch{display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;padding:12px 14px;margin-bottom:8px}
+.ch small{display:block;color:var(--mu);font-size:12px}
+.ch.on{border-color:var(--ac)}
+.ch svg{width:28px;height:28px;margin-right:12px;flex:none}
+.ch .tx{flex:1}
+.cb{display:none;margin-bottom:14px}.cb.on{display:block}
+.cb [hidden]{display:none!important}
 #v-wel{overflow:auto;padding:30px 22px 20px}
 #v-wel .lg{display:flex;align-items:center;gap:12px}
 #v-wel .lg svg{width:46px;height:46px;flex:none;padding:9px;border-radius:12px;background:var(--pn);border:1px solid var(--ln);fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -269,22 +276,22 @@ nav img,nav button img{width:28px;height:28px;margin:0}
     </section>
   <section id="v-cloud">
       <p class="hint" id="cm">Hubungkan ke GitHub atau Firebase.</p>
-      <h3>GitHub</h3>
+      <button class="ch" id="tgh"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span class="tx"><b>Commit & Sync GitHub</b><small id="sgh">Belum terhubung</small></span><span>›</span></button><div class="cb" id="bgh"><div id="ghf">
       <div class="f"><input id="gk" type="password" placeholder="Token GitHub (fine-grained)" autocomplete="off"></div>
       <div class="f"><input id="gr" placeholder="pemilik/nama-repo" autocomplete="off"></div>
       <div class="f"><input id="gb" placeholder="Branch (kosong = main)" autocomplete="off"></div>
       <div class="f"><input id="gp" placeholder="Folder di repo (kosong = akar)" autocomplete="off"></div>
-      <div class="bar"><button id="gs">Simpan</button><button id="gl">Lihat file repo</button><button id="g1">Push file aktif</button><button id="ga">Push semua</button></div>
-      <div id="gx"></div>
-      <h3>Firebase</h3>
-      <div class="f"><textarea id="fc" rows="5" spellcheck="false" placeholder="Tempel firebaseConfig di sini"></textarea></div>
-      <div class="bar"><button id="fs">Simpan config</button></div>
+      <div class="bar"><button id="gs">Hubungkan</button></div></div><div id="gha" hidden><div class="bar"><button id="ga">Commit & Sync semua</button><button id="g1">Commit file aktif</button><button id="gl">Lihat file repo</button><button id="gout" class="dg">Log out</button></div></div>
+      <div id="gx"></div></div>
+      <button class="ch" id="tfb"><svg viewBox="0 0 24 24"><path fill="#FFCA28" d="M4.6 17.9 6.8 2.9c.06-.38.57-.47.76-.13l2.4 4.5z"/><path fill="#FFA000" d="M4.6 17.9 9.96 7.27l2.4 4.5z"/><path fill="#F57C00" d="M12.36 11.77 14.9 6.9c.2-.37.74-.32.85.08l2.9 11z"/><path fill="#FFCA28" d="m4.6 17.9 7.76-6.13 6.29 6.13-6 3.6a1.7 1.7 0 0 1-1.6 0z"/></svg><span class="tx"><b>Deploy Firebase</b><small id="sfb">Belum terhubung</small></span><span>›</span></button><div class="cb" id="bfb">
+      <div id="fbc"><div class="f"><textarea id="fc" rows="5" spellcheck="false" placeholder="Tempel firebaseConfig di sini"></textarea></div>
+      <div class="bar"><button id="fs">Hubungkan</button></div></div><div id="fbl" hidden>
       <div class="f"><input id="fe" type="email" placeholder="Email" autocomplete="off"></div>
       <div class="f"><input id="fw" type="password" placeholder="Kata sandi" autocomplete="off"></div>
-      <div class="bar"><button id="fi2">Masuk</button><button id="fd">Daftar</button><button id="fo">Keluar</button></div>
-       <div class="bar"><button id="fgo">Masuk dengan Google</button></div>
-      <div class="bar"><button id="fu">Kirim ke Firebase</button><button id="fv">Ambil dari Firebase</button></div>
-      <p class="hint" id="fm">Belum masuk</p>
+      <div class="bar"><button id="fi2">Masuk</button><button id="fd">Daftar</button></div>
+       <div class="bar"><button id="fgo">Masuk dengan Google</button></div></div>
+      <div id="fba" hidden><div class="bar"><button id="fu">Deploy ke Firebase</button><button id="fv">Ambil dari Firebase</button><button id="fo" class="dg">Log out</button><button id="fcx">Ganti config</button></div></div>
+      <p class="hint" id="fm">Belum masuk</p></div>
       <p class="hint">Token dan config tersimpan di browser HP ini. Jangan dipakai di HP orang lain.</p>
     </section>
   <section id="v-wel">
@@ -607,7 +614,7 @@ function ghOpen(path){T(async()=>{const r=await ghReq('/contents/'+encodeURI(pat
   const put=()=>{if(i>-1){files[i].content=ct;files[i].sha=r.sha;cur=i}else{files.push({name:r.name,content:ct,sha:r.sha});cur=files.length-1}load();save();show('edit')};
   if(i>-1&&files[i].content!==ct)ask('Timpa file lokal '+r.name+' dengan versi GitHub?','',put,false);else put();
   return 'Dibuka: '+r.name},'')}
-$('#gs').onclick=()=>T(async()=>{ghSave();return 'Pengaturan GitHub tersimpan'},'');
+$('#gs').onclick=()=>T(async()=>{ghSave();cloudView();return 'GitHub terhubung'},'');
 $('#gl').onclick=()=>T(ghList,'');
 $('#g1').onclick=()=>{const f=files[cur];ask('Pesan commit','Update '+f.name,m=>T(async()=>{ghSave();doPush(f,m||'Update '+f.name)},''))};
 $('#ga').onclick=()=>ask('Pesan commit','Update dari Kodeku',m=>T(async()=>{ghSave();let n=0;const skip=[];
@@ -623,12 +630,12 @@ let FBP=null;
 function fbInit(){return FBP||(FBP=(async()=>{const cfg=fbCfg();if(!cfg)throw new Error('Simpan config Firebase dulu');const B='https://www.gstatic.com/firebasejs/10.12.2/';
   const [a,au,st]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
   const app=a.initializeApp(cfg);return{au,st,auth:au.getAuth(app),db:st.getFirestore(app)}})().catch(e=>{FBP=null;throw e}))}
-function cloudUI(){const c=ghCfg();$('#gk').value=c.token||'';$('#gr').value=c.repo||'';$('#gb').value=c.branch||'';$('#gp').value=c.path||'';
+function cloudUI(){cloudView();const c=ghCfg();$('#gk').value=c.token||'';$('#gr').value=c.repo||'';$('#gb').value=c.branch||'';$('#gp').value=c.path||'';
   const fc=fbCfg();if(fc&&!$('#fc').value)$('#fc').value=JSON.stringify(fc,null,1);
-  if(fc&&!FBP)fbInit().then(f=>f.au.onAuthStateChanged(f.auth,u=>{$('#fm').textContent=u?'Masuk sebagai '+u.email:'Belum masuk'})).catch(e=>{$('#fm').textContent='Firebase: '+e.message})}
+  if(fc&&!FBP)fbInit().then(f=>f.au.onAuthStateChanged(f.auth,u=>{FBU=u;cloudView();$('#fm').textContent=u?'Masuk sebagai '+u.email:'Belum masuk'})).catch(e=>{$('#fm').textContent='Firebase: '+e.message})}
 $('#fs').onclick=()=>{const o={};$('#fc').value.replace(/["']?(\w+)["']?\s*:\s*["']([^"']+)["']/g,(m,k,v)=>{o[k]=v});
   if(!o.apiKey||!o.projectId)return msg('Config belum lengkap (perlu apiKey dan projectId)');
-  localStorage.setItem('kodeku.fb',JSON.stringify(o));msg('Config tersimpan. Muat ulang halaman agar terpakai.')};
+  localStorage.setItem('kodeku.fb',JSON.stringify(o));cloudUI();msg('Firebase terhubung. Silakan masuk.')};
 const fbAuth=reg=>T(async()=>{const f=await fbInit(),e=$('#fe').value.trim(),p=$('#fw').value;if(!e||!p)throw new Error('Isi email dan kata sandi');
   await(reg?f.au.createUserWithEmailAndPassword:f.au.signInWithEmailAndPassword)(f.auth,e,p);return 'Berhasil masuk'},'');
 $('#fi2').onclick=()=>fbAuth(false);$('#fd').onclick=()=>fbAuth(true);
@@ -638,6 +645,19 @@ $('#fu').onclick=()=>T(async()=>{const f=await fbInit(),u=f.auth.currentUser;if(
 $('#fv').onclick=()=>T(async()=>{const f=await fbInit(),u=f.auth.currentUser;if(!u)throw new Error('Belum masuk');
   const s=await f.st.getDoc(f.st.doc(f.db,'kodeku',u.uid));if(!s.exists())throw new Error('Belum ada data di Firebase');const arr=JSON.parse(s.data().files);
   ask('Ganti semua file di HP dengan '+arr.length+' file dari Firebase?','',()=>{files=arr;cur=0;load();save();msg('Diambil '+arr.length+' file')},false);return 'Menunggu konfirmasi'},'');
+
+/* tampilan awan sederhana */
+let FBU=null;
+const vis=(id,on)=>{$(id).hidden=!on};
+const openC=(t,b)=>{$(b).classList.add('on');$(t).classList.add('on')};
+function cloudView(){const g=ghCfg(),ok=!!(g.token&&g.repo),fc=!!fbCfg();
+  vis('#ghf',!ok);vis('#gha',ok);$('#gx').style.display=ok?'':'none';
+  $('#sgh').textContent=ok?'Terhubung · '+g.repo:'Belum terhubung';
+  vis('#fbc',!fc);vis('#fbl',fc&&!FBU);vis('#fba',fc&&!!FBU);
+  $('#sfb').textContent=!fc?'Belum terhubung':FBU?'Terhubung · '+FBU.email:'Config tersimpan, belum masuk'}
+[['#tgh','#bgh'],['#tfb','#bfb']].forEach(([t,b])=>$(t).onclick=()=>{const o=!$(b).classList.contains('on');$(b).classList.toggle('on',o);$(t).classList.toggle('on',o)});
+$('#gout').onclick=()=>ask('Log out dari GitHub? Token di HP ini dihapus.','',()=>{localStorage.removeItem('kodeku.gh');['#gk','#gr','#gb','#gp'].forEach(i=>$(i).value='');$('#gx').innerHTML='';cloudView();msg('Sudah log out dari GitHub')},false);
+$('#fcx').onclick=()=>ask('Ganti config Firebase? Kamu akan keluar dari akun.','',()=>T(async()=>{try{const f=await fbInit();await f.au.signOut(f.auth)}catch(e){}localStorage.removeItem('kodeku.fb');setTimeout(()=>location.reload(),400);return 'Config dihapus, memuat ulang…'},''),false);
 
 /* welcome */
 const IDBP=new Promise(r=>{try{const q=indexedDB.open('mfawdzi-recent',1);q.onupgradeneeded=()=>q.result.createObjectStore('r',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}});
@@ -843,7 +863,7 @@ async function cekUpdLama(){
 $('#upd').onclick=()=>{if(UPD&&/^https:\/\/(drive|docs)\.google\.com\//.test(UPD))window.open(UPD,'_blank','noopener')};
 setTimeout(cekUpd,1500);
 $('#wset').onclick=()=>{openSet();$('#sp>div').scrollTop=0};$('#sx2').onclick=()=>sp.classList.remove('on');
-$('#wgh').onclick=()=>go('#gk');$('#wfb').onclick=()=>go(fbCfg()?'#fe':'#fc');
+$('#wgh').onclick=()=>{openC('#tgh','#bgh');go('#tgh')};$('#wfb').onclick=()=>{openC('#tfb','#bfb');go('#tfb')};
 $('#fgo').onclick=()=>T(async()=>{const f=await fbInit();await f.au.signInWithPopup(f.auth,new f.au.GoogleAuthProvider());return 'Berhasil masuk dengan Google'},'');
 const _s=show;show=function(v){_s(v);if(v==='wel')acc()};acc();
 })();
