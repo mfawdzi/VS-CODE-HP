@@ -74,7 +74,14 @@ mark{background:#5ec2a755;color:inherit;border-radius:2px}
 #tr{display:flex;align-items:center;gap:6px;border-top:1px solid var(--ln);padding:4px 10px;font:13px var(--mono);color:var(--ac)}
 #tr input{border:0;background:transparent;padding:6px 0;font-family:var(--mono)}
 #pb{display:flex;gap:6px;padding:8px;border-bottom:1px solid var(--ln);align-items:center}
-#pb button.on{border-color:var(--ac);color:var(--ac)}
+#pb{gap:8px;padding:10px}
+#pb .sp{display:none}
+#pb button{flex:1 1 0;min-width:0;min-height:40px;padding:0 6px;font-size:13px;font-weight:600;line-height:1;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:5px;position:relative}
+#pb button.on{border-color:var(--ac);color:var(--ac);background:rgba(94,194,167,.12);z-index:1}
+#pm{border-radius:var(--r) 0 0 var(--r);margin-right:-8px}
+#pd{border-radius:0 var(--r) var(--r) 0}
+#pl{margin-left:4px}
+#pr{color:var(--ac)}
 #pw{flex:1;min-height:0;overflow:hidden;background:#0f161d;padding:0}
 #bx{margin:0 auto;height:100%;overflow:hidden}
 #fr{border:0;background:#fff;transform-origin:0 0;display:block}
@@ -154,6 +161,8 @@ mark{background:#5ec2a755;color:inherit;border-radius:2px}
 #sp .ac .tx b{display:block}
 #sp .ac .tx small{color:var(--mu);font-size:12px}
 #sp .ac .go{color:var(--ac);font-size:13px}
+#sp .ac .av.lg{background:transparent;border-radius:0;color:var(--tx)}
+#sp .ac .av.lg svg{width:32px;height:32px}
 #sp .ft{text-align:center;color:var(--mu);font-size:12px;margin:18px 0 8px}
 #sp .cl{width:100%;margin-top:6px}
 #sp h3{margin:10px 0 4px;font-size:16px}
@@ -288,9 +297,77 @@ nav img,nav button img{width:28px;height:28px;margin:0}
 #v-wel .wr span{color:var(--tx);font-weight:500}
 #v-wel .wc{margin-top:2px;font-size:12px}
 #v-wel .wk{margin-top:auto;padding-top:16px;font-size:13px} */
+/* ===== Splash intro: robot AI + MF| Studio Code ===== */
+#mfs{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(120% 80% at 50% 38%,color-mix(in srgb,var(--ac) 12%,var(--pn)) 0%,var(--bg) 62%);opacity:1;transition:opacity .45s ease,transform .45s ease;overflow:hidden}
+#mfs.out{opacity:0;transform:scale(1.04);pointer-events:none}
+#mfs::before{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--ac) 6%,transparent) 1px,transparent 1px) 0 0/100% 4px;opacity:.5;pointer-events:none}
+#mfs .rb{width:104px;height:104px;position:relative;opacity:0;transform:scale(.6);animation:mfsIn .6s cubic-bezier(.2,.9,.3,1.2) .1s forwards;transition:transform .4s ease,opacity .35s ease}
+#mfs .rb::before{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ac) 38%,transparent),transparent 70%);animation:mfsGlow 2s ease-in-out infinite}
+#mfs svg{position:relative;width:100%;height:100%;overflow:visible;color:var(--ac)}
+#mfs .ring{transform-box:fill-box;transform-origin:center;animation:mfsSpin 6s linear infinite}
+#mfs .bot{animation:mfsFloat 2.2s ease-in-out infinite}
+#mfs .eye{transform-box:fill-box;transform-origin:center;animation:mfsBlink 2.6s ease-in-out 1s infinite}
+#mfs .scan{animation:mfsScan 1.4s ease-in-out .5s infinite}
+#mfs .ant{transform-box:fill-box;transform-origin:center;animation:mfsPulse 1s ease-in-out infinite}
+#mfs .nm{display:flex;font:600 26px/1 var(--mono);letter-spacing:.5px;color:var(--tx);white-space:pre}
+#mfs .nm i{display:inline-block;opacity:0;transform:translateY(14px);filter:blur(6px);animation:mfsLet .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(.75s + var(--i)*.055s);transition:transform .3s ease,opacity .3s ease,filter .3s ease;transition-delay:calc((16 - var(--i))*.018s)}
+#mfs .nm i.p{color:var(--ac);animation:mfsLet .5s cubic-bezier(.2,.8,.2,1) forwards,mfsCaret 1s steps(1) 1.8s infinite;animation-delay:calc(.75s + var(--i)*.055s),1.8s}
+#mfs .tg2{font:13px/1.4 var(--mono);color:var(--mu);opacity:0;transform:translateY(6px);animation:mfsTag .6s ease 1.75s forwards;transition:opacity .3s ease,transform .3s ease;text-align:center;padding:0 24px}
+#mfs .bar2{width:96px;height:2px;border-radius:2px;background:var(--ln);overflow:hidden;opacity:0;animation:mfsTag .3s ease 1.1s forwards}
+#mfs .bar2 b{display:block;height:100%;width:100%;background:var(--ac);transform:scaleX(0);transform-origin:left;animation:mfsBar 1.6s ease-in-out 1.1s forwards}
+#mfs.out .rb{transform:scale(.7);opacity:0}
+#mfs.out .nm i{opacity:0;transform:translateY(-12px);filter:blur(5px)}
+#mfs.out .tg2{opacity:0;transform:translateY(-6px)}
+@keyframes mfsIn{to{opacity:1;transform:scale(1)}}
+@keyframes mfsGlow{0%,100%{opacity:.5;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes mfsSpin{to{transform:rotate(360deg)}}
+@keyframes mfsFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes mfsBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes mfsScan{0%{transform:translateY(0);opacity:0}20%,80%{opacity:.9}100%{transform:translateY(20px);opacity:0}}
+@keyframes mfsPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+@keyframes mfsLet{to{opacity:1;transform:none;filter:none}}
+@keyframes mfsCaret{50%{opacity:.15}}
+@keyframes mfsTag{to{opacity:1;transform:none}}
+@keyframes mfsBar{to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#mfs *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
+<div id="mfs" role="status" aria-label="Memuat MF| Studio Code">
+  <div class="rb"><svg viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="ring" cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+    <g class="bot" transform="translate(12 12)">
+      <line x1="48" y1="12" x2="48" y2="21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <circle class="ant" cx="48" cy="9" r="4" fill="currentColor"/>
+      <rect x="13" y="35" width="6" height="16" rx="3" style="fill:var(--ln)" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="77" y="35" width="6" height="16" rx="3" style="fill:var(--ln)" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="20" y="21" width="56" height="44" rx="15" style="fill:var(--pn)" stroke="currentColor" stroke-width="2"/>
+      <rect x="28" y="30" width="40" height="26" rx="9" style="fill:var(--bg)"/>
+      <clipPath id="mfsc"><rect x="28" y="30" width="40" height="26" rx="9"/></clipPath>
+      <g clip-path="url(#mfsc)"><rect class="scan" x="28" y="30" width="40" height="5" fill="currentColor" fill-opacity=".25"/></g>
+      <ellipse class="eye" cx="40" cy="41" rx="4.2" ry="5" fill="currentColor"/>
+      <ellipse class="eye" cx="56" cy="41" rx="4.2" ry="5" fill="currentColor"/>
+      <path d="M43 50 Q48 53.5 53 50" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <rect x="30" y="69" width="36" height="19" rx="8" style="fill:var(--pn)" stroke="currentColor" stroke-width="2"/>
+      <text x="48" y="82" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" font-family="JetBrains Mono,ui-monospace,Menlo,Consolas,monospace">&lt;/&gt;</text>
+    </g>
+  </svg></div>
+  <div class="nm" id="mfn" aria-hidden="true"></div>
+  <div class="bar2"><b></b></div>
+  <div class="tg2">Ayo berkreasi bersama AI</div>
+</div>
+<script>
+(function(){
+  var s=document.getElementById('mfs'),n=document.getElementById('mfn');
+  if(!s||!n)return;
+  var t='MF| Studio Code';
+  for(var i=0;i<t.length;i++){var e=document.createElement('i');e.textContent=t[i];e.style.setProperty('--i',i);if(t[i]==='|')e.className='p';n.appendChild(e)}
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,done=false;
+  function end(){if(done)return;done=true;s.classList.add('out');setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},rm?50:520)}
+  setTimeout(end,rm?600:3300);
+  s.addEventListener('click',end);
+})();
+</script>
 <div id="app">
   <header><b id="hn"></b><div id="info"><span id="ps"></span><span id="st"></span></div><div class="sp"></div><button id="hcari" aria-label="Cari"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button><button id="hp">Preview</button><button id="un" aria-label="Urungkan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button><button id="re" aria-label="Ulangi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button></header>
   <div id="tabs"></div>
@@ -298,7 +375,7 @@ nav img,nav button img{width:28px;height:28px;margin:0}
     <section id="v-files">
       <div class="bar"><button id="nw">+ File baru</button><button id="op">Buka File</button><button id="of">Buka folder</button><button id="cf">Tutup folder</button><button id="zp">Unduh semua (ZIP)</button></div>
       <div id="fl"></div>
-      <p class="hint">File tersimpan otomatis di browser ini. Unduh untuk menyimpannya ke HP.</p>
+      <p class="hint"></p>
       <input type="file" id="fi" multiple hidden>
     </section>
     <section id="v-find">
@@ -311,7 +388,7 @@ nav img,nav button img{width:28px;height:28px;margin:0}
       <div id="rs"></div>
     </section>
     <section id="v-prev">
-      <div id="pb"><button id="pm" class="on">Mobile</button><button id="pd">Desktop</button><div class="sp"></div><button id="pr">Muat ulang</button></div>
+      <div id="pb"><button id="pm" class="on">Mobile</button><button id="pd">Desktop</button><div class="sp"></div><button id="pr" aria-label="Refresh preview">🔄 Refresh</button></div>
       <div id="er"></div><div id="pw"><div id="bx"><iframe id="fr" sandbox="allow-scripts allow-modals allow-forms" title="Preview"></iframe></div></div>
     </section>
   <section id="v-cloud">
@@ -377,8 +454,8 @@ nav img,nav button img{width:28px;height:28px;margin:0}
 
     <div class="sl">Akun</div>
     <div class="sc">
-      <button class="ac" id="wgh"><span class="av">GH</span><span class="tx"><b>GitHub</b><small id="wgs">Belum masuk</small></span><span class="go">Masuk ›</span></button>
-      <button class="ac" id="wfb"><span class="av">FB</span><span class="tx"><b>Firebase · Google</b><small id="wfs">Belum diatur</small></span><span class="go">Masuk ›</span></button>
+      <button class="ac" id="wgh"><span class="av lg"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></span><span class="tx"><b>GitHub</b><small id="wgs">Belum masuk</small></span><span class="go">Masuk ›</span></button>
+      <button class="ac" id="wfb"><span class="av lg"><svg viewBox="0 0 24 24"><path fill="#FFCA28" d="M4.6 17.9 6.8 2.9c.06-.38.57-.47.76-.13l2.4 4.5z"/><path fill="#FFA000" d="M4.6 17.9 9.96 7.27l2.4 4.5z"/><path fill="#F57C00" d="M12.36 11.77 14.9 6.9c.2-.37.74-.32.85.08l2.9 11z"/><path fill="#FFCA28" d="m4.6 17.9 7.76-6.13 6.29 6.13-6 3.6a1.7 1.7 0 0 1-1.6 0z"/></svg></span><span class="tx"><b>Firebase · Google</b><small id="wfs">Belum diatur</small></span><span class="go">Masuk ›</span></button>
     </div>
 
     <div class="sl" id="smh">Memori</div>
@@ -594,7 +671,7 @@ function zip(fs){const en=new TextEncoder(),P=[],C=[];let off=0,cs=0;
     C.push(g.buffer,n);off+=30+n.length+d.length;cs+=46+n.length}
   const z=new DataView(new ArrayBuffer(22));z.setUint32(0,0x06054b50,true);z.setUint16(8,fs.length,true);z.setUint16(10,fs.length,true);z.setUint32(12,cs,true);z.setUint32(16,off,true);
   return new Blob([...P,...C,z.buffer],{type:'application/zip'})}
-$('#zp').onclick=()=>dl(zip(files),'kodeku-proyek.zip');
+$('#zp').onclick=()=>dl(zip(files),'MF Studio Projek.zip');
 
 /* cari */
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -633,11 +710,13 @@ const PYH=c=>{const kode=JSON.stringify(c).replace(/</g,'\\u003c');
   'const src='+kode+';await p.loadPackagesFromImports(src);await p.runPythonAsync(src)}catch(e){o.textContent+=e.message}})()<\/script>'};
 function run(){if(ext()==='py'){$('#fr').srcdoc=PYH(files[cur].content);fit();return}let h=build();if(h!=null)h=prep(h);$('#fr').srcdoc=h==null?'<p style="font:16px sans-serif;padding:16px;color:#555">Belum ada file HTML untuk ditampilkan.</p>':h;fit()}
 function mode(m){pm=m;$('#pm').classList.toggle('on',m==='m');$('#pd').classList.toggle('on',m==='d');fit()}
-$('#pm').onclick=()=>mode('m');$('#pd').onclick=()=>mode('d');$('#pr').onclick=run;
+$('#pm').onclick=()=>mode('m');$('#pd').onclick=()=>mode('d');$('#pr').onclick=()=>{RS.on=1;run()};
 addEventListener('resize',()=>{if(view==='prev')fit()});
 
 /* error */
 let PF=null,SEG=[],ERR=[];
+let RS={h:'',x:0,y:0,on:0};
+addEventListener('message',e=>{const d=e.data;if(!d||d.k!=='kodeku-pos'||e.source!==$('#fr').contentWindow)return;RS.h=d.h||'';RS.x=d.x||0;RS.y=d.y||0});
 function ln(s,i){let n=1;for(let k=s.indexOf('\n');k>-1&&k<i;k=s.indexOf('\n',k+1))n++;return n}
 function lint(f){const out=[];if(!f)return out;const t=f.content,V=/^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i,O=/^(p|li|dt|dd|tr|td|th|thead|tbody|tfoot|option|html|head|body)$/i,st=[],re=/<!-{2}[\s\S]*?-{2}>|<(\/?)([a-zA-Z][\w:-]*)((?:"[^"]*"|'[^']*'|[^>"'])*)>/g;let m;
   const add=(l,x)=>out.push({f:f.name,l,m:x});
@@ -653,7 +732,9 @@ function prep(h){SEG=[];const re=/\/\*@@S:(.+?)@@\*\/[\s\S]*?\/\*@@E@@\*\//g;let
   while((m=re.exec(h)))SEG.push({n:m[1],a:ln(h,m.index),b:ln(h,m.index+m[0].length)});
   ERR=lint(PF);showErr();
   const cat='<script>(function(){function M(){var d=Object.create(null);return{getItem:function(k){return k in d?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d=Object.create(null)},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}["localStorage","sessionStorage"].forEach(function(n){try{window[n].getItem("x")}catch(e){try{Object.defineProperty(window,n,{value:M(),configurable:true})}catch(x){}}})})();addEventListener("error",function(e){parent.postMessage({k:"kodeku",m:e.message,l:e.lineno},"*")});addEventListener("unhandledrejection",function(e){parent.postMessage({k:"kodeku",m:"Promise ditolak: "+(e.reason&&e.reason.message||e.reason)},"*")});<\/script>';
-  return /<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,x=>x+cat):cat+h}
+  const R=RS.on?JSON.stringify({h:RS.h,x:RS.x,y:RS.y}).replace(/</g,'\\u003c'):'null';RS.on=0;
+  const pos='<script>(function(){var R='+R+',t;if(R&&R.h){try{history.replaceState(null,"",R.h)}catch(e){location.hash=R.h}}if(R)addEventListener("load",function(){setTimeout(function(){scrollTo(R.x,R.y)},60)});function S(){clearTimeout(t);t=setTimeout(function(){parent.postMessage({k:"kodeku-pos",h:location.hash,x:scrollX,y:scrollY},"*")},150)}addEventListener("scroll",S,true);addEventListener("hashchange",S);addEventListener("load",S)})();<\/script>';
+  return /<head[^>]*>/i.test(h)?h.replace(/<head[^>]*>/i,x=>x+cat+pos):cat+pos+h}
 function showErr(){$('#er').innerHTML=ERR.map((x,i)=>'<button data-e="'+i+'"><b>'+E(x.f)+(x.l?':'+x.l:'')+'</b>'+E(x.m)+'</button>').join('');fit()}
 function where(l){for(const s of SEG)if(l>=s.a&&l<=s.b)return{f:s.n,l:l-s.a+1};let sh=0;for(const s of SEG)if(s.b<l)sh+=s.b-s.a;return{f:PF?PF.name:'',l:l-sh}}
 function jump(n,l){const i=files.findIndex(x=>x.name===n);if(i<0)return;cur=i;load();save();show('edit');l=l||1;const L=files[cur].content.split('\n');let o=0;for(let k=0;k<l-1&&k<L.length;k++)o+=L[k].length+1;
@@ -2020,7 +2101,7 @@ Aturan jawaban:
 - Jangan menambahkan password atau kunci rahasia ke dalam kode.
 
 Permintaan saya: `;
-const NAMA='kodeku-proyek.zip';
+const NAMA='MF Studio Projek.zip';
 
 const btn=document.createElement('button');
 btn.id='tc';btn.setAttribute('aria-label','Agent AI');btn.title='Agent AI';
