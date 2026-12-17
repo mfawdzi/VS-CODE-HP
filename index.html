@@ -367,10 +367,7 @@ nav img,nav button img{width:28px;height:28px;margin:0}
 const $=s=>document.querySelector(s),K='kodeku.v1';
 let files=[],cur=0,view='edit',pm='m',timer,res=[];
 try{const d=JSON.parse(localStorage.getItem(K));if(d&&d.files&&d.files.length){files=d.files;cur=Math.min(d.cur||0,files.length-1)}}catch(e){}
-if(!files.length)files=[
-{name:'index.html',content:'<!DOCTYPE html>\n<html lang="id">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width,initial-scale=1">\n  <title>Halo</title>\n  <link rel="stylesheet" href="style.css">\n<\/head>\n<body>\n  <h1>Halo, dunia</h1>\n  <button id="b">Ketuk saya</button>\n  <script src="app.js"><\/script>\n<\/body>\n</html>\n'},
-{name:'style.css',content:'body {\n  font-family: sans-serif;\n  padding: 24px;\n  background: #f4f7f9;\n}\n\nh1 {\n  color: #1d6f5a;\n}\n'},
-{name:'app.js',content:'const tombol = document.getElementById("b");\nlet n = 0;\n\ntombol.addEventListener("click", () => {\n  n++;\n  tombol.textContent = "Diketuk " + n + " kali";\n});\n'}];
+if(!files.length)files=[{name:'untitled.html',content:''}];
 
 const E=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 const sp=(c,s)=>'<i class="'+c+'">'+E(s)+'</i>';
@@ -449,12 +446,12 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(!b)r
 $('#tm').addEventListener('click',e=>{const m=$('#tm'),b=e.target.closest('button');if(e.target===m||b)m.classList.remove('on');if(!b)return;const i=+m.dataset.i,f=files[i],a=b.dataset.a;
   if(a==='d')dl(new Blob([f.content],{type:'text/plain'}),f.name);
   if(a==='t'||a==='g'){const dr=f.name.replace(/[^/]*$/,''),rm=a==='t'?[f]:files.filter(x=>x.name.startsWith(dr));
-    if(rm.length>=files.length)return ask('Minimal harus ada satu file. Pakai Tutup folder di tab File untuk menutup semua.','',()=>{},false);
+    if(rm.length>=files.length)return ask('Tutup semua file? Editor jadi halaman kosong (untitled.html).','',kosong,false);
     const go=()=>{files=files.filter(x=>!rm.includes(x));cur=Math.min(i,files.length-1);load();fl();save()};
     if(a==='t'&&!dirty(rm))return go();
     return ask((a==='t'?'Tutup '+f.name:'Tutup folder '+dr+' ('+rm.length+' file)')+'?'+(dirty(rm)?' Ada perubahan yang belum disimpan ke folder.':'')+' File asli di folder tidak ikut terhapus.','',go,false)}
   if(a==='r')ask('Ganti nama file',f.name,n=>{if(okName(n,i)){f.name=n;load();fl();save()}});
-  if(a==='x'){if(files.length<2)return ask('Minimal harus ada satu file.','',()=>{},false);
+  if(a==='x'){if(files.length<2)return ask('Hapus '+f.name+'? Editor jadi halaman kosong (untitled.html).','',kosong,false);
     ask('Hapus '+f.name+'?','',()=>{files.splice(i,1);cur=Math.min(cur,files.length-1);load();fl();save()},false)}});
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.v));
 
@@ -462,6 +459,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.
 function ask(t,v,cb,input=true){$('#mt').textContent=t;const i=$('#mi');i.style.display=input?'':'none';i.value=v||'';$('#md').classList.add('on');if(input)setTimeout(()=>i.focus(),50);
   $('#mc').onclick=()=>$('#md').classList.remove('on');
   $('#mo').onclick=()=>{$('#md').classList.remove('on');cb(i.value.trim())}}
+const kosong=()=>{files=[{name:'untitled.html',content:''}];cur=0;DH=null;LW=new Map();load();fl();save()};
 const okName=(n,self)=>n&&!/^\/|\\|\.\./.test(n)&&!files.some((f,i)=>f.name===n&&i!==self);
 const uniq=n=>{let r=n,i=2;while(files.some(f=>f.name===r)){const p=n.lastIndexOf('.');r=p>0?n.slice(0,p)+'-'+i+n.slice(p):n+'-'+i;i++}return r};
 
@@ -491,7 +489,7 @@ const _sv=save;save=function(){_sv();clearTimeout(DT);DT=setTimeout(()=>{if(DH&&
 $('#sv').onclick=()=>{if(DH)sdisk();else dl(new Blob([files[cur].content],{type:'text/plain'}),files[cur].name)};
 addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();$('#sv').click()}});
 const dirty=l=>DH&&l.some(f=>LW.get(f.name)!==f.content);
-$('#cf').onclick=()=>ask('Tutup semua file'+(DH?' dan putuskan folder "'+DH.name+'"':'')+'?'+(dirty(files)?' Ada perubahan yang belum disimpan ke folder!':'')+' File di folder asli tidak dihapus.','',()=>{files=[{name:'index.html',content:''}];cur=0;DH=null;LW=new Map();load();save();show('files')},false);
+$('#cf').onclick=()=>ask('Tutup semua file'+(DH?' dan putuskan folder "'+DH.name+'"':'')+'?'+(dirty(files)?' Ada perubahan yang belum disimpan ke folder!':'')+' File di folder asli tidak dihapus.','',()=>{files=[{name:'untitled.html',content:''}];cur=0;DH=null;LW=new Map();load();save();show('files')},false);
 $('#st').onclick=()=>{if(DH)ask('Putuskan sinkron dengan folder '+DH.name+'?','',()=>{DH=null;$('#st').textContent='Sinkron dimatikan'},false)};
 $('#of').onclick=async()=>{if(!window.showDirectoryPicker)return openInput();let d;try{d=await showDirectoryPicker({mode:'readwrite'})}catch(e){return e.name==='AbortError'?0:openInput()}
   const a=[];await rd(d,'',a);if(!a.length)return;recAdd({k:'folder',name:d.name,files:a,h:d});
