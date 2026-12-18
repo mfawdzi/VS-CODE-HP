@@ -314,7 +314,7 @@ nav img,nav button img{width:28px;height:28px;margin:0}
 #v-wel .wc{margin-top:2px;font-size:12px}
 #v-wel .wk{margin-top:auto;padding-top:16px;font-size:13px} */
 /* ===== Splash intro: robot AI + MF| Studio Code ===== */
-#mfs{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(120% 80% at 50% 38%,color-mix(in srgb,var(--ac) 12%,var(--pn)) 0%,var(--bg) 62%);opacity:1;transition:opacity .45s ease,transform .45s ease;overflow:hidden}
+#mfs{position:fixed;inset:0;z-index:2147483001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:radial-gradient(120% 80% at 50% 38%,color-mix(in srgb,var(--ac) 12%,var(--pn)) 0%,var(--bg) 62%);opacity:1;transition:opacity .45s ease,transform .45s ease;overflow:hidden}
 #mfs.out{opacity:0;transform:scale(1.04);pointer-events:none}
 #mfs::before{content:"";position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--ac) 6%,transparent) 1px,transparent 1px) 0 0/100% 4px;opacity:.5;pointer-events:none}
 #mfs .rb{width:104px;height:104px;position:relative;opacity:0;transform:scale(.6);animation:mfsIn .6s cubic-bezier(.2,.9,.3,1.2) .1s forwards;transition:transform .4s ease,opacity .35s ease}
@@ -349,6 +349,149 @@ nav img,nav button img{width:28px;height:28px;margin:0}
 </style>
 </head>
 <body>
+<style>
+#lgw{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg,#16202a);color:var(--tx,#dfe8ef);font-family:system-ui,sans-serif}
+#lgw[hidden]{display:none}
+#lgk{width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px}
+#lgk h2{margin:0;font-size:20px}
+#lgk p{margin:0;font-size:13px;color:var(--mu,#8ba0b1)}
+#lgk input,#lgk button{font:inherit;padding:12px;border-radius:10px;border:1px solid var(--ln,#2b3b4a);background:var(--pn,#1d2a36);color:inherit}
+#lgk button.p{background:var(--ac,#5ec2a7);color:#06131f;border:0;font-weight:700}
+#lgk .e{color:var(--dg,#ef7b7b);min-height:16px;font-size:13px}
+</style>
+<style>
+#lgw{flex-direction:column;justify-content:flex-start;align-items:center;overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 24px 28px;background:radial-gradient(90% 60% at 50% 24%,#14245a,#070b1f 55%,#02030a);color:#fff;font-family:Sora,system-ui,sans-serif}
+#lgs{width:min(260px,72vw);margin-top:auto;text-align:center;color:#5ec2ff}
+#lgs svg{display:block;width:100%;height:auto;overflow:visible}
+.lgb{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;font-weight:800;font-size:17px;color:#fff}
+.lgb img{height:26px;width:auto;border-radius:6px}
+.lgb b{color:#4cb3ff;font-weight:400}
+.lgt{margin:2px 0 18px;font-size:12px;color:#8ea3c4;letter-spacing:.3px}
+#lgk{margin-bottom:auto;text-align:center}
+#lgk input{background:#ffffff0f;border:1px solid #ffffff24;color:#fff;border-radius:12px;text-align:left}
+#lgk input:focus{outline:0;border-color:#4cb3ff;box-shadow:0 0 0 3px #4cb3ff33}
+#lgk button{border-radius:12px;min-height:46px;background:#ffffff0f;border:1px solid #ffffff24;color:#fff}
+#lgk button.p{background:linear-gradient(135deg,#4cb3ff,#6f8bff);color:#06131f;border:0}
+#lgk #lgf{background:none;border:0;min-height:0;padding:6px;color:#8fb4d9;font-size:13px}
+.arm{stroke-dashoffset:64;animation:lga 5.2s ease-in-out infinite}
+.key{transform:translate(158px,128px);transform-origin:0 0;animation:lgy 5.2s ease-in-out infinite}
+.shk{transform-origin:186px 106px;transition:transform .35s;animation:lgh 5.2s ease-in-out infinite}
+.gl{opacity:0;animation:lgl 5.2s ease-in-out infinite}
+.kh{animation:lgq 5.2s ease-in-out infinite}
+.eye{transform-box:fill-box;transform-origin:center;animation:lgb 4s infinite}
+.scan{animation:lgn 2.4s linear infinite}
+.ant{animation:lgp 1.6s ease-in-out infinite}
+@keyframes lga{0%{stroke-dashoffset:64}18%,52%{stroke-dashoffset:0}68%,100%{stroke-dashoffset:64}}
+@keyframes lgy{0%{transform:translate(158px,128px) rotate(0)}18%{transform:translate(205px,128px) rotate(0)}23%{transform:translate(205px,128px) rotate(-10deg)}28%{transform:translate(205px,128px) rotate(10deg)}34%,52%{transform:translate(205px,128px) rotate(0)}68%,100%{transform:translate(158px,128px) rotate(0)}}
+@keyframes lgh{0%,34%{transform:translateY(0) rotate(0)}38%{transform:translateY(-11px) rotate(0)}46%,70%{transform:translateY(-11px) rotate(-32deg)}78%,100%{transform:translateY(0) rotate(0)}}
+@keyframes lgl{0%,34%{opacity:0}40%,70%{opacity:1}78%,100%{opacity:0}}
+@keyframes lgq{0%,34%{fill:#050a18}40%,70%{fill:#45e0a8}78%,100%{fill:#050a18}}
+@keyframes lgb{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes lgn{0%{transform:translateY(0)}100%{transform:translateY(21px)}}
+@keyframes lgp{50%{opacity:.25}}
+#lgw.buka{opacity:0;transition:opacity .5s .45s}
+#lgw.buka #lgk{opacity:0;transition:opacity .25s}
+#lgw.buka .shk{animation:none;transform:translateY(-11px) rotate(-32deg)}
+#lgw.buka .key{animation:none;transform:translate(158px,128px)}
+#lgw.buka .arm{animation:none;stroke-dashoffset:64}
+#lgw.buka .gl{animation:none;opacity:1}
+#lgw.buka .kh{animation:none;fill:#45e0a8}
+@media(prefers-reduced-motion:reduce){#lgs *{animation:none!important}}
+</style>
+<div id="lgw"><div id="lgs">
+<svg viewBox="0 20 260 150" role="img" aria-label="Robot membuka gembok">
+<defs>
+<radialGradient id="lgg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#45e0a8" stop-opacity=".55"/><stop offset="1" stop-color="#45e0a8" stop-opacity="0"/></radialGradient>
+<clipPath id="lgc"><rect x="28" y="30" width="40" height="26" rx="9"/></clipPath>
+</defs>
+<g transform="translate(4 30) scale(1.25)" stroke="currentColor">
+<line x1="48" y1="12" x2="48" y2="21" stroke-width="2.5" stroke-linecap="round"/>
+<circle class="ant" cx="48" cy="9" r="4" fill="currentColor" stroke="none"/>
+<rect x="13" y="35" width="6" height="16" rx="3" fill="#17304a" stroke-width="1.5"/>
+<rect x="77" y="35" width="6" height="16" rx="3" fill="#17304a" stroke-width="1.5"/>
+<rect x="20" y="21" width="56" height="44" rx="15" fill="#10203a" stroke-width="2"/>
+<rect x="28" y="30" width="40" height="26" rx="9" fill="#050a18" stroke="none"/>
+<g clip-path="url(#lgc)"><rect class="scan" x="28" y="30" width="40" height="5" fill="currentColor" fill-opacity=".25" stroke="none"/></g>
+<ellipse class="eye" cx="40" cy="41" rx="4.2" ry="5" fill="currentColor" stroke="none"/>
+<ellipse class="eye" cx="56" cy="41" rx="4.2" ry="5" fill="currentColor" stroke="none"/>
+<path d="M43 50 Q48 53.5 53 50" fill="none" stroke-width="2" stroke-linecap="round"/>
+<rect x="30" y="69" width="36" height="19" rx="8" fill="#10203a" stroke-width="2"/>
+<text x="48" y="82" text-anchor="middle" font-size="9" font-weight="700" fill="currentColor" stroke="none" font-family="monospace">&lt;/&gt;</text>
+</g>
+<line class="arm" x1="86" y1="128" x2="159" y2="128" pathLength="100" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-dasharray="100"/>
+<circle class="gl" cx="205" cy="125" r="62" fill="url(#lgg)"/>
+<g class="shk"><path d="M186 106V89a19 19 0 0 1 38 0V106" fill="none" stroke="#9db4cc" stroke-width="8" stroke-linecap="round"/></g>
+<rect x="175" y="104" width="60" height="56" rx="11" fill="#1c2f4a" stroke="currentColor" stroke-width="2"/>
+<circle class="kh" cx="205" cy="128" r="6" fill="#050a18"/>
+<path class="kh" d="M202 130h6l2 14h-10z" fill="#050a18"/>
+<g class="key"><circle cx="-46" cy="0" r="7" fill="none" stroke="#ffcf5c" stroke-width="3.5"/><path d="M-39 0H0M-10 0v7M-4 0v5" stroke="#ffcf5c" stroke-width="3.5" stroke-linecap="round" fill="none"/></g>
+</svg>
+<div class="lgb"><img src="logo.png" alt="" onerror="this.remove()">MFAWDZI <b>|</b> Studio Code</div>
+<div class="lgt"></div>
+</div><div id="lgk"><p>Memuat…</p></div></div>
+<script type="module">
+(async()=>{
+const W=document.getElementById('lgw'),K=document.getElementById('lgk'),LK='mf.lastok';
+const M={'auth/invalid-credential':'Email atau kata sandi salah','auth/invalid-email':'Format email tidak valid','auth/email-already-in-use':'Email sudah terdaftar, silakan masuk','auth/weak-password':'Kata sandi minimal 6 karakter','auth/network-request-failed':'Tidak ada koneksi internet','auth/too-many-requests':'Terlalu banyak percobaan, coba lagi nanti'};
+let BP=false;
+const show=h=>{K.innerHTML=h;W.hidden=BP};
+const offline=()=>{if(Date.now()-(+localStorage.getItem(LK)||0)<2592e5)W.hidden=true;else show('<h2>Perlu internet</h2><p>Sambungkan internet untuk memverifikasi akun.</p><button class="p" onclick="location.reload()">Coba lagi</button>')};
+try{
+const B='https://www.gstatic.com/firebasejs/10.12.2/';
+const [a,au,st]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+const app=a.initializeApp({
+  apiKey:"AIzaSyA-O05nFKLf920vrWX222EsDmKBVh6iif4",
+  authDomain:"mfcode.firebaseapp.com",
+  projectId:"mfcode",
+  storageBucket:"mfcode.firebasestorage.app",
+  messagingSenderId:"249379425399",
+  appId:"1:249379425399:web:f5541a32016a9ecd2e4a72"
+},'gate'),auth=au.getAuth(app),db=st.getFirestore(app);
+const form=()=>{show('<h2>Selamat datang</h2><p>Masuk atau daftar dengan email untuk membuka aplikasi.</p><input id="lge" type="email" placeholder="Email" autocomplete="email"><input id="lgp" type="password" placeholder="Kata sandi (min. 6)" autocomplete="current-password"><input id="lgn" type="text" placeholder="Nama lengkap" autocomplete="name" maxlength="60" hidden><p id="lgtl" style="text-align:left" hidden>Tanggal lahir</p><input id="lgt" type="date" style="color-scheme:dark" hidden><div class="e" id="lgm"></div><button class="p" id="lgi">Masuk</button><button id="lgd">Daftar akun baru</button><button id="lgb" hidden>Kembali ke masuk</button><button id="lgf">Lupa kata sandi?</button>');
+  const go=fn=>async ev=>{const b=ev.currentTarget,t=b.textContent,m=document.getElementById('lgm'),e=document.getElementById('lge').value.trim(),p=document.getElementById('lgp').value;m.textContent='';if(!e||!p){m.textContent='Isi email dan kata sandi';return}b.disabled=true;b.textContent='Memproses…';try{await fn(auth,e,p)}catch(x){m.textContent=M[x.code]||('Gagal: '+x.code);b.disabled=false;b.textContent=t}};
+  document.getElementById('lgi').onclick=go(au.signInWithEmailAndPassword);
+  let reg=false;
+  const gi=document.getElementById('lgi'),gd=document.getElementById('lgd'),gb=document.getElementById('lgb'),fnm=document.getElementById('lgn'),ft=document.getElementById('lgt'),fl=document.getElementById('lgtl'),gm=document.getElementById('lgm');
+  const mode=r=>{reg=r;fnm.hidden=ft.hidden=fl.hidden=gb.hidden=!r;gi.hidden=r;gd.textContent=r?'Buat akun':'Daftar akun baru';gm.textContent=''};
+  const buat=go(au.createUserWithEmailAndPassword);
+  gb.onclick=()=>mode(false);
+  gd.onclick=ev=>{if(!reg){mode(true);return}
+    const n=fnm.value.trim(),t=ft.value;
+    if(n.length<2){gm.textContent='Isi nama lengkap';return}
+    if(!t||t>new Date().toISOString().slice(0,10)||t<'1900-01-01'){gm.textContent='Isi tanggal lahir yang valid';return}
+    PEND={nama:n,tglLahir:t};buat(ev)};
+  document.getElementById('lgf').onclick=async ev=>{const b=ev.currentTarget,m=document.getElementById('lgm'),e=document.getElementById('lge').value.trim();m.style.color='';m.textContent='';if(!e){m.textContent='Isi email dulu, lalu ketuk Lupa kata sandi';return}b.disabled=true;try{await au.sendPasswordResetEmail(auth,e);m.style.color='var(--ac,#5ec2a7)';m.textContent='Link reset dikirim ke '+e+'. Cek Inbox atau Spam.';K.oninput=()=>{m.style.color='';K.oninput=null}}catch(x){m.textContent=M[x.code]||('Gagal: '+x.code)}b.disabled=false}};
+const cek=(d,em)=>{LD=d;if(d)isiProfil(d);if(d&&!d.nama){if(!gid('pfin'))formProfil(false);return}const t=d&&d.masaBerlaku&&d.masaBerlaku.toMillis?d.masaBerlaku.toMillis():0;
+  if(d&&d.aktif===true&&t>Date.now()){localStorage.setItem(LK,Date.now());if(!W.hidden){W.classList.add('buka');setTimeout(()=>{W.hidden=true;W.classList.remove('buka')},1000)}return}
+  const exp=d&&d.aktif===true;
+  show('<h2>'+(exp?'Langganan berakhir':'Akses belum aktif')+'</h2><p>'+(exp?'Masa berlaku akunmu sudah habis. Hubungi admin untuk memperpanjang.':'Akunmu sudah terdaftar. Hubungi admin untuk mengaktifkan.')+'</p><p id="lgu"></p><button id="lgo">Keluar</button>');
+  document.getElementById('lgu').textContent=em;document.getElementById('lgo').onclick=()=>au.signOut(auth)};
+try{const c=await st.getDoc(st.doc(db,'config','app'));BP=c.exists()&&c.data().bypass===true}catch(e){BP=false}
+if(BP)W.hidden=true;
+st.onSnapshot(st.doc(db,'config','app'),s=>{const n=s.exists()&&s.data().bypass===true;if(n===BP)return;BP=n;if(BP)W.hidden=true;else location.reload()},()=>{});
+let PEND=null,LD=null;
+const gid=i=>document.getElementById(i);
+const isiProfil=d=>{if(!gid('pfn'))return;const f=ms=>new Date(ms).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),t=d.masaBerlaku&&d.masaBerlaku.toMillis?d.masaBerlaku.toMillis():0;gid('pfn').textContent=d.nama||'-';gid('pfm').textContent=d.email||'-';gid('pft').textContent=d.tglLahir?f(new Date(d.tglLahir+'T00:00:00').getTime()):'-';gid('pfs').textContent=d.aktif===true&&t?'Aktif sampai '+f(t):'Belum aktif'};
+const formProfil=boleh=>{const u=auth.currentUser;if(!u)return;
+  show('<h2>'+(boleh?'Ubah profil':'Lengkapi profil')+'</h2><p>Nama dan tanggal lahir dipakai admin untuk mengenali akunmu.</p><input id="pfin" type="text" placeholder="Nama lengkap" autocomplete="name" maxlength="60"><p style="text-align:left">Tanggal lahir</p><input id="pfit" type="date" style="color-scheme:dark"><div class="e" id="pfim"></div><button class="p" id="pfis">Simpan</button>'+(boleh?'<button id="pfib">Batal</button>':'<button id="pfio">Keluar</button>'));
+  gid('pfin').value=LD&&LD.nama||'';gid('pfit').value=LD&&LD.tglLahir||'';
+  gid('pfis').onclick=async ev=>{const b=ev.currentTarget,m=gid('pfim'),n=gid('pfin').value.trim(),t=gid('pfit').value;m.textContent='';
+    if(n.length<2){m.textContent='Isi nama lengkap';return}
+    if(!t||t>new Date().toISOString().slice(0,10)||t<'1900-01-01'){m.textContent='Isi tanggal lahir yang valid';return}
+    b.disabled=true;b.textContent='Menyimpan…';
+    try{await st.updateDoc(st.doc(db,'users',u.uid),{nama:n,tglLahir:t})}catch(x){m.textContent='Gagal menyimpan: '+(x.code||x.message);b.disabled=false;b.textContent='Simpan'}};
+  if(boleh)gid('pfib').onclick=()=>{W.hidden=true};else gid('pfio').onclick=()=>au.signOut(auth)};
+const pe=gid('pfe'),po=gid('pfo');if(pe)pe.onclick=()=>formProfil(true);if(po)po.onclick=()=>au.signOut(auth);
+let un=null;
+au.onAuthStateChanged(auth,async u=>{if(un){un();un=null}
+  if(!u){form();return}
+  const r=st.doc(db,'users',u.uid);
+  try{const s=await st.getDoc(r);
+    if(!s.exists())await st.setDoc(r,{email:u.email,aktif:false,masaBerlaku:null,dibuat:st.serverTimestamp(),...(PEND||{})});
+    un=st.onSnapshot(r,x=>cek(x.data(),u.email),offline)}catch(e){offline()}});
+}catch(e){offline()}
+})();
+</script>
 <div id="mfs" role="status" aria-label="Memuat MF| Studio Code">
   <div class="rb"><svg viewBox="0 0 120 120" aria-hidden="true">
     <circle class="ring" cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="2 9" stroke-linecap="round"/>
@@ -370,7 +513,7 @@ nav img,nav button img{width:28px;height:28px;margin:0}
   </svg></div>
   <div class="nm" id="mfn" aria-hidden="true"></div>
   <div class="bar2"><b></b></div>
-  <div class="tg2">Ayo Berkreasi Bersama AI</div>
+  <div class="tg2"></div>
 </div>
 <script>
 (function(){
@@ -442,7 +585,7 @@ nav img,nav button img{width:28px;height:28px;margin:0}
       selesai();return}
     var R=L.getBoundingClientRect(),Q=T.getBoundingClientRect(),
         st=document.createElement('style'),f=document.createElement('div');
-    st.textContent='#mfl{position:fixed;z-index:101;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}'
+    st.textContent='#mfl{position:fixed;z-index:2147483002;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}'
     +'#mfl .xl{width:100%;height:100%;position:relative;display:grid;place-items:center}'
     +'#mfl .xl:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#22d3ee,#8b5cf6,#ec4899,#22d3ee);animation:xputar 2s linear infinite;box-shadow:0 0 45px #8b5cf6aa}'
     +'#mfl .xl:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#efebe3}'
@@ -619,6 +762,14 @@ nav img,nav button img{width:28px;height:28px;margin:0}
       <div class="sr"><span>File di editor</span><b id="m1">-</b></div>
       <div class="sr"><span>RAM perangkat</span><b id="m3">-</b></div>
       <div class="sr"><span>Memori halaman (JS)</span><b id="m4">-</b></div>
+    </div>
+
+    <div class="sl">Akun</div>
+    <div class="sc">
+      <div class="sr"><span>Nama<small id="pfn">-</small></span><button id="pfe">Ubah</button></div>
+      <div class="sr"><span>Email<small id="pfm">-</small></span></div>
+      <div class="sr"><span>Tanggal lahir<small id="pft">-</small></span></div>
+      <div class="sr"><span>Status<small id="pfs">-</small></span><button id="pfo">Keluar</button></div>
     </div>
 
     <div class="sl">Data</div>
@@ -852,10 +1003,24 @@ $('#fl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
     ask('Hapus '+f.name+'?','',()=>{files.splice(i,1);cur=Math.min(cur,files.length-1);load();fl();save()},false)}});
 $('#nw').onclick=()=>ask('Nama file baru','halaman.html',n=>{if(okName(n)){files.push({name:n,content:''});cur=files.length-1;load();save();show('edit')}});
 $('#tabs').addEventListener('click',e=>{if(!e.target.closest('#tbn'))return;
-  ask('Nama file baru','',n=>{
-    if(!n)return;
-    if(!okName(n)){alert('Gagal: nama file kosong atau sudah dipakai');return}
-    files.push({name:n,content:''});cur=files.length-1;load();save();show('edit')})});
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;inset:0;z-index:999;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px';
+  d.innerHTML='<div style="background:var(--pn,#222);border:1px solid var(--ln,#555);border-radius:16px;padding:16px;width:100%;max-width:320px;box-shadow:0 16px 48px #0008">'+
+    '<b style="font-size:16px">Tambah file</b>'+
+    '<p style="margin:4px 0 14px;font-size:13px;opacity:.7">Pilih sumber file.</p>'+
+    '<button id="tpb" style="display:block;width:100%;text-align:left;padding:12px;margin-bottom:8px;line-height:1.4"><b>Buat File baru</b><br><small style="opacity:.7">File kosong, nama kamu tentukan sendiri</small></button>'+
+    '<button id="tpf" style="display:block;width:100%;text-align:left;padding:12px;margin-bottom:12px;line-height:1.4"><b>File dari file manager</b><br><small style="opacity:.7">Ambil file dari penyimpanan HP</small></button>'+
+    '<button id="tpx" style="width:100%;background:transparent;border:0;opacity:.7">Batal</button></div>';
+  document.body.appendChild(d);
+  const q=s=>d.querySelector(s),tutup=()=>d.remove();
+  q('#tpx').onclick=tutup;
+  d.addEventListener('click',ev=>{if(ev.target===d)tutup()});
+  q('#tpb').onclick=()=>{tutup();
+    ask('Nama file baru','',n=>{
+      if(!n)return;
+      if(!okName(n)){alert('Gagal: nama file kosong atau sudah dipakai');return}
+      files.push({name:n,content:''});cur=files.length-1;load();save();show('edit')})};
+  q('#tpf').onclick=()=>{tutup();$('#fi').click()}});
 $('#op').onclick=()=>$('#fi').click();
 let DH=null,DT,LW=new Map();
 const GB=new Map(),du=f=>new Promise(r=>{const x=new FileReader();x.onload=()=>r(x.result);x.readAsDataURL(f)});
