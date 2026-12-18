@@ -230,7 +230,12 @@ header .sp{display:none}
 #ps{flex:none;white-space:nowrap}
 #st{font-size:11px;min-width:0;overflow:hidden;text-overflow:ellipsis}
 header button{grid-row:1/span 2;min-height:38px}
+#hcari,#tc{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;white-space:nowrap;line-height:1;padding:4px 8px}
+#hcari span,#tc span{font-size:10px;font-weight:600}
 #un,#re{padding:0;width:34px}
+#un:disabled,#re:disabled{opacity:.35}
+#fund:disabled,#fredo:disabled{opacity:.4}
+#fund:disabled,#fredo:disabled{opacity:.4}
 #sv,#nw,#apk{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
 #sv:active,#nw:active,#apk:active{filter:brightness(.85)}
 
@@ -471,7 +476,7 @@ if(BP)W.hidden=true;
 st.onSnapshot(st.doc(db,'config','app'),s=>{const n=s.exists()&&s.data().bypass===true;if(n===BP)return;BP=n;if(BP)W.hidden=true;else location.reload()},()=>{});
 let PEND=null,LD=null;
 const gid=i=>document.getElementById(i);
-const isiProfil=d=>{if(!gid('pfn'))return;const f=ms=>new Date(ms).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),t=d.masaBerlaku&&d.masaBerlaku.toMillis?d.masaBerlaku.toMillis():0;gid('pfn').textContent=d.nama||'-';gid('pfm').textContent=d.email||'-';gid('pft').textContent=d.tglLahir?f(new Date(d.tglLahir+'T00:00:00').getTime()):'-';gid('pfs').textContent=d.aktif===true&&t?'Aktif sampai '+f(t):'Belum aktif'};
+const isiProfil=d=>{if(!gid('pfn'))return;const f=ms=>new Date(ms).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}),t=d.masaBerlaku&&d.masaBerlaku.toMillis?d.masaBerlaku.toMillis():0;gid('pfn').textContent=d.nama||'-';gid('pfm').textContent=d.email||'-';gid('pft').textContent=d.tglLahir?f(new Date(d.tglLahir+'T00:00:00').getTime()):'-'};
 const formProfil=boleh=>{const u=auth.currentUser;if(!u)return;
   show('<h2>'+(boleh?'Ubah profil':'Lengkapi profil')+'</h2><p>Nama dan tanggal lahir dipakai admin untuk mengenali akunmu.</p><input id="pfin" type="text" placeholder="Nama lengkap" autocomplete="name" maxlength="60"><p style="text-align:left">Tanggal lahir</p><input id="pfit" type="date" style="color-scheme:dark"><div class="e" id="pfim"></div><button class="p" id="pfis">Simpan</button>'+(boleh?'<button id="pfib">Batal</button>':'<button id="pfio">Keluar</button>'));
   gid('pfin').value=LD&&LD.nama||'';gid('pfit').value=LD&&LD.tglLahir||'';
@@ -482,6 +487,18 @@ const formProfil=boleh=>{const u=auth.currentUser;if(!u)return;
     try{await st.updateDoc(st.doc(db,'users',u.uid),{nama:n,tglLahir:t})}catch(x){m.textContent='Gagal menyimpan: '+(x.code||x.message);b.disabled=false;b.textContent='Simpan'}};
   if(boleh)gid('pfib').onclick=()=>{W.hidden=true};else gid('pfio').onclick=()=>au.signOut(auth)};
 const pe=gid('pfe'),po=gid('pfo');if(pe)pe.onclick=()=>formProfil(true);if(po)po.onclick=()=>au.signOut(auth);
+const formSandi=()=>{const u=auth.currentUser;if(!u||!u.email)return;
+  show('<h2>Ganti kata sandi</h2><p>Masukkan kata sandi lama, lalu kata sandi baru.</p><input id="spl" type="password" placeholder="Kata sandi lama" autocomplete="current-password"><input id="spb" type="password" placeholder="Kata sandi baru (min. 6)" autocomplete="new-password"><input id="spk" type="password" placeholder="Ulangi kata sandi baru" autocomplete="new-password"><div class="e" id="spm"></div><button class="p" id="sps">Simpan</button><button id="spx">Batal</button>');
+  gid('spx').onclick=()=>{W.hidden=true};
+  gid('sps').onclick=async ev=>{const b=ev.currentTarget,m=gid('spm'),l=gid('spl').value,n=gid('spb').value,k=gid('spk').value;m.style.color='';m.textContent='';
+    if(!l||!n||!k){m.textContent='Isi semua kolom';return}
+    if(n.length<6){m.textContent=M['auth/weak-password'];return}
+    if(n!==k){m.textContent='Konfirmasi kata sandi tidak sama';return}
+    if(n===l){m.textContent='Kata sandi baru harus berbeda dari yang lama';return}
+    b.disabled=true;b.textContent='Menyimpan…';
+    try{await au.reauthenticateWithCredential(u,au.EmailAuthProvider.credential(u.email,l));await au.updatePassword(u,n);m.style.color='var(--ac,#5ec2a7)';m.textContent='Kata sandi berhasil diganti';setTimeout(()=>{W.hidden=true},1200)}
+    catch(x){m.textContent=(x.code==='auth/invalid-credential'||x.code==='auth/wrong-password')?'Kata sandi lama salah':(M[x.code]||('Gagal: '+(x.code||x.message)));b.disabled=false;b.textContent='Simpan'}}};
+const pp=gid('pfp');if(pp)pp.onclick=formSandi;
 let un=null;
 au.onAuthStateChanged(auth,async u=>{if(un){un();un=null}
   if(!u){form();return}
@@ -667,7 +684,7 @@ au.onAuthStateChanged(auth,async u=>{if(un){un();un=null}
 })();
 </script>
 <div id="app">
-  <header><b id="hn"></b><div id="info"><span id="ps"></span><span id="st"></span></div><div class="sp"></div><button id="hcari" aria-label="Cari"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></button><button id="hp">Preview</button><button id="un" aria-label="Urungkan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button><button id="re" aria-label="Ulangi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button></header>
+  <header><b id="hn"></b><div id="info"><span id="ps"></span><span id="st"></span></div><div class="sp"></div><button id="hcari" aria-label="Cari kode"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg><span>Cari Kode</span></button><button id="hp">Preview</button><button id="un" aria-label="Urungkan"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg></button><button id="re" aria-label="Ulangi"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button></header>
   <div id="tabs"></div>
     <main><section id="v-edit"><div id="le"></div><div id="ed"><div id="gt"></div><pre id="hl"></pre><textarea id="ta" wrap="off" spellcheck="false" autocapitalize="none" autocomplete="off" autocorrect="off" aria-label="Editor kode"></textarea></div><div id="bl"></div></section>
     <section id="v-files">
@@ -682,6 +699,7 @@ au.onAuthStateChanged(auth,async u=>{if(un){un();un=null}
       <div class="f"><label><input type="checkbox" id="cs"> Bedakan huruf besar dan kecil</label></div>
       <div class="f"><input id="rp" placeholder="Ganti dengan" autocomplete="off"></div>
       <div class="bar"><button id="r1">Ganti</button><button id="ra">Ganti semua</button></div>
+      <div class="bar"><button id="fund" style="display:inline-flex;align-items:center;gap:6px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>Undo</button><button id="fredo" style="display:inline-flex;align-items:center;gap:6px">Redo<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button></div>
       <p class="hint" id="rc">Ganti bekerja di file aktif, mulai dari posisi kursor.</p>
       <div id="rs"></div>
     </section>
@@ -764,12 +782,13 @@ au.onAuthStateChanged(auth,async u=>{if(un){un();un=null}
       <div class="sr"><span>Memori halaman (JS)</span><b id="m4">-</b></div>
     </div>
 
-    <div class="sl">Akun</div>
+    <div class="sl">Pemilik Akun</div>
     <div class="sc">
       <div class="sr"><span>Nama<small id="pfn">-</small></span><button id="pfe">Ubah</button></div>
       <div class="sr"><span>Email<small id="pfm">-</small></span></div>
       <div class="sr"><span>Tanggal lahir<small id="pft">-</small></span></div>
-      <div class="sr"><span>Status<small id="pfs">-</small></span><button id="pfo">Keluar</button></div>
+      <div class="sr"><span>Kata sandi<small>Ubah kata sandi akunmu</small></span><button id="pfp">Ganti</button></div>
+      <div class="sr"><span>Keluar dari akun</span><button id="pfo">Keluar</button></div>
     </div>
 
     <div class="sl">Data</div>
@@ -929,7 +948,7 @@ function show(v){view=v;['edit','files','find','prev','cloud','wel','term'].forE
   $('#un').style.visibility=$('#re').style.visibility=v==='edit'?'visible':'hidden';
   setTimeout(()=>{if(view!==v)return;if(v==='files')fl();if(v==='find')find();if(v==='prev')run();if(v==='cloud')cloudUI();if(v==='term')termUI()},16);$('#hp').textContent=v==='prev'?'Editor':'Preview';document.body.classList.toggle('wl',v==='wel');if(v==='wel')welUI()}
 $('#hp').onclick=()=>show(view==='prev'?'edit':'prev');
-$('#hcari').onclick=()=>show(view==='find'?'edit':'find');
+$('#hcari').onclick=()=>{const buka=view!=='find';show(buka?'find':'edit');if(buka)setTimeout(()=>{$('#v-find').scrollTop=0;$('#q').focus()},60)};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='f'&&view==='edit'){e.preventDefault();show('find');setTimeout(()=>$('#q').focus(),50)}});
 ta.addEventListener('input',()=>{files[cur].content=ta.value;draw();sync();save()});
 ta.addEventListener('scroll',sync);
@@ -953,8 +972,8 @@ ta.addEventListener('beforeinput',e=>{
 $('#un').onclick=()=>undoRedo('undo');
 $('#re').onclick=()=>undoRedo('redo');
 function undoRedo(jenis){
-  const a=ta.value;ta.focus();document.execCommand(jenis);const b=ta.value;
-  if(a===b)return;
+  const a=ta.value,nm=jenis==='undo'?'Undo':'Redo';ta.focus();document.execCommand(jenis);const b=ta.value;
+  if(a===b)return alert('Tidak ada lagi yang bisa di-'+jenis+'.');
   let i=0;const n=Math.min(a.length,b.length);while(i<n&&a[i]===b[i])i++;
   let j=0;while(j<n-i&&a[a.length-1-j]===b[b.length-1-j])j++;
   ta.setSelectionRange(i,b.length-j);
@@ -962,7 +981,24 @@ function undoRedo(jenis){
   ta.scrollTop=Math.max(0,(bs.length-1)*20-ta.clientHeight/2+10);
   ta.scrollLeft=Math.max(0,bs[bs.length-1].length*fz*0.6-ta.clientWidth/2);
   sync();posisi();
+  const lama=a.slice(i,a.length-j),baru=b.slice(i,b.length-j),
+  cp=x=>{x=x.replace(/\s+/g,' ').trim();return x?(x.length>28?x.slice(0,28)+'…':x):'(spasi/baris kosong)'},
+  info=!baru?'dihapus: "'+cp(lama)+'"':!lama?'ditambahkan: "'+cp(baru)+'"':'"'+cp(lama)+'" → "'+cp(baru)+'"';
+  alert(nm+' berhasil · Baris '+bs.length+' · '+info);
+  const t=$('#toast');t.classList.remove('bad');t.querySelector('.ti').textContent='✓';
 }
+/* tombol undo/redo mati (tidak bisa diklik) saat tidak ada yang bisa di-undo/redo */
+(()=>{
+const un=$('#un'),re=$('#re');
+const cek=c=>{try{return document.queryCommandEnabled(c)}catch(e){return true}};
+const segar=()=>{un.disabled=!cek('undo');re.disabled=!cek('redo')},tunda=()=>setTimeout(segar,0);
+ta.addEventListener('input',e=>{if(!/^history/.test(e.inputType||''))un.disabled=false;tunda()});
+ta.addEventListener('focus',tunda);
+const u0=undoRedo;undoRedo=function(j){u0(j);segar()};
+const l0=load;load=function(){const r=l0.apply(this,arguments);tunda();return r};
+const s0=show;show=function(v){const r=s0.apply(this,arguments);if(v==='edit')tunda();return r};
+segar();
+})();
 const qb=$('#qb');
 qb.innerHTML=['⇥','<','>','/','"','=','{','}','(',')',';',':','#','.','!','Selesai'].map(k=>'<button>'+k+'</button>').join('');
 qb.addEventListener('pointerdown',e=>e.preventDefault());
@@ -2467,6 +2503,29 @@ el('ra').onclick=()=>{
   info(n+' kode sudah diganti\n'+pesan)};
 })();
 
+/* ===== UNDO / REDO di halaman Cari & Ganti ===== */
+(()=>{
+const U=[],R=[],bu=$('#fund'),br=$('#fredo');
+const snap=()=>files.map(f=>({n:f.name,c:f.content}));
+const sama=(a,b)=>a.length===b.length&&a.every((x,i)=>x.n===b[i].n&&x.c===b[i].c);
+const sk=()=>{bu.disabled=!U.length;br.disabled=!R.length};
+const toast=(m,ok)=>{alert(m);const t=$('#toast');t.classList.toggle('bad',!ok);t.querySelector('.ti').textContent=ok?'✓':'!'};
+['r1','ra'].forEach(id=>{const b=$('#'+id),f=b.onclick;b.onclick=function(e){
+  const a=snap(),r=f.call(this,e),s=snap();
+  if(!sama(a,s)){U.push({a,b:s});if(U.length>30)U.shift();R.length=0;sk()}
+  return r}});
+function jalan(arah){
+  const un=arah==='undo',dari=un?U:R,ke=un?R:U,e=dari[dari.length-1];
+  if(!e)return toast('Tidak ada lagi yang bisa di-'+arah+'.',false);
+  if(!sama(snap(),un?e.b:e.a)){U.length=R.length=0;sk();return toast('Riwayat Ganti dihapus karena file sudah diedit lagi.',false)}
+  const tujuan=un?e.a:e.b,ubah=[];
+  files.forEach((f,i)=>{if(f.content!==tujuan[i].c){ubah.push(f.name);f.content=tujuan[i].c}});
+  dari.pop();ke.push(e);load();save();find(false);sk();
+  const m=(un?'Undo':'Redo')+' berhasil · '+ubah.length+' file '+(un?'dikembalikan':'diterapkan lagi')+': '+ubah.slice(0,3).join(', ')+(ubah.length>3?', …':'');
+  $('#rc').textContent=m;toast(m,true)}
+bu.onclick=()=>jalan('undo');br.onclick=()=>jalan('redo');sk();
+})();
+
 /* ===== FILE BARU: langsung index.html, pilih Coding atau Vibe coding ===== */
 (()=>{
 const TEMPLATE=`Kamu adalah software engineer senior. Bantu saya membuat aplikasi.
@@ -2518,7 +2577,7 @@ const NAMA='MF Studio Projek.zip';
 
 const btn=document.createElement('button');
 btn.id='tc';btn.setAttribute('aria-label','Agent AI');btn.title='Agent AI';
-btn.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1" fill="currentColor"/><path d="M2 13v3M22 13v3"/><circle cx="9" cy="13.5" r="1.1" fill="currentColor"/><circle cx="15" cy="13.5" r="1.1" fill="currentColor"/><path d="M9.5 17h5"/></svg>';
+btn.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="8" width="16" height="12" rx="3.5"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1" fill="currentColor"/><path d="M2 13v3M22 13v3"/><circle cx="9" cy="13.5" r="1.1" fill="currentColor"/><circle cx="15" cy="13.5" r="1.1" fill="currentColor"/><path d="M9.5 17h5"/></svg><span>Tanya AI</span>';
 document.getElementById('re').after(btn);
 /* ikut tampil/sembunyi bersama tombol undo (hanya di editor) */
 const un=document.getElementById('un'),sinkron=()=>{btn.style.visibility=un.style.visibility};
